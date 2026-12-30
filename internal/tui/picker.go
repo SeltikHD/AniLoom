@@ -237,7 +237,7 @@ func newPickerModel(items []PickItem, opts PickOptions) *pickerModel {
 		marks = marks || item.Status != PickNone
 	}
 	for i, action := range opts.Actions {
-		if k := singleLine(action.Key); utf8.RuneCountInString(k) == 1 {
+		if k := singleLine(action.Key); k != "" {
 			if _, taken := actionKeys[k]; !taken {
 				actionKeys[k] = i
 			}

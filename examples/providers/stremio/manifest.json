@@ -1,0 +1,1 @@
+{"id":"org.aniloom.synthetic","name":"Synthetic Addon","version":"1.0.0","resources":["catalog","meta","stream"],"types":["series"],"catalogs":[{"id":"synthetic","type":"series"}]}

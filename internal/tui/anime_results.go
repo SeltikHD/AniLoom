@@ -278,6 +278,9 @@ func cleanResultTitle(name string) string {
 	return title
 }
 
+// FavoriteTitleKey keeps modern and legacy favorite entries interchangeable.
+func FavoriteTitleKey(title string) string { return normalizeTitleKey(title) }
+
 // normalizeTitleKey folds a result name into its grouping key: tags off,
 // lowercase, letters and digits only, single spaces.
 func normalizeTitleKey(name string) string {

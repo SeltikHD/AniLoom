@@ -16,7 +16,7 @@ import (
 	"aniloom.local/aniloom/internal/provider"
 )
 
-func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, entry tracking.Watching, resume int) error {
+func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, entry tracking.Watching, resume int, prefs playbackPreferences) error {
 	var command *exec.Cmd
 	var err error
 	switch playback.Type {
@@ -54,6 +54,9 @@ func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, 
 		return err
 	}
 
+	if playback.Type != provider.ExternalURL {
+		command.Args = append(append(command.Args[:1:1], prefs.mpvArgs()...), command.Args[1:]...)
+	}
 	command.Stdin = os.Stdin
 	command.Stdout = a.diagnostic
 	command.Stderr = a.diagnostic

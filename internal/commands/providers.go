@@ -15,6 +15,7 @@ import (
 
 	"aniloom.local/aniloom/internal/provider"
 	"aniloom.local/aniloom/internal/provider/repository"
+	"aniloom.local/aniloom/internal/provider/stremio"
 	"aniloom.local/aniloom/internal/tui"
 )
 
@@ -68,6 +69,9 @@ func (a App) providers(ctx context.Context, args []string) error {
 	if action == "list" {
 		return a.listProviders(ctx, args)
 	}
+	if action == "addons" {
+		return a.addonCommand(ctx, args)
+	}
 	if action == "repos" {
 		return a.repositoryCommand(ctx, args)
 	}
@@ -79,6 +83,11 @@ func (a App) providers(ctx context.Context, args []string) error {
 	if action == "info" {
 		if p, ok := a.builtins.Find(id); ok {
 			return a.providerJSON(a.builtinRow(ctx, p))
+		}
+		for _, cfg := range a.addonConfigs() {
+			if "stremio-"+cfg.ID == id {
+				return a.providerJSON(cfg)
+			}
 		}
 	}
 	store, err := a.providerStore()
@@ -214,6 +223,11 @@ func (a App) providerRows(ctx context.Context) ([]providerRow, error) {
 	for _, p := range a.builtins.Providers() {
 		rows = append(rows, a.builtinRow(ctx, p))
 	}
+	for _, cfg := range a.addonConfigs() {
+		if addon, err := stremio.New(cfg); err == nil {
+			rows = append(rows, providerRow{Metadata: addon.Metadata(), Status: "approved addon"})
+		}
+	}
 	store, err := a.providerStore()
 	if err != nil {
 		return rows, err
@@ -278,6 +292,11 @@ func (a App) activeRegistry() provider.Registry {
 			if item, err := store.Info(id); err == nil && item.Approved && requireRemoteIsolation(item) == nil {
 				rows = append(rows, ranked{providerjs.Package{Store: store, Info: item.Metadata}, item.Priority})
 			}
+		}
+	}
+	for _, config := range a.addonConfigs() {
+		if addon, err := stremio.New(config); err == nil && !slices.ContainsFunc(rows, func(row ranked) bool { return row.p.Metadata().ID == addon.Metadata().ID }) {
+			rows = append(rows, ranked{p: addon})
 		}
 	}
 	slices.SortStableFunc(rows, func(a, b ranked) int { return cmp.Compare(b.priority, a.priority) })

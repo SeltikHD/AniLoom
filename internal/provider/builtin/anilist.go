@@ -21,6 +21,7 @@ import (
 type AniList struct {
 	client   *http.Client
 	endpoint string
+	token    string
 	mu       sync.Mutex
 	next     time.Time
 }
@@ -40,12 +41,14 @@ func (*AniList) Metadata() provider.Metadata {
 }
 
 type aniListMedia struct {
-	SeasonYear    int
-	ID            int
-	Title         struct{ English, Romaji, Native string }
-	Format        string
-	Episodes      int
-	ExternalLinks []struct {
+	SeasonYear        int
+	ID                int
+	Title             struct{ English, Romaji, Native string }
+	Format            string
+	Description       string
+	Episodes          int
+	StreamingEpisodes []struct{ Title, URL string }
+	ExternalLinks     []struct {
 		Type string
 		URL  string
 	}
@@ -61,8 +64,23 @@ func (m aniListMedia) anime() provider.Anime {
 	}
 	id := strconv.Itoa(m.ID)
 	anime := provider.Anime{
-		ID: id, Title: title, Format: m.Format, Year: m.SeasonYear, AniListID: m.ID,
+		ID: id, Title: title, Format: m.Format, Synopsis: m.Description, Year: m.SeasonYear, AniListID: m.ID,
 		EpisodeCount: m.Episodes, URL: "https://anilist.co/anime/" + id,
+	}
+	for _, alternative := range []string{m.Title.Romaji, m.Title.Native, m.Title.English} {
+		if alternative != "" && alternative != title && !slices.Contains(anime.AlternativeTitles, alternative) {
+			anime.AlternativeTitles = append(anime.AlternativeTitles, alternative)
+		}
+	}
+	for _, episode := range m.StreamingEpisodes {
+		if official, err := crunchyrollTitle(episode.URL); err == nil && official.LinkKind == "episode" &&
+			!slices.Contains(anime.OfficialLinks, official.URL) && len(anime.OfficialLinks) < 10 {
+			anime.OfficialLinks = append(anime.OfficialLinks, official.URL)
+			if anime.OfficialEpisodeTitles == nil {
+				anime.OfficialEpisodeTitles = make(map[string]string)
+			}
+			anime.OfficialEpisodeTitles[official.URL] = episode.Title
+		}
 	}
 	for _, link := range m.ExternalLinks {
 		if link.Type != "STREAMING" {
@@ -75,7 +93,7 @@ func (m aniListMedia) anime() provider.Anime {
 	return anime
 }
 
-const aniListFields = `id title { english romaji native } format seasonYear episodes externalLinks { type url }`
+const aniListFields = `id title { english romaji native } format seasonYear episodes description(asHtml:false) externalLinks { type url }`
 
 func (a *AniList) Search(ctx context.Context, title string) ([]provider.Anime, error) {
 	if strings.Contains(title, "://") {
@@ -106,7 +124,7 @@ func (a *AniList) Details(ctx context.Context, id string) (provider.Anime, error
 	if err != nil || number < 1 {
 		return provider.Anime{}, fmt.Errorf("invalid AniList ID %q", id)
 	}
-	const query = `query ($id: Int!) { Media(id: $id, type: ANIME) { ` + aniListFields + ` } }`
+	const query = `query ($id: Int!) { Media(id: $id, type: ANIME) { ` + aniListFields + ` streamingEpisodes { title url } } }`
 	var data struct{ Media aniListMedia }
 	if err := a.request(ctx, query, map[string]any{"id": number}, &data); err != nil {
 		return provider.Anime{}, err
@@ -135,6 +153,9 @@ func (a *AniList) request(ctx context.Context, query string, vars map[string]any
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", netx.APIUserAgent)
+	if a.token != "" {
+		req.Header.Set("Authorization", "Bearer "+a.token)
+	}
 	resp, err := a.client.Do(req)
 	if err != nil {
 		return err
@@ -166,6 +187,9 @@ func (a *AniList) request(ctx context.Context, query string, vars map[string]any
 		return err
 	}
 	if len(reply.Errors) > 0 {
+		if a.token != "" {
+			return errors.New("AniList rejected the account request")
+		}
 		return fmt.Errorf("AniList: %q", reply.Errors[0].Message)
 	}
 	return nil

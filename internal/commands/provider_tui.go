@@ -35,7 +35,7 @@ func (a App) manageProviders(ctx context.Context) error {
 		if err != nil {
 			return err
 		}
-		items := []tui.PickItem{{Label: tr("Install local package", "Instalar pacote local")}}
+		items := []tui.PickItem{{Label: tr("Install local package", "Instalar pacote local")}, {Label: tr("Browse repositories", "Explorar repositórios")}}
 		for _, row := range rows {
 			name := row.Name
 			if name == "" {
@@ -55,7 +55,11 @@ func (a App) manageProviders(ctx context.Context) error {
 			notice = providerNotice(err)
 			continue
 		}
-		err = a.manageProvider(ctx, store, rows[index-1])
+		if index == 1 {
+			err = a.browseRepositories(ctx, store)
+		} else {
+			err = a.manageProvider(ctx, store, rows[index-2])
+		}
 		if errors.Is(err, tui.ErrPickCancelled) {
 			return err
 		}
@@ -82,7 +86,19 @@ func (a App) manageProvider(ctx context.Context, store provider.Store, row provi
 	opts := tui.PickOptions{Breadcrumb: "Providers > Details", Panel: &tui.PickPanel{
 		Label: tr("Provider", "Provedor"), Title: tui.SingleLine(row.Name), Lines: lines,
 	}}
-	if _, builtin := a.builtins.Find(row.ID); builtin {
+	if _, builtin := a.builtins.Find(row.ID); builtin || row.Status == "approved addon" {
+		if row.Status == "approved addon" {
+			for _, cfg := range a.addonConfigs() {
+				if "stremio-"+cfg.ID != row.ID {
+					continue
+				}
+				opts.Panel.Lines = append(opts.Panel.Lines, tui.SingleLine(cfg.Manifest))
+				for _, origin := range cfg.PlaybackOrigins {
+					opts.Panel.Lines = append(opts.Panel.Lines, tui.SingleLine(origin))
+				}
+				break
+			}
+		}
 		_, err := tui.PickLabels([]string{tr("Back", "Voltar")}, opts)
 		return err
 	}

@@ -33,16 +33,19 @@ Usage
   aniloom library refresh
   aniloom continue                           Resume compatible history
   aniloom providers list|info|add|remove|enable|disable|update|doctor
+  aniloom preferences show|set
+  aniloom anilist auth-url|login|logout|list|favorites|sync
   aniloom doctor [--json]                   Check providers and MPV
   aniloom --version
   aniloom --legacy-help                     Show upstream compatibility options
 `
 
 type App struct {
-	registry   provider.Registry
-	builtins   provider.Registry
-	out        io.Writer
-	diagnostic io.Writer
+	registry    provider.Registry
+	interactive bool
+	builtins    provider.Registry
+	out         io.Writer
+	diagnostic  io.Writer
 }
 
 func New(out, diagnostic io.Writer) App {
@@ -70,6 +73,10 @@ func (a App) Run(ctx context.Context, args []string) (bool, error) {
 	case "search", "watch":
 		a.registry = a.activeRegistry()
 		err = a.query(ctx, args[0], args[1:])
+	case "anilist":
+		err = a.anilist(ctx, args[1:])
+	case "preferences":
+		err = a.preferences(args[1:])
 	case "providers":
 		err = a.providers(ctx, args[1:])
 	case "doctor":
@@ -246,15 +253,40 @@ func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider
 	if capability, ok := expected[playback.Type]; !ok || !slices.Contains(p.Metadata().Capabilities, capability) {
 		return fmt.Errorf("provider %q returned an undeclared playback type", p.Metadata().ID)
 	}
-	if external, ok := p.(providerjs.Package); ok && !dryRun {
-		if playback.Type == provider.AuthorizedStream {
-			target, closeProxy, err := external.GuardStream(ctx, playback.Target)
-			if err != nil {
-				return err
-			}
-			defer closeProxy()
-			playback.Target = target
-		} else if err := external.CheckBrowserTarget(resolution, playback.Target); err != nil {
+	prefs := playbackPreferences{}
+	if !dryRun && playback.Type != provider.ExternalURL {
+		prefs, err = loadPreferences()
+		if err != nil {
+			return err
+		}
+	}
+	relayErrors := make(chan error, 1)
+	options := providerjs.MediaOptions{Height: prefs.Height, OnError: func(err error) {
+		select {
+		case relayErrors <- err:
+		default:
+		}
+	}}
+	if a.interactive && prefs.Manual {
+		options.Choose = prefs.chooseHLS
+	}
+	if playback.Type == provider.AuthorizedStream && !dryRun {
+		external, ok := p.(interface {
+			GuardStream(context.Context, string, providerjs.MediaOptions) (string, func(), error)
+		})
+		if !ok {
+			return errors.New("native stream requires an approved media relay")
+		}
+		target, closeProxy, err := external.GuardStream(ctx, playback.Target, options)
+		if err != nil {
+			return err
+		}
+		defer closeProxy()
+		playback.Target = target
+	} else if external, ok := p.(interface {
+		CheckBrowserTarget(context.Context, string) error
+	}); ok && !dryRun && playback.Type == provider.ExternalURL {
+		if err := external.CheckBrowserTarget(resolution, playback.Target); err != nil {
 			return err
 		}
 	}
@@ -268,7 +300,15 @@ func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider
 			}
 		}
 	}
-	return a.play(ctx, playback, dryRun, entry, resume)
+	err = a.play(ctx, playback, dryRun, entry, resume, prefs)
+	if err != nil {
+		select {
+		case issue := <-relayErrors:
+			return fmt.Errorf("guarded media: %w", issue)
+		default:
+		}
+	}
+	return err
 }
 
 func (a App) history(ctx context.Context, args []string) error {

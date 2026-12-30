@@ -94,6 +94,7 @@ func dialPublic(ctx context.Context, network, address string) (net.Conn, error) 
 
 func redirectPolicy(origins []string) func(*http.Request, []*http.Request) error {
 	return func(req *http.Request, via []*http.Request) error {
+		req.Header.Del("Referer")
 		if len(via) > 3 {
 			return errors.New("redirect limit reached")
 		}
@@ -146,4 +147,19 @@ func RepositoryClient(origin string) *http.Client {
 	return &http.Client{Timeout: 12 * time.Second, Transport: &http.Transport{
 		DialContext: dialPublic, MaxResponseHeaderBytes: 32 << 10, DisableKeepAlives: true,
 	}, CheckRedirect: redirectPolicy([]string{origin})}
+}
+
+// ValidatePlaybackTarget validates the URL and its explicitly approved origin.
+func ValidatePlaybackTarget(raw string, origins []string, native bool) error {
+	_, err := checkedURL(raw, origins, native)
+	return err
+}
+
+func CheckApprovedBrowser(ctx context.Context, target string, origins []string) error {
+	u, err := checkedURL(target, origins, false)
+	if err != nil {
+		return err
+	}
+	_, err = publicAddresses(ctx, u.Hostname())
+	return err
 }

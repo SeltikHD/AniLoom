@@ -29,15 +29,18 @@ type Metadata struct {
 }
 
 type Anime struct {
-	ID            string   `json:"id"`
-	Title         string   `json:"title"`
-	Year          int      `json:"year,omitempty"`
-	Format        string   `json:"format,omitempty"`
-	URL           string   `json:"url,omitempty"`
-	LinkKind      string   `json:"link_kind,omitempty"`
-	AniListID     int      `json:"anilist_id,omitempty"`
-	EpisodeCount  int      `json:"episode_count,omitempty"`
-	OfficialLinks []string `json:"official_links,omitempty"`
+	ID                    string            `json:"id"`
+	Title                 string            `json:"title"`
+	Synopsis              string            `json:"synopsis,omitempty"`
+	Year                  int               `json:"year,omitempty"`
+	Format                string            `json:"format,omitempty"`
+	URL                   string            `json:"url,omitempty"`
+	LinkKind              string            `json:"link_kind,omitempty"`
+	AniListID             int               `json:"anilist_id,omitempty"`
+	EpisodeCount          int               `json:"episode_count,omitempty"`
+	OfficialLinks         []string          `json:"official_links,omitempty"`
+	OfficialEpisodeTitles map[string]string `json:"official_episode_titles,omitempty"`
+	AlternativeTitles     []string          `json:"alternative_titles,omitempty"`
 }
 
 type Season struct {

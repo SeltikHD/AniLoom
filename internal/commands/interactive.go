@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"aniloom.local/aniloom/internal/favorites"
 	"aniloom.local/aniloom/internal/provider"
 	"aniloom.local/aniloom/internal/provider/builtin"
 	"aniloom.local/aniloom/internal/tracking"
@@ -16,6 +17,7 @@ import (
 )
 
 func (a App) Interactive(ctx context.Context, query string) error {
+	a.interactive = true
 	if !tui.HasTerminal() {
 		return errors.New("an interactive terminal is required; use aniloom search or aniloom --help")
 	}
@@ -37,9 +39,14 @@ func (a App) Interactive(ctx context.Context, query string) error {
 				AnimeTitle: tui.SingleLine(row.Title), EpisodeNum: row.Episode, Position: row.Position,
 				Duration: row.Duration, Source: row.Provider, UpdatedAt: time.UnixMilli(row.Updated)})
 		}
+		saved, _ := favorites.Default().List()
+		favRows := make([]tui.HomeFavorite, 0, len(saved))
+		for _, entry := range saved {
+			favRows = append(favRows, tui.HomeFavorite{Key: entry.Key, Title: entry.Title, Year: entry.Year, Media: entry.Media, Source: entry.Source})
+		}
 		home, err := tui.SearchHome(tui.SearchHomeOptions{
 			Query: query, DiscoveryOnly: true, SourcesLine: "Your anime. Your sources. Your terminal.",
-			Notice: notice, Recent: items, Continue: continuing,
+			Notice: notice, Recent: items, Continue: continuing, Favorites: favRows, DeleteFavorite: favorites.Default().Remove,
 		})
 		if errors.Is(err, tui.ErrSearchHomeCancelled) {
 			return nil
@@ -74,6 +81,14 @@ func (a App) Interactive(ctx context.Context, query string) error {
 				notice = providerNotice(err)
 				break
 			}
+			continue
+		}
+		if home.Action == tui.HomeSettings {
+			err := a.preferenceScreen()
+			if errors.Is(err, tui.ErrPickCancelled) {
+				return nil
+			}
+			notice = providerNotice(err)
 			continue
 		}
 		if home.Action == tui.HomeProviders {
@@ -152,16 +167,37 @@ func (a App) showResults(ctx context.Context, query string, report provider.Sear
 		}
 		items = append(items, tui.PickItem{Label: tui.SingleLine(group[0].Title), Details: tui.SingleLine(details)})
 	}
-	options := tui.PickOptions{Breadcrumb: "Search > Results", ItemSingular: "title", ItemPlural: "titles"}
+	options := tui.PickOptions{Breadcrumb: "Search > Results", ItemSingular: "title", ItemPlural: "titles",
+		Actions: []tui.PickAction{{Key: "ctrl+f", Label: tr("Toggle favorite", "Alternar favorito"), Hint: tr("favorite", "favorito")}}}
 	if len(report.Warnings) > 0 {
 		options.Context = fmt.Sprintf(tui.InterfaceText("Unavailable providers: %d", "Provedores indisponíveis: %d"), len(report.Warnings))
 	}
 	for ctx.Err() == nil {
-		index, err := tui.Pick(items, options)
+		index, action, err := tui.PickActioned(items, options)
 		if err != nil {
 			return err
 		}
 		options.InitialIndex = index
+		if action == "ctrl+f" && index >= 0 && index < len(groups) {
+			title := groups[index][0]
+			year := ""
+			if title.Year > 0 {
+				year = strconv.Itoa(title.Year)
+			}
+			on, err := favorites.Default().Toggle(favorites.Entry{Key: tui.FavoriteTitleKey(title.Title), Title: title.Title, Year: year, Media: title.Format, Source: title.Provider})
+			switch {
+			case err != nil:
+				options.Notice = err.Error()
+			case on:
+				options.Notice = tr("Added to favorites", "Adicionado aos favoritos")
+			default:
+				options.Notice = tr("Removed from favorites", "Removido dos favoritos")
+			}
+			continue
+		}
+		if index < 0 || index >= len(groups) {
+			return tui.ErrPickBack
+		}
 		if err := a.openGroup(ctx, groups[index]); !errors.Is(err, tui.ErrPickBack) {
 			return err
 		}
@@ -191,7 +227,11 @@ func (a App) openResult(ctx context.Context, result provider.Result) error {
 				// The service adapter checks the origin and the URL shape.
 				if _, err := crunchyroll.Details(ctx, link); err == nil {
 					links = append(links, link)
-					rows = append(rows, tui.PickItem{Label: tui.InterfaceText("Open in Crunchyroll", "Abrir no Crunchyroll"), Details: linkLabel(link)})
+					label := tr("Open in Crunchyroll", "Abrir no Crunchyroll")
+					if title := result.OfficialEpisodeTitles[link]; title != "" {
+						label = tui.SingleLine(title)
+					}
+					rows = append(rows, tui.PickItem{Label: label, Details: linkLabel(link)})
 				}
 			}
 		}
@@ -199,8 +239,19 @@ func (a App) openResult(ctx context.Context, result provider.Result) error {
 			Label: p.Metadata().Name, Title: tui.SingleLine(result.Title),
 			Lines: []string{result.Format, fmt.Sprintf(tui.InterfaceText("Episodes: %d", "Episódios: %d"), result.EpisodeCount), result.URL},
 		}
-		if len(links) == 0 && p.Metadata().ID == "anilist" {
-			opts.Panel.Lines = append(opts.Panel.Lines, tr("Crunchyroll link unavailable", "Link do Crunchyroll indisponível"))
+		if result.Year > 0 {
+			opts.Panel.Lines = append(opts.Panel.Lines, strconv.Itoa(result.Year))
+		}
+		if len(result.AlternativeTitles) > 0 {
+			opts.Panel.Lines = append(opts.Panel.Lines, tui.SingleLine(strings.Join(result.AlternativeTitles, " · ")))
+		}
+		for _, line := range synopsisLines(result.Synopsis) {
+			opts.Panel.Lines = append(opts.Panel.Lines, line)
+		}
+		discovery := ok && result.Provider == "anilist"
+		if discovery {
+			rows = append(rows, tui.PickItem{Label: tr("Open Crunchyroll search", "Abrir busca do Crunchyroll"),
+				Details: tr("Availability unknown", "Disponibilidade desconhecida")})
 		}
 		choice, err := tui.Pick(rows, opts)
 		if err != nil {
@@ -208,6 +259,10 @@ func (a App) openResult(ctx context.Context, result provider.Result) error {
 		}
 		if choice == 0 {
 			return tui.ErrPickBack
+		}
+		if discovery && choice == len(rows)-1 {
+			return a.play(ctx, provider.Playback{Type: provider.ExternalURL, Target: "https://www.crunchyroll.com/search"},
+				false, tracking.Watching{}, 0, playbackPreferences{})
 		}
 		result.Provider, result.ID = "crunchyroll", links[choice-1]
 		return a.watch(ctx, result, provider.EpisodeQuery{}, 0, false)
@@ -262,12 +317,34 @@ func (a App) openResult(ctx context.Context, result provider.Result) error {
 		return err
 	}
 	rows := make([]tui.PickItem, 0, len(episodes))
+	saved, _ := tracking.WatchingHistory(ctx, -1)
+	indexed := make(map[string]tracking.Watching)
+	for _, row := range saved {
+		if row.Provider == result.Provider && row.AnimeID == query.AnimeID && row.SeasonID == query.SeasonID && row.Language == query.Language {
+			indexed[row.EpisodeID] = row
+		}
+	}
+	var latest int64
 	for _, episode := range episodes {
-		rows = append(rows, tui.PickItem{Episode: episode.Number, Label: tui.SingleLine(episode.Title)})
+		item := tui.PickItem{Episode: episode.Number, Label: tui.SingleLine(episode.Title)}
+		if item.Label == "" {
+			item.Label = fmt.Sprintf(tr("Episode %d", "Episódio %d"), episode.Number)
+		}
+		switch row := indexed[episode.ID]; row.State {
+		case "watched":
+			item.Status = tui.PickWatched
+		case "in-progress":
+			item.Status = tui.PickInProgress
+			item.Note = fmt.Sprintf(tr("Resume %d:%02d", "Retomar %d:%02d"), row.Position/60, row.Position%60)
+			if row.Updated > latest {
+				latest, opts.InitialIndex = row.Updated, len(rows)
+			}
+		}
+		rows = append(rows, item)
 	}
 	opts.Breadcrumb = "Search > Episodes"
 	opts.Action = "play"
-	if slices.Contains(caps, provider.BrowserPlayback) {
+	if slices.Contains(caps, provider.BrowserPlayback) && !slices.Contains(caps, provider.DirectStream) {
 		opts.Action = tr("open in browser", "abrir no navegador")
 	}
 	index, err := tui.Pick(rows, opts)
@@ -312,4 +389,27 @@ func linkLabel(link string) string {
 		return tr("Official episode link", "Link oficial do episódio")
 	}
 	return tr("Official series page", "Página oficial da série")
+}
+
+func synopsisLines(text string) []string {
+	var lines []string
+	var current string
+	for _, word := range strings.Fields(tui.SingleLine(text)) {
+		if current != "" && len([]rune(current))+len([]rune(word)) > 58 {
+			lines = append(lines, current)
+			current = ""
+			if len(lines) == 3 {
+				lines[2] += "…"
+				return lines
+			}
+		}
+		if current != "" {
+			current += " "
+		}
+		current += word
+	}
+	if current != "" {
+		lines = append(lines, current)
+	}
+	return lines
 }
