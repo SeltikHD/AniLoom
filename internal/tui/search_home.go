@@ -97,6 +97,7 @@ const (
 	HomeEpisodes
 	HomeProviders
 	HomeSettings
+	HomeSetup
 )
 
 // HomeContinueEntry is one row of the CONTINUE list.
@@ -726,6 +727,11 @@ func (m *searchHomeModel) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			if !m.focusInput {
 				m.showHelp = true
 				return m, nil
+			}
+		case "f5":
+			if m.discoveryOnly {
+				m.result = SearchHomeResult{Action: HomeSetup, Query: m.input.Value()}
+				return m, tea.Quit
 			}
 		case "ctrl+p":
 			if m.discoveryOnly {
@@ -1366,7 +1372,7 @@ func (m *searchHomeModel) hints() []Hint {
 	}
 	if m.discoveryOnly {
 		hints[2] = Hint{Key: "ctrl+s", Desc: uiText("providers", "provedores"), Essential: true}
-		hints = append(hints, Hint{Key: "ctrl+p", Desc: uiText("settings", "configurações")})
+		hints = append(hints, Hint{Key: "f5", Desc: uiText("setup", "configuração"), Essential: true}, Hint{Key: "ctrl+p", Desc: uiText("settings", "configurações")})
 	}
 	if m.loadSources != nil {
 		hints = append(hints[:3], append([]Hint{{Key: "ctrl+s", Desc: uiText("sources", "fontes"), Essential: true}}, hints[3:]...)...)

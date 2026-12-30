@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // watchEpisode is one entry of the watch page's episode list.

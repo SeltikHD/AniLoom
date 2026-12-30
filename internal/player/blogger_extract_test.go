@@ -5,7 +5,7 @@ package player
 import (
 	"testing"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // TestExtractBloggerGoogleVideoURL checks Google's current session and RPC

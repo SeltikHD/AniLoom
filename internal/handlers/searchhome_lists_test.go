@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/favorites"
+	"github.com/SeltikHD/AniLoom/internal/favorites"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // The resolveByse paths: every recording shape the fake CDN can answer —

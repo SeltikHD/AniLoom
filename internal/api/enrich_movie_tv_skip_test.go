@@ -13,7 +13,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 func TestEnrichAnimeData_StartFlixNeverQueriesAniList(t *testing.T) {

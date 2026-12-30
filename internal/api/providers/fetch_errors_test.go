@@ -1,13 +1,13 @@
 package providers
 
 import (
-	"aniloom.local/aniloom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
 	"context"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

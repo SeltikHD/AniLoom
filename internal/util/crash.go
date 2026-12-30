@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"aniloom.local/aniloom/internal/diag"
-	"aniloom.local/aniloom/internal/version"
+	"github.com/SeltikHD/AniLoom/internal/diag"
+	"github.com/SeltikHD/AniLoom/internal/version"
 )
 
 // WriteCrashReport saves what a maintainer needs to fix a panic — what

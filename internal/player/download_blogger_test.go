@@ -1,7 +1,7 @@
 package player
 
 import (
-	"aniloom.local/aniloom/internal/rangedl"
+	"github.com/SeltikHD/AniLoom/internal/rangedl"
 	"bytes"
 	"errors"
 	"fmt"
@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	charmlog "charm.land/log/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

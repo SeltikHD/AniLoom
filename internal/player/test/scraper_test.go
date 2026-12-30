@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"aniloom.local/aniloom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/player"
 	"github.com/stretchr/testify/assert"
 )
 

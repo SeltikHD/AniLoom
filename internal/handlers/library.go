@@ -7,10 +7,10 @@ import (
 	"strings"
 	"unicode"
 
-	"aniloom.local/aniloom/internal/downloads"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // ConfigureDownloads wires both entry points to the same destination.

@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/cfsolver"
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/scraper/cfsolver"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Goyabu now sits behind a Cloudflare managed challenge.

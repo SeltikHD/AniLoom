@@ -9,13 +9,13 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
-	"aniloom.local/aniloom/internal/scraper/providers/startflix"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/startflix"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Pobreflix flow. The catalog is plain HTTP: the site's /api search answers

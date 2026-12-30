@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // ytdlpFallbackAllowed reports whether the generic yt-dlp fallback may run.

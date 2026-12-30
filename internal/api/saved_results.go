@@ -7,9 +7,9 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // ErrNoSavedResults means there is no result list to go back to for a search:

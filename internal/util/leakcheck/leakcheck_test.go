@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"aniloom.local/aniloom/internal/util/leakcheck"
+	"github.com/SeltikHD/AniLoom/internal/util/leakcheck"
 )
 
 // TestCheckerDetectsARealLeak is the self-test that keeps the CI gate honest: a

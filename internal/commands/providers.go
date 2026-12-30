@@ -1,22 +1,22 @@
 package commands
 
 import (
-	providerjs "aniloom.local/aniloom/internal/provider/js"
 	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
+	providerjs "github.com/SeltikHD/AniLoom/internal/provider/js"
 	"os"
 	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/provider/repository"
-	"aniloom.local/aniloom/internal/provider/stremio"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider/repository"
+	"github.com/SeltikHD/AniLoom/internal/provider/stremio"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 const providerUsage = `Usage: aniloom providers COMMAND

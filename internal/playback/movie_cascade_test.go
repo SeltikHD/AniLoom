@@ -7,8 +7,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

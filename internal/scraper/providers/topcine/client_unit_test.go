@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // One test per client function not already named by another test.

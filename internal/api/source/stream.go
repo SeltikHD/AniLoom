@@ -3,8 +3,8 @@ package source
 import (
 	"context"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Subtitle is one caption track that comes with a stream.

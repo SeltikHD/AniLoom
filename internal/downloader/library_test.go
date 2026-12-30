@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"aniloom.local/aniloom/internal/downloads"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	"github.com/stretchr/testify/assert"
 )
 

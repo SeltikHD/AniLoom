@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/startflix"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

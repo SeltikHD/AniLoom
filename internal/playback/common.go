@@ -10,13 +10,13 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/api/providers/metadata"
-	apisource "aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/api/providers/metadata"
+	apisource "github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // alternateSources lists the sources that could still carry a title, excluding

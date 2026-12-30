@@ -13,8 +13,8 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Chunked Abyss renditions are fetched one player part at a time (2 MiB by

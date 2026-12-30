@@ -3,7 +3,7 @@ package test_util_test
 import (
 	"testing"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 func TestTreatingAnimeName(t *testing.T) {

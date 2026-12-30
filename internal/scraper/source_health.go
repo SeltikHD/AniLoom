@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // SourceHealthStatus is the result class for a provider health probe.

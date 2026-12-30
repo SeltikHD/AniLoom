@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // This file implements AniLoom's id-keyed fallback video source: when the

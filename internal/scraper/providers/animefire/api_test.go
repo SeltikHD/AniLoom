@@ -8,8 +8,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

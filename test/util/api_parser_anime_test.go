@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	"github.com/PuerkitoBio/goquery"
 	"github.com/stretchr/testify/assert"
 )

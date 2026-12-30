@@ -5,7 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 func TestIsAniDrivePlayer(t *testing.T) {

@@ -17,19 +17,19 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 	"github.com/PuerkitoBio/goquery"
 
 	// Blank import: the providers package self-registers every live Source in
 	// its init(). Without it the registry is empty and dispatch resolves
 	// nothing. Consolidated into a single wiring file in a later phase (S3).
-	_ "aniloom.local/aniloom/internal/api/providers"
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/rangedl"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	_ "github.com/SeltikHD/AniLoom/internal/api/providers"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/rangedl"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 	g "github.com/alvarorichard/enetx-g"
 	"github.com/alvarorichard/enetx-surf"
 )

@@ -1,4 +1,4 @@
-name: Release build check
+name: Alpha release artifacts
 
 on:
   workflow_dispatch:
@@ -7,15 +7,19 @@ permissions:
   contents: read
 
 jobs:
-  compile:
+  package:
+    if: github.repository == 'SeltikHD/AniLoom'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     strategy:
+      fail-fast: false
       matrix:
         include:
-          - {os: linux, arch: amd64, output: aniloom}
-          - {os: windows, arch: amd64, output: aniloom.exe}
-          - {os: darwin, arch: arm64, output: aniloom}
+          - {os: linux, arch: amd64, flavor: sqlite}
+          - {os: linux, arch: arm64, flavor: portable}
+          - {os: windows, arch: amd64, flavor: portable}
+          - {os: darwin, arch: amd64, flavor: portable}
+          - {os: darwin, arch: arm64, flavor: portable}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -23,8 +27,9 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - run: go build -mod=readonly -trimpath -o "${{ matrix.output }}" ./cmd/aniloom
-        env:
-          CGO_ENABLED: '0'
-          GOOS: ${{ matrix.os }}
-          GOARCH: ${{ matrix.arch }}
+      - run: build/package-alpha.sh "${{ matrix.os }}" "${{ matrix.arch }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: aniloom-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.flavor }}
+          path: dist/
+          if-no-files-found: error

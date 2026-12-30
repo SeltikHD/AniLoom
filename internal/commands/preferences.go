@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strconv"
 
-	"aniloom.local/aniloom/internal/provider/js"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/provider/js"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 type playbackPreferences struct {

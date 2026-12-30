@@ -3,8 +3,8 @@ package handlers
 import (
 	"fmt"
 
-	"aniloom.local/aniloom/internal/download"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/download"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // HandleDownloadRequest processes download requests

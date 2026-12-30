@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/topcine"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/topcine"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // TestLiveTopCinePlays drives TopCine search → title page → StartFlix panel by

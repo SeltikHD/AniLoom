@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/pomfy"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pomfy"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 // The api glue tests drive GetPomfyEpisodes/GetPomfyStreamURL over a test

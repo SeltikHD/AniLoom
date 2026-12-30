@@ -12,14 +12,14 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/api/movie"
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
-	"aniloom.local/aniloom/internal/scraper/providers/startflix"
-	"aniloom.local/aniloom/internal/scraper/providers/topcine"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/movie"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/startflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/topcine"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // ytdlpOnPath reports whether the yt-dlp binary is available for the

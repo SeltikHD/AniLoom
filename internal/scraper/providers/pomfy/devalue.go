@@ -3,7 +3,7 @@ package pomfy
 import (
 	"encoding/json"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // SvelteKit ships its server data as "devalue": one flat array where every

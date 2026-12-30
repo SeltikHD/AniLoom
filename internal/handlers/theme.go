@@ -7,9 +7,9 @@ import (
 	"os"
 	"text/tabwriter"
 
-	"aniloom.local/aniloom/internal/themes"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/themes"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // HandleThemeRequest runs --list-themes, --set-theme and --new-theme.

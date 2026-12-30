@@ -12,9 +12,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/plutotv"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // The adapter must stay a ContextualScraper: the registry's fan-out hands it

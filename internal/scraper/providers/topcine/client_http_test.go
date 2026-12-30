@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // retryingClient is a test client that retries like the real one, without

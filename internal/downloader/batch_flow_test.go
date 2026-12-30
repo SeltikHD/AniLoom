@@ -17,7 +17,7 @@ import (
 	"testing/iotest"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	tea "charm.land/bubbletea/v2"
 )
 

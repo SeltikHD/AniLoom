@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
 )
 
 // TestLivePobreflixRedeflixPlaysWithoutASolver resolves Interestelar (TMDB

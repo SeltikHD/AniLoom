@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/provider/builtin"
-	"aniloom.local/aniloom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/provider/builtin"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
 	"golang.org/x/term"
 )
 
@@ -27,7 +27,7 @@ func tokenPath() (string, error) {
 	return filepath.Join(dir, "aniloom", "anilist-token"), nil
 }
 
-func saveToken(path, token string) error {
+func writePrivateFile(path, token string) error {
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return err
@@ -46,7 +46,7 @@ func saveToken(path, token string) error {
 
 func (a App) anilist(ctx context.Context, args []string) error {
 	if len(args) == 0 {
-		return errors.New("usage: aniloom anilist auth-url|login|logout|list|favorites|sync")
+		return errors.New("usage: aniloom anilist auth-url|login|migrate|logout|list|favorites|sync")
 	}
 	if args[0] == "auth-url" && len(args) == 1 {
 		id := os.Getenv("ANILOOM_ANILIST_CLIENT_ID")
@@ -62,47 +62,61 @@ func (a App) anilist(ctx context.Context, args []string) error {
 	if err != nil {
 		return err
 	}
-	if len(args) == 1 {
-		switch args[0] {
-		case "login":
-			var data []byte
-			if term.IsTerminal(int(os.Stdin.Fd())) {
-				fmt.Fprint(a.diagnostic, "Paste AniList PIN access token: ")
-				data, err = term.ReadPassword(int(os.Stdin.Fd()))
-				fmt.Fprintln(a.diagnostic)
-			} else {
-				data, err = io.ReadAll(io.LimitReader(os.Stdin, 8194))
-			}
-			if err != nil {
-				return err
-			}
-			token := strings.TrimSpace(string(data))
-			if len(token) > 8192 || !accessTokenPattern.MatchString(token) {
-				return errors.New("invalid AniList access token")
-			}
-			if _, err := builtin.NewAniListAccount(token).Viewer(ctx); err != nil {
-				return err
-			}
-			return saveToken(path, token)
-		case "logout":
-			err := os.Remove(path)
-			if errors.Is(err, os.ErrNotExist) {
-				return nil
-			}
+	vault := newAniListVault(path)
+	switch args[0] {
+	case "login":
+		allowFile := len(args) == 2 && args[1] == "--allow-file"
+		if len(args) != 1 && !allowFile {
+			return errors.New("usage: aniloom anilist login [--allow-file]")
+		}
+		var data []byte
+		if term.IsTerminal(int(os.Stdin.Fd())) {
+			fmt.Fprint(a.diagnostic, "Paste AniList PIN access token: ")
+			data, err = term.ReadPassword(int(os.Stdin.Fd()))
+			fmt.Fprintln(a.diagnostic)
+		} else {
+			data, err = io.ReadAll(io.LimitReader(os.Stdin, 8194))
+		}
+		if err != nil {
 			return err
 		}
+		token := strings.TrimSpace(string(data))
+		if !validToken(token) {
+			return errors.New("invalid AniList access token")
+		}
+		if _, err := builtin.NewAniListAccount(token).Viewer(ctx); err != nil {
+			return err
+		}
+		file, err := vault.save(ctx, token, allowFile)
+		if file && err == nil {
+			fmt.Fprintln(a.diagnostic, "AniList token stored in the restricted configuration file.")
+		}
+		if errors.Is(err, errKeyringUnavailable) && !allowFile {
+			return fmt.Errorf("%w; login --allow-file explicitly permits file storage", err)
+		}
+		return err
+	case "migrate":
+		if len(args) != 1 {
+			return errors.New("usage: aniloom anilist migrate")
+		}
+		token, err := vault.fileToken()
+		if err != nil {
+			return err
+		}
+		_, err = vault.save(ctx, token, false)
+		return err
+	case "logout":
+		if len(args) != 1 {
+			return errors.New("usage: aniloom anilist logout")
+		}
+		return vault.logout(ctx)
 	}
-	info, err := os.Lstat(path)
-	if err != nil || !info.Mode().IsRegular() || info.Size() > 8192 {
-		return errors.New("AniList login is required")
-	}
-	raw, err := os.ReadFile(path)
+	token, file, err := vault.load(ctx)
 	if err != nil {
 		return err
 	}
-	token := string(raw)
-	if len(token) > 8192 || !accessTokenPattern.MatchString(token) {
-		return errors.New("invalid saved AniList access token")
+	if file {
+		fmt.Fprintln(a.diagnostic, "Using the restricted AniList token file. Run aniloom anilist migrate to move it into an available keyring.")
 	}
 	account := builtin.NewAniListAccount(token)
 	switch args[0] {

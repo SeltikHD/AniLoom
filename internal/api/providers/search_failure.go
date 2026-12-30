@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"strings"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // A failed search has to be reportable without dumping the whole error chain

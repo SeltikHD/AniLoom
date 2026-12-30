@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // The search tests run the REAL tmdbSearch against a fakeTMDB whose TMDB

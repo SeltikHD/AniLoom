@@ -2,7 +2,7 @@
 package types
 
 import (
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	"strconv"
 )
 

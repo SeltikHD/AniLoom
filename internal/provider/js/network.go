@@ -1,7 +1,7 @@
 package js
 
 import (
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 	"context"
 	"errors"
 	"fmt"

@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"time"
 
-	"aniloom.local/aniloom/internal/api/providers"
-	apisource "aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/pkg/aniloom/types"
+	"github.com/SeltikHD/AniLoom/internal/api/providers"
+	apisource "github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/pkg/aniloom/types"
 )
 
 // Manager abstracts the scraper backend used by Client. registryManager (the

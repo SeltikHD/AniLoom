@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"aniloom.local/aniloom/internal/downloader/hls"
+	"github.com/SeltikHD/AniLoom/internal/downloader/hls"
 )
 
 // TestDirectHTTPRefusesNonMediaBodies pins that the direct-HTTP downloader

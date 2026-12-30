@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 )
 
 type Crunchyroll struct{}

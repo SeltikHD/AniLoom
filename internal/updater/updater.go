@@ -18,10 +18,10 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/util/jsonx"
-	"aniloom.local/aniloom/internal/version"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/version"
 	"charm.land/huh/v2"
 )
 

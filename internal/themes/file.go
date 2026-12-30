@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // FileVersion is the theme file format. A newer file than this is not read.

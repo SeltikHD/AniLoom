@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
-	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/startflix"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"aniloom.local/aniloom/internal/suggest"
-	"aniloom.local/aniloom/internal/tracking"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/suggest"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

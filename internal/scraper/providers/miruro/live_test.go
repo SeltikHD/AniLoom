@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // TestLiveMiruroChain walks search → episodes → stream against the real site,

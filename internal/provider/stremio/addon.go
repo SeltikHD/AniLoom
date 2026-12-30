@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/provider/js"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider/js"
 )
 
 type Config struct {
@@ -280,36 +280,80 @@ func (a *Addon) Episodes(ctx context.Context, q provider.EpisodeQuery) ([]provid
 	return rows, nil
 }
 
-func (a *Addon) Resolve(ctx context.Context, q provider.EpisodeQuery, episode string) (provider.Playback, error) {
+type Stream struct {
+	Number      int                   `json:"number"`
+	Name        string                `json:"name,omitempty"`
+	Description string                `json:"description,omitempty"`
+	Height      int                   `json:"height,omitempty"`
+	Type        provider.PlaybackType `json:"type,omitempty"`
+	Unavailable string                `json:"unavailable,omitempty"`
+	Playback    provider.Playback     `json:"-"`
+}
+
+var namedHeight = regexp.MustCompile(`(?i)(?:^|[^0-9a-z])(480|540|576|720|1080|1440|2160|4320)p(?:$|[^0-9a-z])`)
+
+func (a *Addon) Streams(ctx context.Context, q provider.EpisodeQuery, episode string) ([]Stream, error) {
 	typ, _, err := mediaType(q.AnimeID)
 	if err != nil {
-		return provider.Playback{}, err
+		return nil, err
 	}
 	a, err = a.loaded(ctx)
 	if err != nil {
-		return provider.Playback{}, err
+		return nil, err
 	}
 	var reply struct {
 		Streams []struct {
-			URL, ExternalURL, InfoHash string
-			BehaviorHints              struct {
+			Name, Title, Description         string
+			URL, ExternalURL, InfoHash, YtID string
+			BehaviorHints                    struct {
 				ProxyHeaders json.RawMessage
 				NotWebReady  bool
 			}
 		}
 	}
 	if err := a.resource(ctx, "stream", typ, episode, "", &reply); err != nil {
+		return nil, err
+	}
+	if len(reply.Streams) > 100 {
+		return nil, errors.New("addon returned too many streams")
+	}
+	rows := make([]Stream, 0, len(reply.Streams))
+	for i, stream := range reply.Streams {
+		row := Stream{Number: i + 1, Name: stream.Name, Description: stream.Description}
+		if row.Description == "" {
+			row.Description = stream.Title
+		}
+		if match := namedHeight.FindStringSubmatch(row.Name + " " + row.Description); match != nil {
+			row.Height, _ = strconv.Atoi(match[1])
+		}
+		switch {
+		case stream.InfoHash != "" || stream.YtID != "":
+			row.Unavailable = "unsupported transport"
+		case len(stream.BehaviorHints.ProxyHeaders) > 0 || stream.BehaviorHints.NotWebReady:
+			row.Unavailable = "addon transport or proxy headers are unsupported"
+		case stream.URL != "" && js.ValidatePlaybackTarget(stream.URL, a.config.PlaybackOrigins, true) == nil:
+			row.Playback = provider.Playback{Type: provider.AuthorizedStream, Target: stream.URL}
+		case stream.ExternalURL != "" && js.ValidatePlaybackTarget(stream.ExternalURL, a.config.PlaybackOrigins, false) == nil:
+			row.Playback = provider.Playback{Type: provider.ExternalURL, Target: stream.ExternalURL}
+		case stream.URL != "" || stream.ExternalURL != "":
+			row.Unavailable = "playback origin is not approved"
+		default:
+			row.Unavailable = "unsupported transport"
+		}
+		row.Type = row.Playback.Type
+		rows = append(rows, row)
+	}
+	return rows, nil
+}
+
+func (a *Addon) Resolve(ctx context.Context, q provider.EpisodeQuery, episode string) (provider.Playback, error) {
+	rows, err := a.Streams(ctx, q, episode)
+	if err != nil {
 		return provider.Playback{}, err
 	}
-	for _, stream := range reply.Streams {
-		if stream.InfoHash != "" || len(stream.BehaviorHints.ProxyHeaders) > 0 || stream.BehaviorHints.NotWebReady {
-			continue
-		}
-		if stream.URL != "" && js.ValidatePlaybackTarget(stream.URL, a.config.PlaybackOrigins, true) == nil {
-			return provider.Playback{Type: provider.AuthorizedStream, Target: stream.URL}, nil
-		}
-		if stream.ExternalURL != "" && js.ValidatePlaybackTarget(stream.ExternalURL, a.config.PlaybackOrigins, false) == nil {
-			return provider.Playback{Type: provider.ExternalURL, Target: stream.ExternalURL}, nil
+	for _, row := range rows {
+		if row.Unavailable == "" {
+			return row.Playback, nil
 		}
 	}
 	return provider.Playback{}, errors.New("addon returned no supported target on an approved playback origin")

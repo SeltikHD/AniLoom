@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // TestLiveMiruroThroughRegistry drives the real registry the way the app does:

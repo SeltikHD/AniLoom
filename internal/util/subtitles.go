@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 // Subtitle session (tela 7): the first choice is asked once and remembered.

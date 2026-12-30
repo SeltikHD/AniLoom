@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
 )

@@ -4,8 +4,8 @@ package aniloom
 import (
 	"errors"
 
-	"aniloom.local/aniloom/internal/scraper"
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // ErrSourceUnavailable indicates that the selected upstream source is

@@ -9,8 +9,8 @@ import (
 	"sync"
 	"unicode"
 
-	"aniloom.local/aniloom/internal/favorites"
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/favorites"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"

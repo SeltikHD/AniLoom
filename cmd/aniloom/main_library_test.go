@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"aniloom.local/aniloom/internal/downloads"
-	"aniloom.local/aniloom/internal/util/leakcheck"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/util/leakcheck"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

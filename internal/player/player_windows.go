@@ -8,7 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 func setProcessGroup(cmd *exec.Cmd) {

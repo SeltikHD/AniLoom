@@ -17,12 +17,12 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/scraper/providers/startflix"
-	"aniloom.local/aniloom/internal/scraper/providers/topcine"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/startflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/topcine"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // maxJSONResponseBytes caps how much of an HTTP response jsonx.Decode will read

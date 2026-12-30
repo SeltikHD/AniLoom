@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"sync"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Seams, swapped by tests so the lookup runs without network.

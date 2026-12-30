@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/downloads"
-	"aniloom.local/aniloom/internal/util/leakcheck"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/util/leakcheck"
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"

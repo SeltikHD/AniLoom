@@ -10,7 +10,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 )
 
 func (l Local) associationPath(id string) string {

@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // A release build carries the cfsolve binary for its own platform inside the

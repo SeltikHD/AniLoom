@@ -5,11 +5,11 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/discord"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/discord"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // flowEnv is everything the movie and series loops reach outside the package

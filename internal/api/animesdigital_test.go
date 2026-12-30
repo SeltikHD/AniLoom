@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/animesdigital"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/animesdigital"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 func TestGetAnimesDigitalEpisodesAudioChoice(t *testing.T) {

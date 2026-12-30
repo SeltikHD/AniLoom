@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // Each registered VOD has immutable segment URLs. Keep recently read segments

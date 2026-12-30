@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // Package-level regexes: compiled once, per the provider contract.

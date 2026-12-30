@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // Saved source choices: what the user switched on or off in the TUI's SOURCES

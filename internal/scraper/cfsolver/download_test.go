@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/version"
+	"github.com/SeltikHD/AniLoom/internal/version"
 )
 
 const (

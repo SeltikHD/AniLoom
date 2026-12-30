@@ -7,10 +7,10 @@ import (
 	"time"
 	"unicode"
 
-	"aniloom.local/aniloom/internal/api/movie"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/movie"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/plutotv"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Some catalogs name no release year (PlutoTV lists series with an id, a slug

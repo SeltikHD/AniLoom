@@ -7,15 +7,15 @@ import (
 	"fmt"
 	"strings"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/api/providers"
-	"aniloom.local/aniloom/internal/api/providers/metadata"
-	"aniloom.local/aniloom/internal/appflow"
-	"aniloom.local/aniloom/internal/downloader"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/api/providers"
+	"github.com/SeltikHD/AniLoom/internal/api/providers/metadata"
+	"github.com/SeltikHD/AniLoom/internal/appflow"
+	"github.com/SeltikHD/AniLoom/internal/downloader"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/plutotv"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // workflowSearchFn is the anime search function used by HandleDownloadRequest.

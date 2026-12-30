@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // Issue #237: on 2026-11-18 AnimesDigital changed its players. Player 1 is no

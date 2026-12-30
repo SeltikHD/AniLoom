@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/providers/animesdigital"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/animesdigital"
 )
 
 // The adapter has to say which Referer player 1's video host checks: the

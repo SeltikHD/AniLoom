@@ -1,8 +1,8 @@
 package api
 
 import (
-	"aniloom.local/aniloom/internal/scraper/cfsolver"
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/cfsolver"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 	"context"
 	"io"
 	"net/http"
@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
-	"aniloom.local/aniloom/internal/scraper/providers/topcine"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/topcine"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	"github.com/stretchr/testify/require"
 )
 

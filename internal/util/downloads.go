@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"aniloom.local/aniloom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
 )
 
 // DownloadLibrary is shared by the CLI, the picker and all path builders.

@@ -8,9 +8,9 @@ import (
 	"net/http"
 	"strings"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // kitsuBaseURL is the Kitsu API root. It is a var so tests can point it at a

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/favorites"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/favorites"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

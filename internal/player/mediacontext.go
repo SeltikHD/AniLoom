@@ -3,7 +3,7 @@ package player
 import (
 	"sync"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Media context and resume overrides for tracking writes.

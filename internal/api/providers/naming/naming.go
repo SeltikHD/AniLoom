@@ -23,7 +23,7 @@ import (
 	"strings"
 	"unicode"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // MediaInfo holds the metadata needed to generate Jellyfin/Plex-compatible paths.

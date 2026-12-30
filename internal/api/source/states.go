@@ -1,6 +1,6 @@
 package source
 
-import "aniloom.local/aniloom/internal/util"
+import "github.com/SeltikHD/AniLoom/internal/util"
 
 // State is one source as the SOURCES screen shows it.
 type State struct {

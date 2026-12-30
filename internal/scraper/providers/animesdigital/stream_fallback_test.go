@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // Issue #236: one episode of a title made the player close at once, while the

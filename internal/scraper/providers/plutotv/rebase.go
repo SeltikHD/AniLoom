@@ -13,7 +13,7 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // A title read out of the stitched playlist is several ranges. In most titles

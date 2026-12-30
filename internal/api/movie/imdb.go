@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // IMDbSuggestionURL is the endpoint behind the search box on imdb.com. Asked

@@ -7,9 +7,9 @@ import (
 	"sync"
 	"testing"
 
-	apisource "aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
+	apisource "github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

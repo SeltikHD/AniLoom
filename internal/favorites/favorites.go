@@ -29,7 +29,7 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
 )
 
 // maxEntries bounds each list; the oldest work is dropped past it.

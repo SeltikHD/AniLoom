@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/scraper/providers/goyabu"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/goyabu"
 )
 
 // TestGoyabuBlackCloverEpisode3Live reproduces the production failure reported

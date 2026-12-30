@@ -6,8 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 )
 

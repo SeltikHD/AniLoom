@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/tui"
 	"charm.land/huh/v2"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 var tr = tui.InterfaceText

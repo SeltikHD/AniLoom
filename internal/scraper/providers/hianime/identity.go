@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // AnimeID extracts the numeric anime id from a permalink, or accepts a bare id.

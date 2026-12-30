@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/cfsolver"
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/cfsolver"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
 )
 
 // TestLivePobreflixRedeflixGateWithSolver resolves Interestelar through the

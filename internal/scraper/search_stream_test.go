@@ -6,8 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/providers/animefire"
-	"aniloom.local/aniloom/internal/scraper/providers/goyabu"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/animefire"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/goyabu"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

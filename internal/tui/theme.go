@@ -3,7 +3,7 @@ package tui
 import (
 	"charm.land/lipgloss/v2"
 
-	"aniloom.local/aniloom/internal/themes"
+	"github.com/SeltikHD/AniLoom/internal/themes"
 )
 
 // Theme contains the shared visual language for AniLoom's interactive screens.

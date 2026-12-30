@@ -8,10 +8,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/api/providers"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/api/providers"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 // Back on the TRY screen (esc on an empty box) goes to the SEARCH home screen,

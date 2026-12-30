@@ -3,7 +3,7 @@ package player
 import (
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/providers/anroll"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/anroll"
 )
 
 // AnimesROLL's Blogger links are signed for the User-Agent that asked for the

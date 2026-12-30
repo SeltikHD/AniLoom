@@ -35,7 +35,7 @@ package player
 // ============================================================================
 
 import (
-	"aniloom.local/aniloom/internal/rangedl"
+	"github.com/SeltikHD/AniLoom/internal/rangedl"
 	"bytes"
 	"errors"
 	"net/http"
@@ -47,7 +47,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

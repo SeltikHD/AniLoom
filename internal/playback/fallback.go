@@ -10,12 +10,12 @@ import (
 	"time"
 	"unicode"
 
-	"aniloom.local/aniloom/internal/api/providers"
-	"aniloom.local/aniloom/internal/api/providers/naming"
-	apisource "aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/providers"
+	"github.com/SeltikHD/AniLoom/internal/api/providers/naming"
+	apisource "github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // When an episode will not load on the source the user picked (AnimeFire has

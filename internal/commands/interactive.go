@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/favorites"
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/provider/builtin"
-	"aniloom.local/aniloom/internal/tracking"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/favorites"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider/builtin"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 func (a App) Interactive(ctx context.Context, query string) error {
@@ -22,7 +22,10 @@ func (a App) Interactive(ctx context.Context, query string) error {
 		return errors.New("an interactive terminal is required; use aniloom search or aniloom --help")
 	}
 	defer tracking.CloseGlobalTracker()
-	var notice string
+	notice := ""
+	if local, _ := a.builtins.Find("local"); len(local.(builtin.Local).Roots) == 0 {
+		notice = tr("Search for anime, or press F5 to configure playback.", "Busque animes ou pressione F5 para configurar a reprodução.")
+	}
 	for ctx.Err() == nil {
 		recent, _ := tracking.RecentSearches(5)
 		items := make([]tui.HomeRecentSearch, 0, len(recent))
@@ -83,6 +86,17 @@ func (a App) Interactive(ctx context.Context, query string) error {
 			}
 			continue
 		}
+		if home.Action == tui.HomeSetup {
+			browse, err := a.setup(ctx)
+			if errors.Is(err, tui.ErrPickCancelled) {
+				return nil
+			}
+			notice = providerNotice(err)
+			if !browse {
+				continue
+			}
+			query = "local:"
+		}
 		if home.Action == tui.HomeSettings {
 			err := a.preferenceScreen()
 			if errors.Is(err, tui.ErrPickCancelled) {
@@ -116,6 +130,16 @@ func (a App) Interactive(ctx context.Context, query string) error {
 		}
 		done := make(chan outcome, 1)
 		loadingErr := tui.RunLoading(tui.InterfaceText("Searching providers…", "Buscando nos provedores…"), func() {
+			if id == "local" && title == "" {
+				local, _ := a.registry.Find("local")
+				rows, err := local.Search(search, "")
+				report := provider.SearchReport{}
+				for _, row := range rows {
+					report.Results = append(report.Results, provider.Result{Provider: "local", Anime: row})
+				}
+				done <- outcome{report, err}
+				return
+			}
 			report, err := a.registry.Search(search, title, id)
 			done <- outcome{report, err}
 		})
@@ -143,6 +167,9 @@ func (a App) Interactive(ctx context.Context, query string) error {
 
 func (a App) showResults(ctx context.Context, query string, report provider.SearchReport, searchErr error) error {
 	if len(report.Results) == 0 {
+		if strings.TrimSpace(query) == "local:" && searchErr == nil {
+			return errors.New(tr("No videos in the configured folders. Press F5 to review Local Library.", "Sem vídeos nas pastas configuradas. Use F5 para revisar a biblioteca local."))
+		}
 		if searchErr != nil {
 			for _, p := range a.registry.Providers() {
 				if warning := report.Warnings[p.Metadata().ID]; warning != "" {

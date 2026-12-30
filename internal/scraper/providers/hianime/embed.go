@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // The ZokoAnime embed ships its whole player config in one string.

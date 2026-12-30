@@ -11,8 +11,8 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/version"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/version"
 	"charm.land/huh/v2"
 )
 

@@ -11,9 +11,9 @@ import (
 
 	charmlog "charm.land/log/v2"
 
-	"aniloom.local/aniloom/internal/api/providers/metadata"
-	"aniloom.local/aniloom/internal/downloader/hls"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/providers/metadata"
+	"github.com/SeltikHD/AniLoom/internal/downloader/hls"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // withHome points the default download directories at a temporary home so

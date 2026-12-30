@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // The -dm dispatch tests: Pomfy titles run through the site's own season

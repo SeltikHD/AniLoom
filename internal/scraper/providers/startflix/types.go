@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // SourceName is the canonical Source string StartFlix results carry.

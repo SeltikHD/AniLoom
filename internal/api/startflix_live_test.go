@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/providers/startflix"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/startflix"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // TestLiveStartFlixOfficialNames drives StartFlix search → panel → official

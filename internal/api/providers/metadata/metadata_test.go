@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 type mockHTTPClient struct {

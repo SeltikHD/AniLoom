@@ -4,8 +4,8 @@ import (
 	"sync"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api/providers/metadata"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/providers/metadata"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // TestRaceOnGlobalMediaVars verifies that the mutex-protected media state is

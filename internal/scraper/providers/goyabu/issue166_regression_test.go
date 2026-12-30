@@ -22,7 +22,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // realGoyabuEpisodePage returns HTML that mirrors the structure of a real

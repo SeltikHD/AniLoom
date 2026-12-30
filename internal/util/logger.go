@@ -15,8 +15,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"aniloom.local/aniloom/internal/diag"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/diag"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 	"charm.land/lipgloss/v2"
 	"charm.land/log/v2"
 	"github.com/charmbracelet/colorprofile"

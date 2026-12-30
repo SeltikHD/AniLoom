@@ -7,8 +7,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"aniloom.local/aniloom/internal/themes"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/themes"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 // themeCases is shared by the unit test and the metatest of themeRequestFrom.

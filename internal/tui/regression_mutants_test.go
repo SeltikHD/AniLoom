@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	"charm.land/bubbles/v2/list"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"

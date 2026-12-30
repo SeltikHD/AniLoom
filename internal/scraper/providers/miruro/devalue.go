@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"math"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // miruro.cx is a SvelteKit app, and its __data.json endpoints answer in the

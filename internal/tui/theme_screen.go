@@ -9,7 +9,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"aniloom.local/aniloom/internal/themes"
+	"github.com/SeltikHD/AniLoom/internal/themes"
 )
 
 // themeKey opens the THEMES screen from the home screen; ctrl+t does the same

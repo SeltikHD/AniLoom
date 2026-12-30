@@ -7,10 +7,10 @@ import (
 	"net/url"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/startflix"
-	"aniloom.local/aniloom/internal/scraper/providers/topcine"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/startflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/topcine"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

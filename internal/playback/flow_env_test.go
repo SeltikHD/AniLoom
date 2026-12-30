@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/appflow"
-	"aniloom.local/aniloom/internal/discord"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/appflow"
+	"github.com/SeltikHD/AniLoom/internal/discord"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // fakeFlow is a flowEnv made of recorders. It serves scripted answers and

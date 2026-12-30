@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/downloads"
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 )
 
 type Local struct {

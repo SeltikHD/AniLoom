@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/discord"
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/discord"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 var errLoopBoom = errors.New("loop boom")

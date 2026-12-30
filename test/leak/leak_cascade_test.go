@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/downloader/hls"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/util/leakcheck"
+	"github.com/SeltikHD/AniLoom/internal/downloader/hls"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util/leakcheck"
 )
 
 // hlsServer serves a small multi-segment playlist.

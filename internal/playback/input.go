@@ -3,8 +3,8 @@ package playback
 import (
 	"errors"
 
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // menuItem maps a display label to the short code returned by GetUserInput,

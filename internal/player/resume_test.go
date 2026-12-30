@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

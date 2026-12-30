@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper"
-	"aniloom.local/aniloom/pkg/aniloom"
-	"aniloom.local/aniloom/pkg/aniloom/types"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper"
+	"github.com/SeltikHD/AniLoom/pkg/aniloom"
+	"github.com/SeltikHD/AniLoom/pkg/aniloom/types"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // DiscordClientID is the Discord application client ID

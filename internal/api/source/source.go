@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // Descriptor is a source's self-declared identity (Model B).

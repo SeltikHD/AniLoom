@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 func skipUnlessLive(t *testing.T) {

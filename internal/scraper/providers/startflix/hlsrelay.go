@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Some hosts serve an HLS playlist at an address with no playlist extension

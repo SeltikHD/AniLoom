@@ -15,7 +15,7 @@ import (
 	"regexp"
 	"strings"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // Since 2026-11-02 the site lists, next to the Turnstile player, a RedeFlixApi

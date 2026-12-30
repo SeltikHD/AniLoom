@@ -7,11 +7,11 @@ import (
 	"fmt"
 	"strings"
 
-	"aniloom.local/aniloom/internal/api/providers"
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api/providers"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 	"charm.land/huh/v2"
 	"github.com/ktr0731/go-fuzzyfinder"
 )

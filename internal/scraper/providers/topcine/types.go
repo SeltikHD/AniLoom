@@ -3,7 +3,7 @@ package topcine
 import (
 	"errors"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // SourceName is the canonical Source string TopCine results carry.

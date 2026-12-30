@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/providers/animedrive"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/animedrive"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

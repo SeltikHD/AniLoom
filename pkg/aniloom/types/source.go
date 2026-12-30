@@ -3,7 +3,7 @@ package types
 import (
 	"fmt"
 
-	"aniloom.local/aniloom/internal/scraper"
+	"github.com/SeltikHD/AniLoom/internal/scraper"
 )
 
 // Source represents an anime scraper source

@@ -14,12 +14,12 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/diag"
-	"aniloom.local/aniloom/internal/scraper/cfsolver"
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/version"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/diag"
+	"github.com/SeltikHD/AniLoom/internal/scraper/cfsolver"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/version"
 )
 
 // debugTools are the programs AniLoom plays, downloads and converts with.

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/api/movie"
+	"github.com/SeltikHD/AniLoom/internal/api/movie"
 )
 
 // Circuit-level tests: the HTTP layer's retry paths, the transport's host

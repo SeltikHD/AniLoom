@@ -1,10 +1,10 @@
 package source
 
 import (
-	"aniloom.local/aniloom/internal/scraper"
+	"github.com/SeltikHD/AniLoom/internal/scraper"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

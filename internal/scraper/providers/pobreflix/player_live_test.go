@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/cfsolver"
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/scraper/cfsolver"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // TestLivePobreflixPlayerThroughCfsolve clears the real player gate for Todo

@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // routeTo sends every request to srv whatever host it names, so tests can use

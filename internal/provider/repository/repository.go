@@ -20,8 +20,8 @@ import (
 	"slices"
 	"strings"
 
-	"aniloom.local/aniloom/internal/provider"
-	providerjs "aniloom.local/aniloom/internal/provider/js"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	providerjs "github.com/SeltikHD/AniLoom/internal/provider/js"
 )
 
 const indexLimit = 256 << 10

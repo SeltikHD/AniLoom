@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"aniloom.local/aniloom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
 	tea "charm.land/bubbletea/v2"
 )
 

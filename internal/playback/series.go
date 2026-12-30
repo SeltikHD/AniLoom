@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"sync"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/appflow"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/appflow"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // printEpisodeNotFoundMsg prints a user-friendly warning when the selected

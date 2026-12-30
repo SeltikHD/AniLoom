@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // Tests of the tests. The guards of the 2026-11-23 rebuild (mirror_query_test,

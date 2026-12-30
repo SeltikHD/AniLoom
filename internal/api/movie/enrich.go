@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // EnrichMedia enriches a media item with metadata from TMDB or OMDb

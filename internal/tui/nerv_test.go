@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"aniloom.local/aniloom/internal/themes"
+	"github.com/SeltikHD/AniLoom/internal/themes"
 )
 
 // nervTheme is the Evangelion theme, with its layout on.

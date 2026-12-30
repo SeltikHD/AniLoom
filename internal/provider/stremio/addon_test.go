@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"testing"
 
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 )
 
 func TestSyntheticAddon(t *testing.T) {
@@ -33,6 +33,11 @@ func TestSyntheticAddon(t *testing.T) {
 	target, err := a.Resolve(t.Context(), query, episodes[0].ID)
 	if err != nil || target.Type != provider.ExternalURL || target.Target != "https://example.com/" {
 		t.Fatalf("resolution: %+v %v", target, err)
+	}
+	streams, err := a.Streams(t.Context(), query, episodes[0].ID)
+	if err != nil || len(streams) != 6 || streams[0].Unavailable == "" || streams[2].Height != 720 ||
+		streams[2].Type != provider.AuthorizedStream || streams[3].Height != 1080 || streams[4].Unavailable == "" || streams[5].Unavailable == "" {
+		t.Fatalf("stream choices: %+v %v", streams, err)
 	}
 	a.config.PlaybackOrigins = nil
 	if _, err := a.Resolve(t.Context(), query, episodes[0].ID); err == nil {

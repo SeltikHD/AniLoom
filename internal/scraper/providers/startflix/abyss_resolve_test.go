@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 // These tests drive resolveAbyss end to end against fake hosts: the embed

@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/provider/builtin"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider/builtin"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 func (a App) localActions(ctx context.Context, local builtin.Local, title provider.Anime) error {

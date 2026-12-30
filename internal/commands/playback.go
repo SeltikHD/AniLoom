@@ -1,10 +1,10 @@
 package commands
 
 import (
-	"aniloom.local/aniloom/internal/tracking"
 	"context"
 	"encoding/json"
 	"fmt"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
 	"net/url"
 	"os"
 	"os/exec"
@@ -12,8 +12,8 @@ import (
 	"runtime"
 	"time"
 
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 )
 
 func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, entry tracking.Watching, resume int, prefs playbackPreferences) error {

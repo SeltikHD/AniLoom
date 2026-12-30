@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 	"github.com/dop251/goja"
 	"github.com/dop251/goja/parser"
 	"unicode"

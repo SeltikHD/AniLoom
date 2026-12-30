@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/api/providers/metadata"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/api/providers/metadata"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // batchCall is one call into the player's batch downloads, with the season

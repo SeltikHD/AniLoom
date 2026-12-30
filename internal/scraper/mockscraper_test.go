@@ -4,7 +4,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // MockScraper implements UnifiedScraper for testing the adapter layer and

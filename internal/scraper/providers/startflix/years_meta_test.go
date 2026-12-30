@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // Tests of the tests. The year guard (years_test.go) is only worth having if

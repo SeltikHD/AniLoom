@@ -25,8 +25,8 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/favorites"
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/favorites"
+	"github.com/SeltikHD/AniLoom/internal/models"
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"

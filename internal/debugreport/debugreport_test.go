@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	_ "aniloom.local/aniloom/internal/api/providers" // registers the sources, as the program does at start-up
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/diag"
+	_ "github.com/SeltikHD/AniLoom/internal/api/providers" // registers the sources, as the program does at start-up
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/diag"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

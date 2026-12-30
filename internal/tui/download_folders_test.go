@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"aniloom.local/aniloom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

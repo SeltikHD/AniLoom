@@ -13,8 +13,8 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // shaderHTTPClient is the ONLY client used to fetch shader assets. Its

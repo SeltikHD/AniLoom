@@ -6,10 +6,10 @@ import (
 	"sync"
 	"testing"
 
-	"aniloom.local/aniloom/internal/discord"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/util/leakcheck"
+	"github.com/SeltikHD/AniLoom/internal/discord"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/util/leakcheck"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

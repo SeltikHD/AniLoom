@@ -11,7 +11,7 @@ import (
 	"regexp"
 	"strings"
 
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 	"charm.land/lipgloss/v2"
 )
 

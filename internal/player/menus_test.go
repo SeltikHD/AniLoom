@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/upscaler"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/upscaler"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

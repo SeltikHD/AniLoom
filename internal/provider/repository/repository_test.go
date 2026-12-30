@@ -10,7 +10,7 @@ import (
 	"runtime"
 	"testing"
 
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 )
 
 func TestRemoteApprovalAndAtomicUpdate(t *testing.T) {

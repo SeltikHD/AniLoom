@@ -4,8 +4,8 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/tui"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // lastHome is the last decision the SEARCH home screen made, with where the

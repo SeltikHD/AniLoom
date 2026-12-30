@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // HandleClearRequest runs --clear-continue, --clear-recent and

@@ -7,8 +7,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	apisource "aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
+	apisource "github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // Where Pluto TV is plugged into the search: the selector, the sources named

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/animesfhd"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/animesfhd"
 )
 
 func TestAnimesFHDVersionChoice(t *testing.T) {

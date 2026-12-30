@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
 )
 
 func sameEpisode(a, b tracking.Watching) bool {

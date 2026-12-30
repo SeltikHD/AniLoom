@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/animesfhd"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/animesfhd"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 // GetAnimesFHDEpisodes selects an exact season/audio version before listing it.

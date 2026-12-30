@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // countingClient counts the requests that reach the mocked APIs.

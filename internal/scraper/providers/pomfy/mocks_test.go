@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api/movie"
+	"github.com/SeltikHD/AniLoom/internal/api/movie"
 )
 
 // Every fake below is a recording of how the production service answers,

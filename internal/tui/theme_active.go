@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/themes"
+	"github.com/SeltikHD/AniLoom/internal/themes"
 )
 
 // The theme the process draws with. Every screen builds its styles from

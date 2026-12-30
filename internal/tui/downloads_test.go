@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"

@@ -14,8 +14,8 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // Byse is the player behind StartFlix's embedplaybyse.top servers, and the one

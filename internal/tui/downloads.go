@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"aniloom.local/aniloom/internal/downloads"
+	"github.com/SeltikHD/AniLoom/internal/downloads"
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 )

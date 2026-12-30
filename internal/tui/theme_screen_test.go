@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"aniloom.local/aniloom/internal/themes"
+	"github.com/SeltikHD/AniLoom/internal/themes"
 )
 
 // fakeThemes is a themeHost that records what the screen asks of it.

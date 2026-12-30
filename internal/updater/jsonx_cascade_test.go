@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // serveJSON is a plain loopback server: checkForUpdatesFromURL builds its own

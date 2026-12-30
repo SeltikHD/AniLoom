@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // Against the real sources: the same episode of a title that failed on one

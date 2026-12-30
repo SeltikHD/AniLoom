@@ -12,8 +12,8 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // upns.go resolves the panel's upn player family — the second Dublado embed

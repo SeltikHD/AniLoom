@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider"
 )
 
 func TestMain(m *testing.M) {

@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"strings"
 
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/provider/repository"
-	"aniloom.local/aniloom/internal/tui"
 	"charm.land/huh/v2"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider/repository"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 func (a App) browseRepositories(ctx context.Context, store provider.Store) error {
@@ -20,10 +20,10 @@ func (a App) browseRepositories(ctx context.Context, store provider.Store) error
 		if err != nil {
 			return err
 		}
-		if len(repos) == 0 {
-			return errors.New(tr("No repositories configured. Use aniloom providers repos add.", "Nenhum repositório configurado. Use aniloom providers repos add."))
+		rows := []tui.PickItem{
+			{Label: tr("Add HTTPS repository", "Adicionar repositório HTTPS")},
+			{Label: tr("Refresh indexes", "Atualizar índices")},
 		}
-		rows := []tui.PickItem{{Label: tr("Refresh indexes", "Atualizar índices")}}
 		for _, repo := range repos {
 			rows = append(rows, tui.PickItem{Label: tui.SingleLine(repo.Name), Details: fmt.Sprintf("%s · %d", repo.ID, len(repo.Providers))})
 		}
@@ -31,10 +31,21 @@ func (a App) browseRepositories(ctx context.Context, store provider.Store) error
 		if err != nil {
 			return err
 		}
-		if i == 0 {
-			err = catalog.Refresh(ctx)
-		} else {
-			err = a.browseRepository(ctx, catalog, repos[i-1])
+		switch i {
+		case 0:
+			var url string
+			url, err = providerInput(tr("HTTPS index URL", "URL HTTPS do índice"))
+			if err == nil && url != "" {
+				var yes bool
+				yes, err = confirmSetup(tr("Trust this repository index", "Confiar neste índice"), url)
+				if err == nil && yes {
+					err = runSetupWork(ctx, tr("Checking repository…", "Verificando repositório…"), func(ctx context.Context) error { return catalog.Add(ctx, url) })
+				}
+			}
+		case 1:
+			err = runSetupWork(ctx, tr("Refreshing indexes…", "Atualizando índices…"), catalog.Refresh)
+		default:
+			err = a.browseRepository(ctx, catalog, repos[i-2])
 		}
 		if errors.Is(err, tui.ErrPickCancelled) {
 			return err
@@ -93,7 +104,10 @@ func (a App) browseRepository(ctx context.Context, catalog repository.Catalog, r
 			if action == "update" {
 				id = record.ID
 			}
-			_, err = catalog.Install(ctx, id, action == "update")
+			err = runSetupWork(ctx, tr("Validating provider package…", "Validando pacote do provedor…"), func(ctx context.Context) error {
+				_, err := catalog.Install(ctx, id, action == "update")
+				return err
+			})
 			if err == nil {
 				notice = tr("Package saved. Review and approve changes in Providers.", "Pacote salvo. Revise e aprove as alterações em Provedores.")
 				continue

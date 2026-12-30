@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 type statusTransport struct {

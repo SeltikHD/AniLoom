@@ -13,12 +13,13 @@ import (
 	"strconv"
 	"strings"
 
-	"aniloom.local/aniloom/internal/player"
-	"aniloom.local/aniloom/internal/provider"
-	"aniloom.local/aniloom/internal/provider/builtin"
-	providerjs "aniloom.local/aniloom/internal/provider/js"
-	"aniloom.local/aniloom/internal/tracking"
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/player"
+	"github.com/SeltikHD/AniLoom/internal/provider"
+	"github.com/SeltikHD/AniLoom/internal/provider/builtin"
+	providerjs "github.com/SeltikHD/AniLoom/internal/provider/js"
+	"github.com/SeltikHD/AniLoom/internal/provider/stremio"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 )
 
 const Usage = `AniLoom
@@ -27,7 +28,8 @@ Your anime. Your sources. Your terminal.
 Usage
   aniloom                                    Open the terminal interface
   aniloom search [--provider ID] [--json] TITLE
-  aniloom watch TITLE [--provider ID] [--season ID] [--language TAG] [--episode N] [--dry-run]
+  aniloom watch TITLE [--provider ID] [--episode N] [--dry-run]
+  aniloom watch TITLE --provider ID [--list-streams | --stream N]
   aniloom history [--json] [--legacy]
   aniloom history mark ID watched|unwatched
   aniloom library refresh
@@ -41,11 +43,13 @@ Usage
 `
 
 type App struct {
-	registry    provider.Registry
-	interactive bool
-	builtins    provider.Registry
-	out         io.Writer
-	diagnostic  io.Writer
+	registry     provider.Registry
+	interactive  bool
+	streamNumber int
+	listStreams  bool
+	builtins     provider.Registry
+	out          io.Writer
+	diagnostic   io.Writer
 }
 
 func New(out, diagnostic io.Writer) App {
@@ -56,7 +60,7 @@ func New(out, diagnostic io.Writer) App {
 	}
 	return App{
 		builtins: provider.NewRegistry(
-			builtin.Local{Roots: filepath.SplitList(os.Getenv("ANILOOM_LIBRARY_DIRS")), AssociationsDir: associations},
+			builtin.Local{Roots: libraryRoots(config), AssociationsDir: associations},
 			builtin.NewAniList(),
 			builtin.Crunchyroll{},
 		),
@@ -125,6 +129,8 @@ func (a App) query(ctx context.Context, verb string, args []string) error {
 		flags.StringVar(&season, "season", "", "provider season ID")
 		flags.StringVar(&language, "language", "", "provider language tag")
 		flags.BoolVar(&dryRun, "dry-run", false, "print the resolved target without launching playback")
+		flags.IntVar(&a.streamNumber, "stream", 0, "choose a numbered Stremio stream")
+		flags.BoolVar(&a.listStreams, "list-streams", false, "list Stremio stream options as JSON without launching")
 	}
 	// Accept a quoted title first as well as the flag package's usual flags-first form.
 	var title string
@@ -147,6 +153,9 @@ func (a App) query(ctx context.Context, verb string, args []string) error {
 	flags.Visit(func(f *flag.Flag) { episodeSpecified = episodeSpecified || f.Name == "episode" })
 	if episodeSpecified && episode < 1 {
 		return errors.New("episode must be positive")
+	}
+	if a.streamNumber < 0 || (a.listStreams && a.streamNumber > 0) {
+		return errors.New("choose either a positive stream number or --list-streams")
 	}
 	if *id == "" && strings.HasPrefix(strings.TrimSpace(title), "https://") {
 		*id = "crunchyroll"
@@ -241,7 +250,24 @@ func (a App) watch(ctx context.Context, result provider.Result, query provider.E
 }
 
 func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider, query provider.EpisodeQuery, episodeID, title string, number, resume int, dryRun bool) error {
-	playback, err := p.Resolve(resolution, query, episodeID)
+	var playback provider.Playback
+	var err error
+	prefs := playbackPreferences{}
+	loaded, prefErr := loadPreferences()
+	if prefErr == nil {
+		prefs = loaded
+	}
+	if addon, ok := p.(*stremio.Addon); ok {
+		playback, err = a.selectStream(resolution, addon, query, episodeID, prefs.Height)
+		if a.listStreams {
+			return err
+		}
+	} else {
+		if a.listStreams || a.streamNumber > 0 {
+			return errors.New("stream selection applies to Stremio addons")
+		}
+		playback, err = p.Resolve(resolution, query, episodeID)
+	}
 	if err != nil {
 		return err
 	}
@@ -253,12 +279,8 @@ func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider
 	if capability, ok := expected[playback.Type]; !ok || !slices.Contains(p.Metadata().Capabilities, capability) {
 		return fmt.Errorf("provider %q returned an undeclared playback type", p.Metadata().ID)
 	}
-	prefs := playbackPreferences{}
-	if !dryRun && playback.Type != provider.ExternalURL {
-		prefs, err = loadPreferences()
-		if err != nil {
-			return err
-		}
+	if prefErr != nil && !dryRun && playback.Type != provider.ExternalURL {
+		return prefErr
 	}
 	relayErrors := make(chan error, 1)
 	options := providerjs.MediaOptions{Height: prefs.Height, OnError: func(err error) {
@@ -286,7 +308,9 @@ func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider
 	} else if external, ok := p.(interface {
 		CheckBrowserTarget(context.Context, string) error
 	}); ok && !dryRun && playback.Type == provider.ExternalURL {
-		if err := external.CheckBrowserTarget(resolution, playback.Target); err != nil {
+		check, cancel := context.WithTimeout(ctx, provider.RequestTimeout)
+		defer cancel()
+		if err := external.CheckBrowserTarget(check, playback.Target); err != nil {
 			return err
 		}
 	}

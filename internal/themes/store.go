@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 const (

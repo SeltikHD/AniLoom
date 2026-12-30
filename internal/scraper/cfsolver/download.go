@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/updater"
-	"aniloom.local/aniloom/internal/util"
-	"aniloom.local/aniloom/internal/version"
+	"github.com/SeltikHD/AniLoom/internal/updater"
+	"github.com/SeltikHD/AniLoom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/version"
 )
 
 // AniLoom does not make anyone build cfsolve. When no binary is installed it

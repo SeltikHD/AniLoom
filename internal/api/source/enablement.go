@@ -3,7 +3,7 @@ package source
 import (
 	"slices"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Source enablement (ARCHITECTURE.md §7 S1 — manual kill-switch).

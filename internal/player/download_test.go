@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/downloader/hls"
+	"github.com/SeltikHD/AniLoom/internal/downloader/hls"
 	"github.com/alvarorichard/enetx-surf"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

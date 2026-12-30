@@ -26,7 +26,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 func mustParseURL(t *testing.T, raw string) *url.URL {

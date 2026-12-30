@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"aniloom.local/aniloom/internal/provider/stremio"
+	"github.com/SeltikHD/AniLoom/internal/provider/stremio"
 )
 
 func (a App) addonCommand(ctx context.Context, args []string) error {

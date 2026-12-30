@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/tui"
+	"github.com/SeltikHD/AniLoom/internal/tui"
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
 )

@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Manager manages the global Discord Rich Presence state

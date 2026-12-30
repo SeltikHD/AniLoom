@@ -5,7 +5,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // AniList can take its GraphQL API down without taking the site down. When it

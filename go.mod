@@ -1,4 +1,4 @@
-module aniloom.local/aniloom
+module github.com/SeltikHD/AniLoom
 
 go 1.27.5
 

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"log"
 
-	"aniloom.local/aniloom/pkg/aniloom"
-	"aniloom.local/aniloom/pkg/aniloom/types"
+	"github.com/SeltikHD/AniLoom/pkg/aniloom"
+	"github.com/SeltikHD/AniLoom/pkg/aniloom/types"
 )
 
 func main() {

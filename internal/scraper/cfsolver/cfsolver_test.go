@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
 )
 
 const testUA = "Mozilla/5.0 (iPhone; test)"

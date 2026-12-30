@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/pobreflix"
 	"github.com/stretchr/testify/assert"
 )
 

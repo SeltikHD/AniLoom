@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // Per-source result tagging (ported from the ScraperManager, re-keyed by

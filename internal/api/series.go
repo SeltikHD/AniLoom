@@ -1,6 +1,6 @@
 package api
 
-import "aniloom.local/aniloom/internal/models"
+import "github.com/SeltikHD/AniLoom/internal/models"
 
 // IsSeries checks if the given anime URL corresponds to a series (multiple episodes).
 // It returns a boolean indicating if the anime has more than one episode, the total number of episodes, and an error if any issues occur.

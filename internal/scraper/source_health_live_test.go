@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/cfsolver"
+	"github.com/SeltikHD/AniLoom/internal/scraper/cfsolver"
 )
 
 func TestSourceHealthLive(t *testing.T) {

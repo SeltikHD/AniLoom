@@ -24,8 +24,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"aniloom.local/aniloom/internal/api"
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/api"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // ErrSeparateAudioTracks is returned when a master playlist contains separate

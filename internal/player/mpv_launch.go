@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // mpvEarlyExitError is an mpv that died before its IPC socket appeared. code is

@@ -6,11 +6,11 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api/providers/naming"
-	"aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper"
-	"aniloom.local/aniloom/internal/scraper/providers/animesfhd"
+	"github.com/SeltikHD/AniLoom/internal/api/providers/naming"
+	"github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/animesfhd"
 )
 
 var _ source.StreamFetcher = (*animesfhdProvider)(nil)

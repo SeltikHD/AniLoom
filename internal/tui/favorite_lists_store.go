@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/favorites"
+	"github.com/SeltikHD/AniLoom/internal/favorites"
 )
 
 // listStore is the part of the favorites store the lists use. *favorites.Store

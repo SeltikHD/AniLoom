@@ -8,8 +8,8 @@ import (
 	"os"
 	"testing"
 
-	apisource "aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
+	apisource "github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // TestMain keeps every test off the network: the fallback finds nothing unless

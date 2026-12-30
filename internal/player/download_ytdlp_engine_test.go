@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"aniloom.local/aniloom/internal/ytdlpdl"
+	"github.com/SeltikHD/AniLoom/internal/ytdlpdl"
 	"github.com/lrstanley/go-ytdlp"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

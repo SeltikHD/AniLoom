@@ -1,6 +1,6 @@
 package util
 
-import "aniloom.local/aniloom/internal/tui"
+import "github.com/SeltikHD/AniLoom/internal/tui"
 
 // NoticeOnNextPicker makes the next list screen (the episode list, a season
 // menu) show text above its list, once. It is for a source that has something

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"aniloom.local/aniloom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/models"
 )
 
 // WriteAniSkipSidecar writes a "<video>.skips.json" file next to a downloaded

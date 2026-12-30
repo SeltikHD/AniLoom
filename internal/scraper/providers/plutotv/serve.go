@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"aniloom.local/aniloom/internal/util"
+	"github.com/SeltikHD/AniLoom/internal/util"
 )
 
 // Pluto TV's media host is several CDNs behind one name, and one of them

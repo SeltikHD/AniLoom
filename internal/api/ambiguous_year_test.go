@@ -6,10 +6,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"aniloom.local/aniloom/internal/api/movie"
-	apisource "aniloom.local/aniloom/internal/api/source"
-	"aniloom.local/aniloom/internal/models"
-	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
+	"github.com/SeltikHD/AniLoom/internal/api/movie"
+	apisource "github.com/SeltikHD/AniLoom/internal/api/source"
+	"github.com/SeltikHD/AniLoom/internal/models"
+	"github.com/SeltikHD/AniLoom/internal/scraper/providers/plutotv"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

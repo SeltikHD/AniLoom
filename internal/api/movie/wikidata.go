@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"time"
 
-	"aniloom.local/aniloom/internal/scraper/netx"
-	"aniloom.local/aniloom/internal/util/jsonx"
+	"github.com/SeltikHD/AniLoom/internal/scraper/netx"
+	"github.com/SeltikHD/AniLoom/internal/util/jsonx"
 )
 
 // Wikidata records a work's TMDB id (P4947 for movies, P4983 for TV series)

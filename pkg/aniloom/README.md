@@ -6,12 +6,12 @@ Package `aniloom` is the public Go API for AniLoom's search and scraping code.
 For a walkthrough, see [docs/LIBRARY_USAGE.md](../../docs/LIBRARY_USAGE.md).
 Complete programs are in [examples](examples).
 
-Use a local module replacement until AniLoom has a published module path. See the [library guide](../../docs/LIBRARY_USAGE.md#installation).
+Use a local module replacement when developing against unpublished changes. See the [library guide](../../docs/LIBRARY_USAGE.md#installation).
 
 ```go
 import (
-    "aniloom.local/aniloom/pkg/aniloom"
-    "aniloom.local/aniloom/pkg/aniloom/types"
+    "github.com/SeltikHD/AniLoom/pkg/aniloom"
+    "github.com/SeltikHD/AniLoom/pkg/aniloom/types"
 )
 ```
 
