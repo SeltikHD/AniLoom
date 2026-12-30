@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 // ErrSourceUnavailable is returned when an upstream source is temporarily

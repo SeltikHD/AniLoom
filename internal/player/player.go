@@ -2,6 +2,7 @@ package player
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	stderrors "errors"
 	"fmt"
@@ -18,19 +19,19 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers/metadata"
+	"aniloom.local/aniloom/internal/discord"
+	"aniloom.local/aniloom/internal/downloader/hls"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/upscaler"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/huh/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/metadata"
-	"github.com/alvarorichard/Goanime/v2/internal/discord"
-	"github.com/alvarorichard/Goanime/v2/internal/downloader/hls"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/upscaler"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
 	"github.com/pkg/errors"
 	"golang.org/x/term"
 )
@@ -503,12 +504,12 @@ func launchMPV(mpvPath, safeLink string, args []string) (string, error) {
 		if len(pipeID) > 16 {
 			pipeID = pipeID[:16]
 		}
-		socketPath = fmt.Sprintf(`\\.\pipe\goanime_mpv_%s`, pipeID)
+		socketPath = fmt.Sprintf(`\\.\pipe\aniloom_mpv_%s`, pipeID)
 	} else {
 		// Use os.TempDir() for cross-platform compatibility
 		// macOS uses /var/folders/... accessed via $TMPDIR
 		// filepath.Join handles trailing slashes correctly (fixes macOS double-slash issue)
-		socketPath = filepath.Join(os.TempDir(), fmt.Sprintf("goanime_mpvsocket_%s", randomNumber))
+		socketPath = filepath.Join(os.TempDir(), fmt.Sprintf("aniloom_mpvsocket_%s", randomNumber))
 	}
 
 	mpvArgs := []string{
@@ -523,7 +524,7 @@ func launchMPV(mpvPath, safeLink string, args []string) (string, error) {
 	// option, VO/driver failure, missing DLL) would leave nothing to report.
 	// Its own log file keeps the real reason for the early-exit error.
 	logPath := ""
-	if lf, lerr := os.CreateTemp("", "goanime_mpv_*.log"); lerr == nil {
+	if lf, lerr := os.CreateTemp("", "aniloom_mpv_*.log"); lerr == nil {
 		logPath = lf.Name()
 		_ = lf.Close()
 		mpvArgs = append(mpvArgs, "--log-file="+logPath)
@@ -640,7 +641,7 @@ func formatMPVEarlyExitError(waitErr error, stderrOut, mpvPath string) error {
 	stderrOut = strings.TrimSpace(stderrOut)
 	util.Debugf("mpv exited before IPC socket was ready: %v stderr=%q path=%s", waitErr, stderrOut, mpvPath)
 	if stderrOut != "" {
-		return fmt.Errorf("mpv exited before IPC socket was ready: %v\nmpv stderr: %s\nmpv path: %s\nHint: on Windows VMs OpenGL often fails — GoAnime uses a VO fallback chain; if this persists, reinstall mpv or run mpv manually", waitErr, stderrOut, mpvPath)
+		return fmt.Errorf("mpv exited before IPC socket was ready: %v\nmpv stderr: %s\nmpv path: %s\nHint: on Windows VMs OpenGL often fails — AniLoom uses a VO fallback chain; if this persists, reinstall mpv or run mpv manually", waitErr, stderrOut, mpvPath)
 	}
 	return fmt.Errorf("mpv exited before IPC socket was ready: %v\nmpv path: %s (no stderr captured)\nHint: bundled mpv may be missing DLLs, or video output failed. Run: \"%s\" --version", waitErr, mpvPath, mpvPath)
 }
@@ -1494,7 +1495,7 @@ func askForDownload(episodeNum, totalEpisodes int, animeName string) int {
 	items := downloadMenuItems(totalEpisodes, shaderModeNameFn())
 	idx, err := pickItemsFn(items, tui.PickOptions{
 		Breadcrumb:   breadcrumb,
-		WindowTitle:  tui.UIText("GoAnime - Options", "GoAnime - Opções"),
+		WindowTitle:  tui.UIText("AniLoom - Options", "AniLoom - Opções"),
 		Context:      context,
 		ItemSingular: tui.UIText("option", "opção"),
 		ItemPlural:   tui.UIText("options", "opções"),
@@ -1536,7 +1537,7 @@ func askForPlayOffline() bool {
 	}
 	idx, err := pickLabelsFn([]string{tui.UIText("Yes", "Sim"), tui.UIText("No", "Não")}, tui.PickOptions{
 		Breadcrumb:   "Playback > Offline",
-		WindowTitle:  tui.UIText("GoAnime - Play Offline", "GoAnime - Reprodução offline"),
+		WindowTitle:  tui.UIText("AniLoom - Play Offline", "AniLoom - Reprodução offline"),
 		ItemSingular: tui.UIText("option", "opção"),
 		ItemPlural:   tui.UIText("options", "opções"),
 	})
@@ -1816,7 +1817,7 @@ func handleUpscaleFromMenu() error {
 		}
 		idx, err := pickLabelsFn(labels, tui.PickOptions{
 			Breadcrumb:   upscaleBreadcrumb(shadersInstalled, shaderModeNameFn()),
-			WindowTitle:  tui.UIText("GoAnime - Upscale", "GoAnime - Aumento de resolução"),
+			WindowTitle:  tui.UIText("AniLoom - Upscale", "AniLoom - Aumento de resolução"),
 			ItemSingular: tui.UIText("mode", "modo"),
 			ItemPlural:   tui.UIText("modes", "modos"),
 		})
@@ -2238,12 +2239,17 @@ func downloadStreamWithFallbacks(videoURL, path string, m *model, e streamEngine
 	return e.directHTTP(videoURL, path, m)
 }
 
-// LocalVideoCommand uses GoAnime's mpv lookup without starting a network
+// LocalVideoCommand uses AniLoom's mpv lookup without starting a network
 // session. Bubble Tea releases the terminal to mpv until the video closes.
 func LocalVideoCommand(path string) (*exec.Cmd, error) {
+	return MediaCommand(context.Background(), path)
+}
+
+// MediaCommand uses the shared MPV locator for a local file or an authorized stream.
+func MediaCommand(ctx context.Context, target string) (*exec.Cmd, error) {
 	paths, err := localPlayerPaths()
 	if err != nil {
 		return nil, err
 	}
-	return exec.Command(paths[0], "--", path), nil // #nosec G204 -- mpv from the player locator, absolute library path after --
+	return exec.CommandContext(ctx, paths[0], "--", target), nil // #nosec G204 -- mpv from the player locator, media target after --
 }

@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
+	"aniloom.local/aniloom/internal/downloads"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
 )
 
 type folderAction uint8

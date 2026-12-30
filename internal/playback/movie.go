@@ -11,13 +11,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/appflow"
-	"github.com/alvarorichard/Goanime/v2/internal/discord"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/appflow"
+	"aniloom.local/aniloom/internal/discord"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"golang.org/x/term"
 )
 
@@ -292,7 +292,7 @@ func createUpdater(anime *models.Anime, isPaused *bool, animeMutex *sync.Mutex, 
 // getSocketPath retorna o caminho do socket MPV baseado no sistema operacional
 func getSocketPath() string {
 	if runtime.GOOS == "windows" {
-		return `\\.\pipe\goanime_mpvsocket`
+		return `\\.\pipe\aniloom_mpvsocket`
 	}
 	// Use os.TempDir() for macOS compatibility
 	return filepath.Join(os.TempDir(), "mpvsocket")

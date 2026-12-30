@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 	"charm.land/log/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

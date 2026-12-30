@@ -3,7 +3,7 @@ package api
 // Regression suite for the FlixHQ/StartFlix "season selection abort" bug.
 //
 // Discovered:  2026-04-27 — user-supplied debug log
-//              ("00:08:12 ERRO  GoAnime  : Failed to get episodes:
+//              ("00:08:12 ERRO  AniLoom  : Failed to get episodes:
 //              failed to fetch episodes: season selection cancelled: abort")
 // Fixed:       2026-04-27 — same-day fix in this commit.
 // Root cause:  the movie/TV sources' episode listers (FlixHQ, and the source
@@ -34,7 +34,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 )
 

@@ -12,7 +12,7 @@ import (
 //
 // The capability is declared here, where every scraper already looks, and
 // whoever owns a solver registers it. netx keeps no dependency on any provider.
-// GoAnime ships no browser: the only solver is internal/scraper/cfsolver, which
+// AniLoom ships no browser: the only solver is internal/scraper/cfsolver, which
 // drives the optional external cfsolve tool and registers only when it is
 // installed. Without one, ChallengeSolverAvailable reports false and a gated
 // source reports the challenge as blocked instead of solving it.

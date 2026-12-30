@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLiveMiruroChain walks search → episodes → stream against the real site,
@@ -17,10 +17,10 @@ import (
 // Those headers are the one failure a parser test cannot see, since one of the
 // site's CDN families answers 403 without the Origin.
 //
-// Opt in with GOANIME_LIVE=1; never runs in CI.
+// Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestLiveMiruroChain(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	util.InitLogger()
 	c := NewClient()
@@ -50,7 +50,7 @@ func TestLiveMiruroChain(t *testing.T) {
 		len(eps), truncate(target.Name, 40), eps[0].Number, eps[len(eps)-1].Number, eps[0].URL)
 
 	for _, audio := range []string{"sub", "dub"} {
-		t.Setenv("GOANIME_MIRURO_AUDIO", audio)
+		t.Setenv("ANILOOM_MIRURO_AUDIO", audio)
 		for _, q := range []string{"best", "720p"} {
 			streamURL, meta, err := c.GetEpisodeStreamURL(context.Background(), eps[0].URL, q)
 			if err != nil {

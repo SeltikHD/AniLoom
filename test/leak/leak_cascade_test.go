@@ -1,4 +1,4 @@
-// Package leak_test runs GoAnime's concurrent flows end to end and asserts that
+// Package leak_test runs AniLoom's concurrent flows end to end and asserts that
 // none of them strands a goroutine, using Go 1.27's goroutineleak profile.
 //
 // This is the CI gate: it lives in its own package so the profile is taken over
@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/downloader/hls"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/leakcheck"
+	"aniloom.local/aniloom/internal/downloader/hls"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/leakcheck"
 )
 
 // hlsServer serves a small multi-segment playlist.

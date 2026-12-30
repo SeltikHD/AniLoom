@@ -162,18 +162,18 @@ func TestUPNsCandidatesTable(t *testing.T) {
 // (id/w/h/r), including the empty-r contract and the panel-env override the
 // embedder host takes its name from.
 func TestUPNsVideoURLShape(t *testing.T) {
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "https://www.painel-zzz.sbs")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "https://www.painel-zzz.sbs")
 	assert.Equal(t,
 		"https://embedplayapiupn.upns.xyz/api/v1/video?id=8txjhj&w=1280&h=720&r=painel-zzz.sbs",
 		upnsVideoURL("https://embedplayapiupn.upns.xyz", "8txjhj", ""))
 
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "https://painel-slash.sbs/") // trailing slash trimmed
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "https://painel-slash.sbs/") // trailing slash trimmed
 	assert.Equal(t,
 		"https://embedplayapiupn.upns.xyz/api/v1/video?id=k&w=1280&h=720&r=painel-slash.sbs&capacityToken=t",
 		upnsVideoURL("https://embedplayapiupn.upns.xyz", "k", "&capacityToken=t"))
 
 	// The SPA appends &r= even when its referrer read is empty.
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "   ")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "   ")
 	assert.Equal(t,
 		"https://embedplayapiupn.upns.xyz/api/v1/video?id=k&w=1280&h=720&r=painel-aso.sbs",
 		upnsVideoURL("https://embedplayapiupn.upns.xyz", "k", ""), "blank env falls back to the default panel")

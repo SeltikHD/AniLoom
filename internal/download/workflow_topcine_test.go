@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Not parallel: these swap package seams through dmFixture.

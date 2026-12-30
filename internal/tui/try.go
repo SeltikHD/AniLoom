@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
+	"aniloom.local/aniloom/internal/models"
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -326,7 +326,7 @@ func (m *tryModel) View() tea.View {
 	}
 	view := tea.NewView(m.shell.Render(body, m.hints()))
 	view.AltScreen = true
-	view.WindowTitle = uiText("GoAnime - No results", "GoAnime - Sem resultados")
+	view.WindowTitle = uiText("AniLoom - No results", "AniLoom - Sem resultados")
 	return view
 }
 

@@ -33,7 +33,7 @@ func currentLanguage() interfaceLanguage {
 	if lang := interfaceLanguage(selectedLanguage.Load()); lang != languageUnset {
 		return lang
 	}
-	if parseInterfaceLanguage(os.Getenv("GOANIME_LANG")) == languagePortuguese {
+	if parseInterfaceLanguage(os.Getenv("ANILOOM_LANG")) == languagePortuguese {
 		return languagePortuguese
 	}
 	return languageEnglish
@@ -47,10 +47,15 @@ func uiText(english, portuguese string) string {
 	return english
 }
 
+// InterfaceText selects English or Brazilian Portuguese for interactive callers.
+func InterfaceText(english, portuguese string) string {
+	return uiText(english, portuguese)
+}
+
 // LoadInterfaceLanguage restores the saved interface preference at startup.
-// A supported GOANIME_LANG value takes precedence for that launch.
+// A supported ANILOOM_LANG value takes precedence for that launch.
 func LoadInterfaceLanguage() {
-	if parseInterfaceLanguage(os.Getenv("GOANIME_LANG")) != languageUnset {
+	if parseInterfaceLanguage(os.Getenv("ANILOOM_LANG")) != languageUnset {
 		return
 	}
 	path, err := interfaceLanguagePath()
@@ -73,7 +78,7 @@ func interfaceLanguagePath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(dir, "goanime", "tui-language"), nil
+	return filepath.Join(dir, "aniloom", "tui-language"), nil
 }
 
 func saveInterfaceLanguage(lang interfaceLanguage) error {
@@ -144,10 +149,10 @@ func SourceReasonText(reason string) string {
 		return "desativada por padrão"
 	case "cooling down":
 		return "aguardando para tentar novamente"
-	case "locked by GOANIME_DISABLED_SOURCES":
-		return "bloqueada por GOANIME_DISABLED_SOURCES"
-	case "kept on by GOANIME_ENABLED_SOURCES":
-		return "ativada por GOANIME_ENABLED_SOURCES"
+	case "locked by ANILOOM_DISABLED_SOURCES":
+		return "bloqueada por ANILOOM_DISABLED_SOURCES"
+	case "kept on by ANILOOM_ENABLED_SOURCES":
+		return "ativada por ANILOOM_ENABLED_SOURCES"
 	case "turned off by you":
 		return "desativada por você"
 	case "unavailable: blocked by Cloudflare (docs/CFSOLVE.md)":
@@ -158,8 +163,8 @@ func SourceReasonText(reason string) string {
 		return "recusou esta rede. Aguarde cerca de 15 min ou troque de rede antes de tentar novamente"
 	case "blocked the request (captcha/challenge)":
 		return "bloqueou a solicitação com uma verificação de acesso"
-	case "answered, but GoAnime could not read it":
-		return "respondeu, mas o GoAnime não conseguiu ler a resposta"
+	case "answered, but AniLoom could not read it":
+		return "respondeu, mas o AniLoom não conseguiu ler a resposta"
 	case "failed":
 		return "falhou"
 	default:

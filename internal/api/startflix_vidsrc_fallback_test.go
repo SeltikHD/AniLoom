@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -63,8 +63,8 @@ func TestPobreflixDeadPanelPlaysThroughVIDSRC(t *testing.T) {
 	}))
 	t.Cleanup(srv.Close)
 
-	t.Setenv("GOANIME_VIDSRC_URL", srv.URL)
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_URL", srv.URL)
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	useFakeStartFlix(t, 0, 0)
 	usePanelTransport(t, srv)
 	sfxEnrichByIDFn = func(m *models.Media, _ bool) error {
@@ -76,7 +76,7 @@ func TestPobreflixDeadPanelPlaysThroughVIDSRC(t *testing.T) {
 	prevPB := pbClientFn
 	pbClientFn = func() *pobreflix.Client { return pbTitleClient(t, srv) }
 	t.Cleanup(func() { pbClientFn = prevPB })
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", srv.URL)
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", srv.URL)
 	var asked []audioSwap
 	sfxAudioSwapFn = func(swap audioSwap) (bool, error) { asked = append(asked, swap); return true, nil }
 

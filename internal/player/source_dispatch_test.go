@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -106,7 +106,7 @@ func TestGetVideoURLForEpisodeEnhanced_NilAnimeUnmatchedIDErrors(t *testing.T) {
 }
 
 // TestGetVideoURLForEpisodeEnhanced_StrictSourceDisablesBestEffort pins Phase
-// 2.2: with GOANIME_STRICT_SOURCE set, an unrecognized source fails loudly
+// 2.2: with ANILOOM_STRICT_SOURCE set, an unrecognized source fails loudly
 // instead of dispatching best-effort AllAnime.
 func TestGetVideoURLForEpisodeEnhanced_StrictSourceDisablesBestEffort(t *testing.T) {
 	// Swaps the global source registry and env — not parallel.
@@ -116,7 +116,7 @@ func TestGetVideoURLForEpisodeEnhanced_StrictSourceDisablesBestEffort(t *testing
 	}
 	restore := source.SwapRegistryForTesting(stub)
 	t.Cleanup(restore)
-	t.Setenv("GOANIME_STRICT_SOURCE", "1")
+	t.Setenv("ANILOOM_STRICT_SOURCE", "1")
 
 	anime := &models.Anime{Name: "Mystery", URL: "https://unknown.example/x"}
 	ep := &models.Episode{Number: "1", URL: "https://unknown.example/x/1"}

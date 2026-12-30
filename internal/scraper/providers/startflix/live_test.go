@@ -12,13 +12,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 func skipUnlessLive(t *testing.T) {
 	t.Helper()
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 }
 
@@ -26,7 +26,7 @@ func skipUnlessLive(t *testing.T) {
 // players → stream, then fetches the playlist the way mpv will. The title is
 // one whose episodes carried a Byse server on 2026-10-07; if it loses that
 // server the stream step fails with NoStreamError naming what is left.
-// Opt in with GOANIME_LIVE=1; never runs in CI.
+// Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestLiveStartFlixSeriesChain(t *testing.T) {
 	skipUnlessLive(t)
 	util.InitLogger()

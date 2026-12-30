@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // TestOrderedChunkHosts pins the sibling-failover order: primary first, then

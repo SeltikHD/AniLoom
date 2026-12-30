@@ -42,7 +42,7 @@ const (
 	ptHandlersPkg   = "./internal/handlers"
 	ptTUIPkg        = "./internal/tui"
 	ptDownloadPkg   = "./internal/download"
-	ptTypesPkg      = "./pkg/goanime/types"
+	ptTypesPkg      = "./pkg/aniloom/types"
 	ptModelsPkg     = "./internal/models"
 	ptClientFile    = "internal/scraper/providers/plutotv/client.go"
 	ptAPIFile       = "internal/api/plutotv.go"
@@ -63,7 +63,7 @@ const (
 	ptPlayVideoFile = "internal/player/playvideo.go"
 	ptSourcePkg     = "./internal/api/source"
 	ptPlayerPkg     = "./internal/player"
-	ptTypesFile     = "pkg/goanime/types/source.go"
+	ptTypesFile     = "pkg/aniloom/types/source.go"
 	ptMediaFile     = "internal/models/media.go"
 )
 
@@ -1363,7 +1363,7 @@ func mutantTableProblems(t *testing.T, root string, ms []plutoMutant) []string {
 		for pkg, tests := range m.kills {
 			for _, name := range tests {
 				if strings.HasPrefix(name, "TestLive") {
-					add(m, "its guard %s is a live test, skipped unless GOANIME_LIVE is set", name)
+					add(m, "its guard %s is a live test, skipped unless ANILOOM_LIVE is set", name)
 				}
 			}
 			dir := filepath.Join(root, filepath.FromSlash(strings.TrimPrefix(pkg, "./")))

@@ -5,7 +5,7 @@ package tui
 // japaneseFontProbe asks fc-list, the same fontconfig question Linux asks.
 func japaneseFontProbe() fontState { return fontconfigState() }
 
-// glyphFontState counts any font fontconfig finds: GoAnime installs its own
+// glyphFontState counts any font fontconfig finds: AniLoom installs its own
 // only on Linux, so none of them is GoAnime Glyphs.
 func glyphFontState([]string) fontState { return fontPresent }
 

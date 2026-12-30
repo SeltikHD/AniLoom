@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Manager manages the global Discord Rich Presence state

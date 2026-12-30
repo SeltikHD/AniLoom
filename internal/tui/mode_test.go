@@ -23,9 +23,9 @@ func TestResolvePlain(t *testing.T) {
 		{"no_color_empty", []string{"NO_COLOR="}, true},
 		{"term_dumb", []string{"TERM=dumb"}, true},
 		{"term_dumb_case", []string{"TERM=DUMB"}, true},
-		{"goanime_plain", []string{"GOANIME_PLAIN=1"}, true},
-		{"goanime_plain_true", []string{"GOANIME_PLAIN=true"}, true},
-		{"goanime_plain_zero", []string{"GOANIME_PLAIN=0"}, false},
+		{"aniloom_plain", []string{"ANILOOM_PLAIN=1"}, true},
+		{"aniloom_plain_true", []string{"ANILOOM_PLAIN=true"}, true},
+		{"aniloom_plain_zero", []string{"ANILOOM_PLAIN=0"}, false},
 		{"locale_without_utf8", []string{"LANG=pt_BR.ISO-8859-1"}, true},
 		{"lc_all_utf8_wins", []string{"LC_ALL=en_US.UTF-8", "LANG=pt_BR.ISO-8859-1"}, false},
 		{"bare_c_keeps_rich", []string{"LC_ALL=C"}, false},
@@ -42,15 +42,15 @@ func TestResolvePlain(t *testing.T) {
 }
 
 func TestResolveIsDark(t *testing.T) {
-	isDark, explicit := ResolveIsDark([]string{"GOANIME_THEME=light"})
+	isDark, explicit := ResolveIsDark([]string{"ANILOOM_THEME=light"})
 	assert.False(t, isDark)
 	assert.True(t, explicit)
 
-	isDark, explicit = ResolveIsDark([]string{"GOANIME_THEME=dark"})
+	isDark, explicit = ResolveIsDark([]string{"ANILOOM_THEME=dark"})
 	assert.True(t, isDark)
 	assert.True(t, explicit)
 
-	isDark, explicit = ResolveIsDark([]string{"GOANIME_THEME=auto"})
+	isDark, explicit = ResolveIsDark([]string{"ANILOOM_THEME=auto"})
 	assert.True(t, isDark, "auto falls back to dark until the terminal is asked")
 	assert.False(t, explicit)
 
@@ -101,11 +101,11 @@ func TestShellHeader_PlainHidesGloss(t *testing.T) {
 	theme := NewTheme(true)
 	shell := NewShell(&theme, "Search > Results")
 	rich := ansi.Strip(shell.header(120))
-	assert.Contains(t, rich, "ゴーアニメ", "rich header keeps the brand gloss")
+	assert.Contains(t, rich, "アニルーム", "rich header keeps the brand gloss")
 
 	SetPlain(true)
 	plain := ansi.Strip(shell.header(120))
-	assert.NotContains(t, plain, "ゴーアニメ", "plain header hides Japanese glosses (tela 9)")
+	assert.NotContains(t, plain, "アニルーム", "plain header hides Japanese glosses (tela 9)")
 	assert.NotContains(t, plain, "結果")
 	assert.Contains(t, plain, "RESULTS")
 	assert.Contains(t, plain, ">", "plain breadcrumb uses ASCII separators")

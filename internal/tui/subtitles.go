@@ -333,7 +333,7 @@ func (m *subtitlesModel) View() tea.View {
 	}
 	view := tea.NewView(m.shell.Render(body, m.hints()))
 	view.AltScreen = true
-	view.WindowTitle = uiText("GoAnime - Subtitles", "GoAnime - Legendas")
+	view.WindowTitle = uiText("AniLoom - Subtitles", "AniLoom - Legendas")
 	return view
 }
 

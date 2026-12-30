@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	_ "github.com/alvarorichard/Goanime/v2/internal/api/providers" // registers the sources, as the program does at start-up
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/diag"
+	_ "aniloom.local/aniloom/internal/api/providers" // registers the sources, as the program does at start-up
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/diag"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -30,9 +30,9 @@ func TestSourcesSectionExplainsWhyASourceIsMissing(t *testing.T) {
 	descs := registeredSources()
 	require.NotEmpty(t, descs, "the providers register themselves at start-up")
 
-	t.Setenv("GOANIME_DISABLED_SOURCES", "Goyabu")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "Goyabu")
 	assert.Contains(t, rowFor(t, "Goyabu"), "disabled")
-	assert.Contains(t, rowFor(t, "Goyabu"), "GOANIME_DISABLED_SOURCES")
+	assert.Contains(t, rowFor(t, "Goyabu"), "ANILOOM_DISABLED_SOURCES")
 	assert.Equal(t, "enabled", rowFor(t, "AnimeFire"))
 }
 
@@ -46,7 +46,7 @@ func TestSourcesSectionNamesTheOptInForSourcesOffByDefault(t *testing.T) {
 	if off == "" {
 		t.Skip("every registered source is on by default")
 	}
-	assert.Contains(t, rowFor(t, off), "GOANIME_ENABLED_SOURCES")
+	assert.Contains(t, rowFor(t, off), "ANILOOM_ENABLED_SOURCES")
 }
 
 func TestRegisteredSourcesAreSortedForAStableReport(t *testing.T) {
@@ -62,11 +62,11 @@ func TestCfsolveSectionSaysWhetherTheToolIsInUse(t *testing.T) {
 	require.NoError(t, os.WriteFile(bin, []byte("x"), 0o600))
 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
 	for env, want := range map[string]string{
-		"":                       "not used (GOANIME_CFSOLVE_BIN is not set)",
+		"":                       "not used (ANILOOM_CFSOLVE_BIN is not set)",
 		"/nonexistent/challenge": "not found",
 		bin:                      bin,
 	} {
-		t.Setenv("GOANIME_CFSOLVE_BIN", env)
+		t.Setenv("ANILOOM_CFSOLVE_BIN", env)
 		assert.Equal(t, []diag.Row{{Key: "Binary", Value: want}}, cfsolveSection().Rows)
 	}
 }

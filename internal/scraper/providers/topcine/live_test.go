@@ -8,20 +8,20 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 func skipUnlessLive(t *testing.T) {
 	t.Helper()
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 }
 
 // TestLiveTopCineCatalog walks search → title page → player language check on
-// the live site. Opt in with GOANIME_LIVE=1; never runs in CI.
+// the live site. Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestLiveTopCineCatalog(t *testing.T) {
 	skipUnlessLive(t)
 	util.InitLogger()
@@ -64,10 +64,10 @@ func TestLiveTopCineCatalog(t *testing.T) {
 
 // TestLiveTopCineTodoPoderosoDubIsGated is the canary for the Todo Poderoso
 // report. TopCine offers the movie Dublado, but only on 1take.top, which
-// answers every request with a Cloudflare Turnstile — so GoAnime plays it
+// answers every request with a Cloudflare Turnstile — so AniLoom plays it
 // through the panel, whose dub servers are dead, and asks before falling back
 // to the original audio. The day this fails, the dub is reachable over plain
-// HTTP and GoAnime should play it straight from TopCine's player.
+// HTTP and AniLoom should play it straight from TopCine's player.
 func TestLiveTopCineTodoPoderosoDubIsGated(t *testing.T) {
 	skipUnlessLive(t)
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
@@ -109,6 +109,6 @@ func TestLiveTopCineTodoPoderosoDubIsGated(t *testing.T) {
 	}
 	lower := strings.ToLower(string(page))
 	if !strings.Contains(lower, "turnstile") && !strings.Contains(lower, "challenges.cloudflare.com") {
-		t.Errorf("%s answers without a browser check now: GoAnime could play TopCine's Dublado directly (api/topcine.go)", *rec.DubbedURL)
+		t.Errorf("%s answers without a browser check now: AniLoom could play TopCine's Dublado directly (api/topcine.go)", *rec.DubbedURL)
 	}
 }

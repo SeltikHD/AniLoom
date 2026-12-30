@@ -7,10 +7,10 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/downloads"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // ConfigureDownloads wires both entry points to the same destination.

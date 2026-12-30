@@ -6,17 +6,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLiveStartFlixOfficialNames drives StartFlix search → panel → official
 // record against the live sites, with no API key of any kind, and checks the
-// Plex/Jellyfin path a download lands on. Opt in with GOANIME_LIVE=1; never
+// Plex/Jellyfin path a download lands on. Opt in with ANILOOM_LIVE=1; never
 // runs in CI.
 func TestLiveStartFlixOfficialNames(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	t.Setenv("TMDB_API_KEY", "")
 	t.Setenv("OMDB_API_KEY", "")

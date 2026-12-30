@@ -6,13 +6,13 @@ import (
 	"os"
 	"strings"
 
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"charm.land/huh/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 	"golang.org/x/term"
 )
 

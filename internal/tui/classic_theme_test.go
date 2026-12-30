@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -36,7 +36,7 @@ func TestTheOriginalLayoutIsAThemeOfItsOwn(t *testing.T) {
 		assert.True(t, theme.NERV, name)
 		assert.False(t, theme.Classic, name)
 	}
-	assert.False(t, themeNamed(t, "goanime").Classic)
+	assert.False(t, themeNamed(t, "aniloom").Classic)
 }
 
 func TestClassicThemesPairWithTheQuietOnes(t *testing.T) {

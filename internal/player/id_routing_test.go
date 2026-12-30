@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tracking"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tracking"
 	"github.com/stretchr/testify/require"
 )
 

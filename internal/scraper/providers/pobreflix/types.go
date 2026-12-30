@@ -7,7 +7,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 )
 
 // SourceName is the canonical Source string Pobreflix results carry.
@@ -139,7 +139,7 @@ func isMediaFile(raw string) bool {
 	return mediaExts[strings.ToLower(path.Ext(u.Path))]
 }
 
-// Direct reports whether the server is a file GoAnime can hand to the player.
+// Direct reports whether the server is a file AniLoom can hand to the player.
 // Since 2026-10-27 the site lists one "Player Principal" per audio whose URL is
 // a streambetter.lol page that answers only after a Cloudflare Turnstile
 // (HTML titled "Verificando..."); that is not a file, and returning it as a

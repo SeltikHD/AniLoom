@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // Tests of the tests. The guards of the 2026-11-23 rebuild (mirror_query_test,

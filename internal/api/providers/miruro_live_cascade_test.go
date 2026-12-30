@@ -9,17 +9,17 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLiveMiruroThroughRegistry drives the real registry the way the app does:
 // search fan-out → Resolve → FetchEpisodes → FetchStreamURL, then fetches the
 // playlist with the Referer and Origin the provider published, which is what
-// mpv will send. Opt in with GOANIME_LIVE=1; never runs in CI.
+// mpv will send. Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestLiveMiruroThroughRegistry(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	util.InitLogger()
 	ctx := context.Background()

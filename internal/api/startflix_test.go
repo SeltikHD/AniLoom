@@ -10,12 +10,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/movie"
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/movie"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -523,7 +523,7 @@ func TestGetStartFlixStreamURL_HistoryRebuildOfDeadSeriesMarksTitle(t *testing.T
 }
 
 // A players list whose only entry has an unusable URL used to be described as
-// "servers GoAnime can't play yet ()", an empty host list.
+// "servers AniLoom can't play yet ()", an empty host list.
 func TestGetStartFlixStreamURL_UnusablePlayerURLMessage(t *testing.T) {
 	useFakeStartFlix(t, 0, 0)
 	media := &models.Anime{Name: "Show", URL: "https://www.startflix.test/series/show/", Source: "StartFlix", MediaType: models.MediaTypeTV}

@@ -3,18 +3,13 @@ package tui
 import (
 	"charm.land/lipgloss/v2"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
-// Theme contains the shared visual language for GoAnime's interactive screens.
+// Theme contains the shared visual language for AniLoom's interactive screens.
 //
-// It follows goanime.online: an ink ground, paper panels, crimson as the only
-// accent, square corners and hard shadows. On a dark terminal the values are
-// the site's own; on a light one the panel turns to ink so it still stands
-// out, and crimson replaces the light accent, which is too faint on white.
-//
-// Contrast on the ink ground: text 16:1, soft 12:1, muted 6.4:1, primary
-// 6.6:1, white on crimson 8.1:1. On paper: ink-soft 8.8:1, crimson 6.8:1.
+// The default palette uses an ink ground, paper panels, and a teal accent.
+// The panel and accent colors adapt to light and dark terminals.
 type Theme struct {
 	Text    lipgloss.Style // body text
 	Soft    lipgloss.Style // secondary text that still reads as content
@@ -22,13 +17,13 @@ type Theme struct {
 	Faint   lipgloss.Style // separators; never carries meaning alone
 	Primary lipgloss.Style // the accent for text: current step, marks, prompts
 
-	Header lipgloss.Style // the GOANIME block
+	Header lipgloss.Style // the ANILOOM block
 	Gloss  lipgloss.Style // the katakana beside a label
 	Border lipgloss.Style // horizontal rules
 	Keycap lipgloss.Style // a key in the footer
 	Footer lipgloss.Style // what a key does
 
-	Selected      lipgloss.Style // the cursor row, filled in crimson
+	Selected      lipgloss.Style // the cursor row, filled with the accent
 	SelectedMuted lipgloss.Style // secondary text on the cursor row
 	SelectedFaint lipgloss.Style // the empty part of a bar on the cursor row
 	FilterMatch   lipgloss.Style // matched characters while filtering
@@ -55,7 +50,7 @@ type Theme struct {
 	NERVBorder lipgloss.Style // the frame of a NERV panel
 }
 
-// NewTheme builds the deterministic light or dark GoAnime theme.
+// NewTheme builds the deterministic light or dark AniLoom theme.
 func NewTheme(isDark bool) Theme {
 	p, _ := themes.Builtin()[0].Palette(isDark)
 	return BuildTheme(&p)

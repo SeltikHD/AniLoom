@@ -12,9 +12,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/plutotv"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // The adapter must stay a ContextualScraper: the registry's fan-out hands it
@@ -169,7 +169,7 @@ func TestPlutoTVAdapterStreamHonoursTheQualityOption(t *testing.T) {
 func adapterPlaylist(t *testing.T, target string) string {
 	t.Helper()
 	require.True(t, util.IsLocalProxyURL(target), "the loopback address, not the CDN's: %s", target)
-	resp, err := http.Get(target) //nolint:noctx // GoAnime's own loopback playlist
+	resp, err := http.Get(target) //nolint:noctx // AniLoom's own loopback playlist
 	require.NoError(t, err)
 	defer func() { _ = resp.Body.Close() }()
 	require.Equal(t, http.StatusOK, resp.StatusCode)

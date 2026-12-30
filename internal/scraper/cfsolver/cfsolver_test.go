@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 const testUA = "Mozilla/5.0 (iPhone; test)"
@@ -129,7 +129,7 @@ func TestDiscoverFindsBinaryInConfigFolderWithEmbeddedProfile(t *testing.T) {
 	if err != nil {
 		t.Skip(err)
 	}
-	dir := filepath.Join(cfg, "goanime", "cfsolve")
+	dir := filepath.Join(cfg, "aniloom", "cfsolve")
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		t.Fatal(err)
 	}
@@ -258,16 +258,16 @@ func TestSolveChallengeNeedsHTTPSAndMarksTheCookie(t *testing.T) {
 	}
 }
 
-// The browser profile is always GoAnime's own embedded copy. A stray variable
+// The browser profile is always AniLoom's own embedded copy. A stray variable
 // pointing somewhere else must neither redirect it nor disable the solver.
 func TestDiscoverIgnoresAForeignProfilePath(t *testing.T) {
 	isolate(t)
 	s := fakeTool(t, "true")
 	t.Setenv(envBin, s.Bin)
-	t.Setenv("GOANIME_CFSOLVE_PROFILE", filepath.Join(t.TempDir(), "missing.json"))
+	t.Setenv("ANILOOM_CFSOLVE_PROFILE", filepath.Join(t.TempDir(), "missing.json"))
 	got, ok := Discover()
 	if !ok {
-		t.Fatal("a stray GOANIME_CFSOLVE_PROFILE disabled the solver")
+		t.Fatal("a stray ANILOOM_CFSOLVE_PROFILE disabled the solver")
 	}
 	if strings.Contains(got.Profile, "missing.json") {
 		t.Errorf("profile followed the variable: %s", got.Profile)
@@ -296,8 +296,8 @@ func TestSolveChallengeProfileMismatchIsActionable(t *testing.T) {
 	}
 }
 
-// A cfsolve an earlier GoAnime left in the config folder must not be used: only
-// GOANIME_CFSOLVE_BIN turns the tool on.
+// A cfsolve an earlier AniLoom left in the config folder must not be used: only
+// ANILOOM_CFSOLVE_BIN turns the tool on.
 func TestRegisterConfiguredNeedsTheVariable(t *testing.T) {
 	cfg := t.TempDir()
 	for _, key := range []string{"HOME", "XDG_CONFIG_HOME", "XDG_CACHE_HOME", "AppData", "LocalAppData"} {
@@ -309,7 +309,7 @@ func TestRegisterConfiguredNeedsTheVariable(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	bin := filepath.Join(dir, "goanime", "cfsolve", localBinaryName(runtime.GOOS))
+	bin := filepath.Join(dir, "aniloom", "cfsolve", localBinaryName(runtime.GOOS))
 	if err := os.MkdirAll(filepath.Dir(bin), 0o750); err != nil {
 		t.Fatal(err)
 	}
@@ -319,10 +319,10 @@ func TestRegisterConfiguredNeedsTheVariable(t *testing.T) {
 
 	t.Setenv(envBin, "")
 	if RegisterConfigured() || netx.ChallengeSolverAvailable() {
-		t.Error("a leftover cfsolve was registered without GOANIME_CFSOLVE_BIN")
+		t.Error("a leftover cfsolve was registered without ANILOOM_CFSOLVE_BIN")
 	}
 	t.Setenv(envBin, bin)
 	if !RegisterConfigured() || !netx.ChallengeSolverAvailable() {
-		t.Error("GOANIME_CFSOLVE_BIN did not register the binary it names")
+		t.Error("ANILOOM_CFSOLVE_BIN did not register the binary it names")
 	}
 }

@@ -14,7 +14,7 @@ import (
 func TestIsMPVConnectionDeadKnowsWindowsPipeErrors(t *testing.T) {
 	t.Parallel()
 	for _, msg := range []string{
-		`open \\.\pipe\goanime_mpv_18e90d225a2f5c34: The system cannot find the file specified.`,
+		`open \\.\pipe\aniloom_mpv_18e90d225a2f5c34: The system cannot find the file specified.`,
 		`open \\.\pipe\x: The system cannot find the path specified.`,
 		"read \\\\.\\pipe\\x: The pipe has been ended.",
 		"write \\\\.\\pipe\\x: The pipe is being closed.",
@@ -25,12 +25,12 @@ func TestIsMPVConnectionDeadKnowsWindowsPipeErrors(t *testing.T) {
 
 func TestPlayerGone(t *testing.T) {
 	t.Parallel()
-	assert.True(t, playerGone("/tmp/goanime_mpv_does_not_exist.sock"), "no socket: mpv has exited")
+	assert.True(t, playerGone("/tmp/aniloom_mpv_does_not_exist.sock"), "no socket: mpv has exited")
 }
 
 func TestSeekToResumePositionReportsAClosedPlayer(t *testing.T) {
 	t.Parallel()
-	assert.False(t, seekToResumePosition("/tmp/goanime_mpv_does_not_exist.sock", 30),
+	assert.False(t, seekToResumePosition("/tmp/aniloom_mpv_does_not_exist.sock", 30),
 		"the player closed before the video was ready: say so instead of seeking a dead socket")
-	assert.True(t, seekToResumePosition("/tmp/goanime_mpv_does_not_exist.sock", 0), "nothing to seek")
+	assert.True(t, seekToResumePosition("/tmp/aniloom_mpv_does_not_exist.sock", 0), "nothing to seek")
 }

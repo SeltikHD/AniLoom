@@ -8,10 +8,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
 )
 
 // Back on the TRY screen (esc on an empty box) goes to the SEARCH home screen,

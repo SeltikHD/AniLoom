@@ -7,17 +7,17 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TopCine flow. The catalog is plain HTTP, but the one host its player serves
 // video from (1take.top) answers only after a Cloudflare Turnstile, which
-// GoAnime does not solve (checked 2026-10-09). Every TopCine page names its
+// AniLoom does not solve (checked 2026-10-09). Every TopCine page names its
 // title's TMDB id, though, and the StartFlix panel is keyed by that same id —
 // by IMDb id for movies, which the official-record lookup links keylessly — so
 // a TopCine title plays through the panel's player hosts. From the panel on,
@@ -79,7 +79,7 @@ func describeTopCineErr(media *models.Anime, err error) error {
 	case errors.Is(err, topcine.ErrNoPlayer):
 		return &friendlyError{cause: err, msg: tui.UIText("TopCine has no player for this title yet. Try searching it on another source.", "O TopCine ainda não tem um reprodutor para este título. Busque em outra fonte.")}
 	case errors.Is(err, ErrTopCineNoIMDb):
-		return &friendlyError{cause: err, msg: tui.UIText("GoAnime couldn't link this TopCine movie to the servers it plays from. Try searching it on StartFlix.", "O GoAnime não conseguiu localizar os servidores deste filme do TopCine. Tente buscar no StartFlix.")}
+		return &friendlyError{cause: err, msg: tui.UIText("AniLoom couldn't link this TopCine movie to the servers it plays from. Try searching it on StartFlix.", "O AniLoom não conseguiu localizar os servidores deste filme do TopCine. Tente buscar no StartFlix.")}
 	case errors.Is(err, startflix.ErrNotOnPanel), errors.Is(err, startflix.ErrNoPanel):
 		return &friendlyError{cause: err, msg: topCineUnplayableMessage(media)}
 	default:
@@ -96,7 +96,7 @@ var tcLanguagesFn = func(ctx context.Context, playerURL string) (topcine.Languag
 // TopCine's own player whether it has the video at all, so the user learns
 // whether waiting can help.
 func topCineUnplayableMessage(media *models.Anime) string {
-	fallback := tui.UIText("TopCine has this title only on a server that asks for a browser check GoAnime can't pass. Try searching it on another source.", "O único servidor deste título no TopCine exige uma verificação pelo navegador. Tente outra fonte.")
+	fallback := tui.UIText("TopCine has this title only on a server that asks for a browser check AniLoom can't pass. Try searching it on another source.", "O único servidor deste título no TopCine exige uma verificação pelo navegador. Tente outra fonte.")
 	langs, err := topCineLanguages(media)
 	switch {
 	case err != nil:
@@ -106,7 +106,7 @@ func topCineUnplayableMessage(media *models.Anime) string {
 		return tui.UIText("TopCine has no video for this title yet. Try again later, or search it on another source.", "O TopCine ainda não tem vídeo para este título. Tente mais tarde ou busque em outra fonte.")
 	case len(langs.Hosts) > 0:
 		return tui.UIText("TopCine plays this title only on ", "O TopCine só reproduz este título em ") + strings.Join(langs.Hosts, ", ") +
-			tui.UIText(", which asks for a browser check GoAnime can't pass. Try searching it on another source.", ", que exige uma verificação pelo navegador. Busque em outra fonte.")
+			tui.UIText(", which asks for a browser check AniLoom can't pass. Try searching it on another source.", ", que exige uma verificação pelo navegador. Busque em outra fonte.")
 	default:
 		return fallback
 	}
@@ -133,7 +133,7 @@ func topCineLanguages(media *models.Anime) (topcine.Languages, error) {
 
 // topCineAudioLine says where TopCine's own player keeps the audio the user
 // wanted, when it has it — the Dublado and Legendado of Todo Poderoso both sit
-// on 1take.top, behind a Turnstile GoAnime does not solve (checked
+// on 1take.top, behind a Turnstile AniLoom does not solve (checked
 // 2026-10-21). "" for another source, or when the player cannot tell.
 func topCineAudioLine(media *models.Anime, want startflix.Audio) string {
 	if !isTopCine(media) {
@@ -149,7 +149,7 @@ func topCineAudioLine(media *models.Anime, want startflix.Audio) string {
 		return ""
 	}
 	return tui.UIText("TopCine's own player has it ", "O reprodutor do TopCine oferece este título em ") + string(want) + tui.UIText(" only on ", " apenas em ") + strings.Join(langs.Hosts, ", ") +
-		tui.UIText(", which asks for a browser check GoAnime can't pass.", ", que exige uma verificação pelo navegador.")
+		tui.UIText(", which asks for a browser check AniLoom can't pass.", ", que exige uma verificação pelo navegador.")
 }
 
 // topCineAnyPlayer picks a player to ask about the title: the movie's, or an

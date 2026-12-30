@@ -24,8 +24,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // ErrSeparateAudioTracks is returned when a master playlist contains separate

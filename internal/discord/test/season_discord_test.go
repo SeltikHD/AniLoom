@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 )
 

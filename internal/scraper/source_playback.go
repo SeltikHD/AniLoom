@@ -12,13 +12,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/plutotv"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pomfy"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/pomfy"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
 )
 
 // playbackTitles is how many search results a playback probe tries: one title

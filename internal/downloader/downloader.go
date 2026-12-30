@@ -13,14 +13,14 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers/metadata"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/metadata"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 	"github.com/lrstanley/go-ytdlp"
 )
 
@@ -1338,7 +1338,7 @@ func (m *progressModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-// View renders the download in the GoAnime theme (tui.RenderTransfer).
+// View renders the download in the AniLoom theme (tui.RenderTransfer).
 func (m *progressModel) View() tea.View {
 	m.mu.Lock()
 	defer m.mu.Unlock()

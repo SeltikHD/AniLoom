@@ -1,5 +1,5 @@
 // Package miruro is the leaf scraper for miruro.cx, the English source
-// upstream ani-cli moved to on 2026-11-25 (pystardust/ani-cli#1993). GoAnime
+// upstream ani-cli moved to on 2026-11-25 (pystardust/ani-cli#1993). AniLoom
 // keeps HiAnime beside it: both still worked when this was written, and two
 // English sources survive one of them going dark.
 //
@@ -28,6 +28,6 @@
 //	anime:   https://miruro.cx/info/<id>
 //	episode: https://miruro.cx/watch/<id>/<slug>?ep=<number>
 //
-// Audio: subtitled is preferred, dubbed is the fallback; GOANIME_MIRURO_AUDIO
+// Audio: subtitled is preferred, dubbed is the fallback; ANILOOM_MIRURO_AUDIO
 // overrides the preference.
 package miruro

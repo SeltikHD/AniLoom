@@ -25,9 +25,9 @@ func dbPathFor(goos, home, localAppData string) string {
 		if localAppData == "" {
 			localAppData = filepath.Join(home, "AppData", "Local")
 		}
-		return filepath.Join(localAppData, "GoAnime", "tracking", "progress.db")
+		return filepath.Join(localAppData, "AniLoom", "tracking", "progress.db")
 	}
-	return filepath.Join(home, ".local", "goanime", "tracking", "progress.db")
+	return filepath.Join(home, ".local", "aniloom", "tracking", "progress.db")
 }
 
 // sharedTracker opens (once, globally cached) the database for callers that

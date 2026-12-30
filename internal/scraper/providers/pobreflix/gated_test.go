@@ -15,7 +15,7 @@ import (
 // 2026-10-27: every Pobreflix page began listing one "Player Principal" per
 // audio, whose URL is a streambetter.lol page. That page answers with HTML
 // titled "Verificando..." and a Cloudflare Turnstile; no media is behind it
-// until a browser passes the check. GoAnime counted any listed URL as a file,
+// until a browser passes the check. AniLoom counted any listed URL as a file,
 // returned the challenge page as the stream, and never tried its fallbacks, so
 // the dub that played days earlier (a public MP4) stopped playing for every
 // title. The fixtures below are the live pages' JSON, copied verbatim.

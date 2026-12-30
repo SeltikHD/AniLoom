@@ -9,16 +9,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLiveAnimesDigitalChain walks search -> episodes -> stream and verifies
-// the extracted playlist. Opt in with GOANIME_LIVE=1; never runs in CI.
+// the extracted playlist. Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestLiveAnimesDigitalChain(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
@@ -71,10 +71,10 @@ func TestLiveAnimesDigitalChain(t *testing.T) {
 // first piece of video with the Referer the player sends; otherwise player 2's
 // Blogger video. An episode neither player has is allowed only as the
 // media-offline error, never as a URL that plays nothing. Opt in with
-// GOANIME_LIVE=1; never runs in CI.
+// ANILOOM_LIVE=1; never runs in CI.
 func TestLiveAnimesDigitalReportedTitlesPlay(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	titles := map[string]string{
 		"Cyberpunk: Edgerunners 2": "/anime/a/cyberpunk-edgerunners-2-2",

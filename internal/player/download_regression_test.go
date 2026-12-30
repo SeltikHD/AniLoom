@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 	"charm.land/log/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -29,7 +29,7 @@ func (fn roundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {
 }
 
 func TestDownloadDirectHTTPWithClientDownloadsMockVideoAndTracksProgress(t *testing.T) {
-	payload := bytes.Repeat([]byte("goanime-video-payload"), 32*1024)
+	payload := bytes.Repeat([]byte("aniloom-video-payload"), 32*1024)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet || r.URL.Path != "/episode.mp4" {
 			http.Error(w, "unexpected request", http.StatusBadRequest)
@@ -272,7 +272,7 @@ func TestHandleBatchDownloadRangeReturnsBatchErrorForAnimeFireNoStream(t *testin
 		_, _ = w.Write([]byte(`{"data":{"streams":[]}}`))
 	}))
 	defer server.Close()
-	t.Setenv("GOANIME_ANIMEFIRE_API", server.URL)
+	t.Setenv("ANILOOM_ANIMEFIRE_API", server.URL)
 
 	SetAnimeName("JUJUTSU KAISEN Season 2", 2)
 	SetExactMediaType(string(models.MediaTypeAnime))

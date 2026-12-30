@@ -22,9 +22,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // Abyss (abyss.to; on StartFlix's panel as playembedapi.site) is the host most

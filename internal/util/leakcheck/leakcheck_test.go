@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util/leakcheck"
+	"aniloom.local/aniloom/internal/util/leakcheck"
 )
 
 // TestCheckerDetectsARealLeak is the self-test that keeps the CI gate honest: a

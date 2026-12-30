@@ -8,18 +8,18 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // Saved source choices: what the user switched on or off in the TUI's SOURCES
 // screen. A choice is "on", "off", or absent (the source's own default). It is
 // a SEARCH choice only: a source switched off here stays resolvable, so history
 // saved from it still opens (see internal/api/source/enablement.go for why the
-// two must not be conflated). The env lists (GOANIME_ENABLED_SOURCES /
-// GOANIME_DISABLED_SOURCES) outrank it, which keeps scripts and CI
+// two must not be conflated). The env lists (ANILOOM_ENABLED_SOURCES /
+// ANILOOM_DISABLED_SOURCES) outrank it, which keeps scripts and CI
 // predictable whatever a desktop session saved.
 
-// sourcePrefsFile is the file name inside the goanime config folder.
+// sourcePrefsFile is the file name inside the aniloom config folder.
 const sourcePrefsFile = "sources.json"
 
 // sourcePrefsVersion is the file format; a newer file than this is not read.
@@ -80,13 +80,13 @@ func ResetSourcePrefs() {
 	sourcePrefsMu.Unlock()
 }
 
-// SourcePrefsPath is where the choices live: <user config dir>/goanime/sources.json.
+// SourcePrefsPath is where the choices live: <user config dir>/aniloom/sources.json.
 func SourcePrefsPath() (string, error) {
 	dir, err := userConfigDir()
 	if err != nil {
 		return "", fmt.Errorf("source preferences: no config folder: %w", err)
 	}
-	return filepath.Join(dir, "goanime", sourcePrefsFile), nil
+	return filepath.Join(dir, "aniloom", sourcePrefsFile), nil
 }
 
 // LoadSourcePrefs replaces the in-memory choices with the file's. A missing
@@ -106,7 +106,7 @@ func LoadSourcePrefs(path string) error {
 		return fmt.Errorf("source preferences: %s is not valid: %w", path, err)
 	}
 	if doc.Version > sourcePrefsVersion {
-		return fmt.Errorf("source preferences: %s is version %d, this GoAnime reads up to %d", path, doc.Version, sourcePrefsVersion)
+		return fmt.Errorf("source preferences: %s is version %d, this AniLoom reads up to %d", path, doc.Version, sourcePrefsVersion)
 	}
 	next := make(map[string]bool, len(doc.Sources))
 	for name, on := range doc.Sources {

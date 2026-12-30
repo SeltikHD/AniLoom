@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // FileVersion is the theme file format. A newer file than this is not read.
@@ -16,7 +16,7 @@ const FileVersion = 1
 const MaxNameLength = 32
 
 // reserved are names a theme cannot take: they mean something else in
-// GOANIME_THEME and --theme.
+// ANILOOM_THEME and --theme.
 var reserved = map[string]bool{"auto": true, "light": true, "dark": true, "default": true, "none": true}
 
 // fileDoc is the JSON a theme file holds.
@@ -67,7 +67,7 @@ func ParseFile(data []byte, stem string) (Def, error) {
 		return Def{}, fmt.Errorf("not valid JSON: %w", err)
 	}
 	if doc.Version > FileVersion {
-		return Def{}, fmt.Errorf("file is version %d, this GoAnime reads up to %d", doc.Version, FileVersion)
+		return Def{}, fmt.Errorf("file is version %d, this AniLoom reads up to %d", doc.Version, FileVersion)
 	}
 
 	var errs []error

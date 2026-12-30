@@ -4,7 +4,7 @@ import (
 	"sync"
 )
 
-// Catalog is every theme GoAnime can use right now: the built-in ones and the
+// Catalog is every theme AniLoom can use right now: the built-in ones and the
 // user's files. It is safe for concurrent use.
 type Catalog struct {
 	store Store
@@ -25,7 +25,7 @@ func NewCatalog(store Store) *Catalog {
 // Store is the store the catalog reads from.
 func (c *Catalog) Store() Store { return c.store }
 
-// Reload reads the user's theme files again, so a file edited while GoAnime
+// Reload reads the user's theme files again, so a file edited while AniLoom
 // runs shows up without a restart. The previous list is replaced only when the
 // folder can be read.
 func (c *Catalog) Reload() {

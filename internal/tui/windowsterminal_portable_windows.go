@@ -63,11 +63,11 @@ func installPortableWindowsTerminal() (string, bool) {
 		if err == nil {
 			return wt, true
 		}
-		fmt.Fprintf(os.Stderr, "GoAnime: the bundled Windows Terminal failed: %v; trying a download...\n", err)
+		fmt.Fprintf(os.Stderr, "AniLoom: the bundled Windows Terminal failed: %v; trying a download...\n", err)
 	}
 	wt, err := downloadPortableWindowsTerminal()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "GoAnime: could not download a private Windows Terminal: %v\n", err)
+		fmt.Fprintf(os.Stderr, "AniLoom: could not download a private Windows Terminal: %v\n", err)
 		return "", false
 	}
 	return wt, true
@@ -82,12 +82,12 @@ func installBundledWindowsTerminal() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("open the bundled Windows Terminal archive: %w", err)
 	}
-	fmt.Fprintln(os.Stderr, "GoAnime: installing the bundled Windows Terminal...")
+	fmt.Fprintln(os.Stderr, "AniLoom: installing the bundled Windows Terminal...")
 	wt, err := installWindowsTerminalArchive(reader, root)
 	if err != nil {
 		return "", err
 	}
-	fmt.Fprintln(os.Stderr, "GoAnime: Windows Terminal is ready.")
+	fmt.Fprintln(os.Stderr, "AniLoom: Windows Terminal is ready.")
 	return wt, nil
 }
 
@@ -112,9 +112,9 @@ func downloadPortableWindowsTerminal() (string, error) {
 		return "", err
 	}
 	if asset.Size > 0 {
-		fmt.Fprintf(os.Stderr, "GoAnime: downloading Windows Terminal %s (%.1f MB)...\n", release.TagName, float64(asset.Size)/(1<<20))
+		fmt.Fprintf(os.Stderr, "AniLoom: downloading Windows Terminal %s (%.1f MB)...\n", release.TagName, float64(asset.Size)/(1<<20))
 	} else {
-		fmt.Fprintf(os.Stderr, "GoAnime: downloading Windows Terminal %s...\n", release.TagName)
+		fmt.Fprintf(os.Stderr, "AniLoom: downloading Windows Terminal %s...\n", release.TagName)
 	}
 
 	zipFile, err := os.CreateTemp(root, "download-*.zip")
@@ -140,19 +140,19 @@ func downloadPortableWindowsTerminal() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	fmt.Fprintln(os.Stderr, "GoAnime: Windows Terminal is ready.")
+	fmt.Fprintln(os.Stderr, "AniLoom: Windows Terminal is ready.")
 	return wt, nil
 }
 
 // portableWindowsTerminalRoot is the per-user directory for the fallback
-// build. It lives under GoAnime's own data directory instead of the aliases
+// build. It lives under AniLoom's own data directory instead of the aliases
 // Windows reserves for installed packages.
 func portableWindowsTerminalRoot() (string, error) {
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" {
 		return "", errors.New("LOCALAPPDATA is not set")
 	}
-	return filepath.Join(local, "GoAnime", "WindowsTerminal"), nil
+	return filepath.Join(local, "AniLoom", "WindowsTerminal"), nil
 }
 
 func portableWindowsTerminalPath() (string, bool) {
@@ -191,7 +191,7 @@ func fetchWindowsTerminalRelease(ctx context.Context) (windowsTerminalRelease, e
 		return windowsTerminalRelease{}, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "GoAnime")
+	req.Header.Set("User-Agent", "AniLoom")
 	// #nosec G107 -- fixed GitHub API URL; the parsed assets are downloaded
 	// from github.com and checked against GitHub's digest when available.
 	resp, err := windowsTerminalLookupClient.Do(req)

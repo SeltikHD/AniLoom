@@ -16,10 +16,10 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 // VideoUpscaleConfig holds configuration for video upscaling
@@ -124,7 +124,7 @@ func (v *VideoUpscaler) UpscaleVideo(ctx context.Context) error {
 	util.Info("Starting video upscaling with Anime4K algorithm...")
 
 	// Create temporary directory for frames
-	tempDir, err := os.MkdirTemp("", "goanime_upscale_")
+	tempDir, err := os.MkdirTemp("", "aniloom_upscale_")
 	if err != nil {
 		return fmt.Errorf("failed to create temp directory: %w", err)
 	}
@@ -546,7 +546,7 @@ func (m *upscaleProgressModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-// View renders the upscale in the GoAnime theme (tui.RenderTransfer).
+// View renders the upscale in the AniLoom theme (tui.RenderTransfer).
 func (m *upscaleProgressModel) View() tea.View {
 	m.mu.Lock()
 	completed := m.completed

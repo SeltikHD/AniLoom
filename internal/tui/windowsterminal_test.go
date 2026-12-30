@@ -60,24 +60,24 @@ func windowsTerminalLaunchCases() []windowsTerminalLaunchCase {
 		windowsTerminalLaunchCase{
 			name:        "the relaunched child must not loop",
 			goos:        "windows",
-			env:         []string{"GOANIME_WT_RELAUNCH=1"},
+			env:         []string{"ANILOOM_WT_RELAUNCH=1"},
 			interactive: true,
 			classic:     true,
 			sole:        true,
 		},
 		windowsTerminalLaunchCase{
-			name:        "GOANIME_TERMINAL=auto keeps the default",
+			name:        "ANILOOM_TERMINAL=auto keeps the default",
 			goos:        "windows",
-			env:         []string{"GOANIME_TERMINAL=auto"},
+			env:         []string{"ANILOOM_TERMINAL=auto"},
 			interactive: true,
 			classic:     true,
 			sole:        true,
 			want:        true,
 		},
 		windowsTerminalLaunchCase{
-			name:        "GOANIME_TERMINAL is trimmed and case-folded",
+			name:        "ANILOOM_TERMINAL is trimmed and case-folded",
 			goos:        "windows",
-			env:         []string{"GOANIME_TERMINAL= Off "},
+			env:         []string{"ANILOOM_TERMINAL= Off "},
 			interactive: true,
 			classic:     true,
 			sole:        true,
@@ -85,9 +85,9 @@ func windowsTerminalLaunchCases() []windowsTerminalLaunchCase {
 	)
 	for _, value := range windowsTerminalOptOuts {
 		cases = append(cases, windowsTerminalLaunchCase{
-			name:        "GOANIME_TERMINAL=" + value + " opts out",
+			name:        "ANILOOM_TERMINAL=" + value + " opts out",
 			goos:        "windows",
-			env:         []string{"GOANIME_TERMINAL=" + value},
+			env:         []string{"ANILOOM_TERMINAL=" + value},
 			interactive: true,
 			classic:     true,
 			sole:        true,
@@ -156,14 +156,14 @@ func TestWindowsTerminalLaunchTableCoversEveryOptOut(t *testing.T) {
 	covered := make(map[string]bool)
 	for _, tt := range windowsTerminalLaunchCases() {
 		for _, item := range tt.env {
-			value, ok := strings.CutPrefix(item, "GOANIME_TERMINAL=")
+			value, ok := strings.CutPrefix(item, "ANILOOM_TERMINAL=")
 			if ok {
 				covered[strings.ToLower(strings.TrimSpace(value))] = true
 			}
 		}
 	}
 	for _, optOut := range windowsTerminalOptOuts {
-		assert.True(t, covered[optOut], "decision table is missing GOANIME_TERMINAL=%s", optOut)
+		assert.True(t, covered[optOut], "decision table is missing ANILOOM_TERMINAL=%s", optOut)
 	}
 }
 
@@ -177,26 +177,26 @@ func TestWindowsTerminalOptOutAliases(t *testing.T) {
 		require.False(t, seen[value], "duplicate opt-out alias %q", value)
 		seen[value] = true
 
-		assert.True(t, windowsTerminalDisabled([]string{"GOANIME_TERMINAL=" + value}), value)
-		assert.True(t, windowsTerminalDisabled([]string{"GOANIME_TERMINAL=" + strings.ToUpper(value)}), value)
+		assert.True(t, windowsTerminalDisabled([]string{"ANILOOM_TERMINAL=" + value}), value)
+		assert.True(t, windowsTerminalDisabled([]string{"ANILOOM_TERMINAL=" + strings.ToUpper(value)}), value)
 	}
 	assert.False(t, windowsTerminalDisabled(nil))
-	assert.False(t, windowsTerminalDisabled([]string{"GOANIME_TERMINAL="}))
-	assert.False(t, windowsTerminalDisabled([]string{"GOANIME_TERMINAL=auto"}))
+	assert.False(t, windowsTerminalDisabled([]string{"ANILOOM_TERMINAL="}))
+	assert.False(t, windowsTerminalDisabled([]string{"ANILOOM_TERMINAL=auto"}))
 }
 
 func TestWindowsTerminalArgs(t *testing.T) {
 	t.Parallel()
 
 	got := windowsTerminalArgs(
-		`C:\Program Files\GoAnime\goanime.exe`,
+		`C:\Program Files\AniLoom\aniloom.exe`,
 		`C:\Users\ana\go anime; backup`,
 		[]string{"--debug", "a;b", ""},
 	)
 	want := []string{
 		"-w", "-1", "new-tab",
 		"-d", `C:\Users\ana\go anime\; backup`,
-		"--", `C:\Program Files\GoAnime\goanime.exe`,
+		"--", `C:\Program Files\AniLoom\aniloom.exe`,
 		"--debug", `a\;b`, "",
 	}
 	assert.True(t, slices.Equal(want, got), "got %q, want %q", got, want)
@@ -205,8 +205,8 @@ func TestWindowsTerminalArgs(t *testing.T) {
 func TestWindowsTerminalArgsWithoutWorkingDirectory(t *testing.T) {
 	t.Parallel()
 
-	got := windowsTerminalArgs(`C:\GoAnime\goanime.exe`, "", nil)
-	want := []string{"-w", "-1", "new-tab", "--", `C:\GoAnime\goanime.exe`}
+	got := windowsTerminalArgs(`C:\AniLoom\aniloom.exe`, "", nil)
+	want := []string{"-w", "-1", "new-tab", "--", `C:\AniLoom\aniloom.exe`}
 	assert.True(t, slices.Equal(want, got), "got %q, want %q", got, want)
 }
 
@@ -227,8 +227,8 @@ func TestMainRelaunchesBeforeTouchingTheConsole(t *testing.T) {
 	t.Parallel()
 
 	fset := token.NewFileSet()
-	file, err := parser.ParseFile(fset, "../../cmd/goanime/main.go", nil, parser.SkipObjectResolution)
-	require.NoError(t, err, "cmd/goanime/main.go must parse")
+	file, err := parser.ParseFile(fset, "../../cmd/aniloom/main.go", nil, parser.SkipObjectResolution)
+	require.NoError(t, err, "cmd/aniloom/main.go must parse")
 
 	var relaunchPos, vtPos token.Pos
 	ast.Inspect(file, func(n ast.Node) bool {
@@ -493,7 +493,7 @@ func TestInstallWindowsTerminalArchiveRejectsSymlink(t *testing.T) {
 // identifiers used by the handoff cascade scenarios.
 const (
 	testWindowsTerminalAlias   = `C:\Users\ana\AppData\Local\Microsoft\WindowsApps\wt.exe`
-	testWindowsTerminalPrivate = `C:\Users\ana\AppData\Local\GoAnime\WindowsTerminal\current\wt.exe`
+	testWindowsTerminalPrivate = `C:\Users\ana\AppData\Local\AniLoom\WindowsTerminal\current\wt.exe`
 	testWinget                 = `C:\Users\ana\AppData\Local\Microsoft\WindowsApps\winget.exe`
 )
 
@@ -971,7 +971,7 @@ func TestWindowsTerminalNoticeMessagesAreDistinct(t *testing.T) {
 	messages := make(map[string]string)
 	for _, constant := range terminalNoticeConstants(t) {
 		message := windowsTerminalNoticeMessage(constant.value)
-		assert.Contains(t, message, "GoAnime:")
+		assert.Contains(t, message, "AniLoom:")
 		other, duplicate := messages[message]
 		assert.False(t, duplicate, "%s and %s share a message", constant.name, other)
 		messages[message] = constant.name
@@ -1001,14 +1001,8 @@ func TestInstallerIsPerUser(t *testing.T) {
 	assert.Contains(t, text, `StringJoin(';', Kept)`)
 	assert.NotContains(t, text, `Delete(NewPath, P`,
 		"the old Pos/Delete loop leaves a stray semicolon after uninstall")
-	assert.Contains(t, text, `Uninstall\{{#MyAppId}}_is1`,
-		"the uninstall key keeps the literal braces around the GUID")
-	assert.Contains(t, text, `RegQueryStringValue(HKLM64`,
-		"1.x used x64compatible, so its uninstall key lives in the 64-bit view")
-	assert.Contains(t, text, `SuppressibleMsgBox('An older all-users installation`,
-		"silent installs and CI must not block on the 1.x warning")
-	assert.NotContains(t, text, "    MsgBox('An older all-users installation",
-		"a plain MsgBox is not suppressed by /SUPPRESSMSGBOXES")
+	assert.NotContains(t, text, "A1B2C3D4-E5F6-7890-ABCD-EF1234567890")
+	assert.NotContains(t, text, "GoAnime", "the installer is independent of upstream installations")
 	assert.NotContains(t, text, "setx", "setx must not rewrite the user PATH")
 	assert.NotContains(t, text, `Root: HKLM; Subkey: "SYSTEM\CurrentControlSet\Control\Session Manager\Environment"`)
 

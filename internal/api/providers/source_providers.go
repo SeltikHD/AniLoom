@@ -7,15 +7,15 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pomfy"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/pomfy"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // Stream-fetch indirections. Production points at the proven api layer — the
@@ -286,7 +286,7 @@ func (p *hianimeProvider) FetchStreamURL(ctx context.Context, episode *models.Ep
 // --- Miruro Provider ---
 //
 // miruro.cx is the second English source, beside HiAnime: upstream ani-cli
-// switched to it on 2026-11-25 while hianime.at still answered, so GoAnime
+// switched to it on 2026-11-25 while hianime.at still answered, so AniLoom
 // keeps both and an outage of one leaves the other.
 //
 // Priority 46 puts it before HiAnime (50) on purpose. Resolution walks the
@@ -447,10 +447,10 @@ func (p *goyabuProvider) Describe() source.Descriptor {
 		// challenge that many networks get and no plain HTTP client clears.
 		// It therefore searches by default only when a challenge solver is
 		// registered. None is since cfsolve was abandoned on 2026-12-22, unless
-		// GOANIME_CFSOLVE_BIN names one (see internal/scraper/cfsolver);
+		// ANILOOM_CFSOLVE_BIN names one (see internal/scraper/cfsolver);
 		// otherwise it stays off rather than adding a blocked source to every
-		// search. GOANIME_ENABLED_SOURCES=goyabu forces it on for a network that
-		// is not challenged, GOANIME_DISABLED_SOURCES=goyabu forces it off.
+		// search. ANILOOM_ENABLED_SOURCES=goyabu forces it on for a network that
+		// is not challenged, ANILOOM_DISABLED_SOURCES=goyabu forces it off.
 		DefaultDisabled: !netx.ChallengeSolverAvailable(),
 		Note:            goyabuNote(netx.ChallengeSolverAvailable()),
 	}

@@ -7,9 +7,9 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/animesdigital"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/animesdigital"
+	"aniloom.local/aniloom/internal/tui"
 )
 
 func TestGetAnimesDigitalEpisodesAudioChoice(t *testing.T) {

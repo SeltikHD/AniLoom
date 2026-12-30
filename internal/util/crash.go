@@ -10,8 +10,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/diag"
-	"github.com/alvarorichard/Goanime/v2/internal/version"
+	"aniloom.local/aniloom/internal/diag"
+	"aniloom.local/aniloom/internal/version"
 )
 
 // WriteCrashReport saves what a maintainer needs to fix a panic — what
@@ -36,7 +36,7 @@ func WriteCrashReport(recovered any, stack []byte) (path string, err error) {
 	env := crashEnvironment()
 
 	var b strings.Builder
-	fmt.Fprintf(&b, "===== GoAnime crash report =====\nSession  %s\nWhen     %s\nRan for  %s\n\n",
+	fmt.Fprintf(&b, "===== AniLoom crash report =====\nSession  %s\nWhen     %s\nRan for  %s\n\n",
 		sessionID, now.Format("2006-01-02 15:04:05 -07:00"), now.Sub(sessionStart).Round(time.Second))
 	fmt.Fprintf(&b, "Panic\n  %s\n\nStack (%s)\n%s\n", LogSafe(recovered), runtime.Version(), stack)
 	fmt.Fprintf(&b, "\n--- Environment ---\n%s", env)

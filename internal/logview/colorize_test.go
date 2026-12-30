@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 )
@@ -18,13 +18,13 @@ func newColorizer() *Colorizer {
 // A real session, from the header to the footer: every kind of line the file
 // holds.
 var sampleSession = []string{
-	"===== GoAnime debug session =====",
+	"===== AniLoom debug session =====",
 	"Session  3f549c79",
 	"Started  2026-11-02 18:58:09 -03:00",
-	"Log      ~/.local/share/goanime/logs/goanime_2026-11-02_18-58-09.log",
+	"Log      ~/.local/share/aniloom/logs/aniloom_2026-11-02_18-58-09.log",
 	"",
 	"This file is safe to attach to a bug report: credentials, one-time tickets and",
-	"19:13:38 [PERF] starting Goanime v2.0.0",
+	"19:13:38 [PERF] starting AniLoom v2.0.0",
 	"19:13:38 Searching for anime/media query=the-walking-dead kinds=\"[StartFlix TopCine Pobreflix]\"",
 	"",
 	"--- Environment ---",

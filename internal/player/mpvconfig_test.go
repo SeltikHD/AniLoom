@@ -73,7 +73,7 @@ func TestMPVUserConfigEnabled(t *testing.T) {
 
 func TestMPVConfigEnvName(t *testing.T) {
 	t.Parallel()
-	assert.Equal(t, "GOANIME_MPV_CONFIG", mpvConfigEnv, "documented in the README; renaming breaks users")
+	assert.Equal(t, "ANILOOM_MPV_CONFIG", mpvConfigEnv, "documented in the README; renaming breaks users")
 }
 
 // TestMPVUserConfigEnabledMeta is the metatest: it feeds the contract table
@@ -96,7 +96,7 @@ func TestMPVUserConfigEnabledMeta(t *testing.T) {
 			return !offWords[strings.ToLower(g(mpvConfigEnv))]
 		},
 		"wrong variable": func(g func(string) string) bool {
-			return mpvUserConfigEnabled(func(string) string { return g("GOANIME_MPV") })
+			return mpvUserConfigEnabled(func(string) string { return g("ANILOOM_MPV") })
 		},
 		"off word dropped": func(g func(string) string) bool {
 			v := strings.ToLower(strings.TrimSpace(g(mpvConfigEnv)))

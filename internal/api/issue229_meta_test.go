@@ -348,7 +348,7 @@ var issue229Mutants = []mutant{
 	},
 	{
 		name:  "the retry does not say it did not help",
-		edits: []codeEdit{{mpvLaunch, "\t\tfailed[i].err = fmt.Errorf(\"%w\\n\\nTrying again without GoAnime's video options (%s) did not help: %v\",\n\t\t\tfailed[i].err, strings.Join(dropped, \" \"), firstLine(err.Error()))\n", ""}},
+		edits: []codeEdit{{mpvLaunch, "\t\tfailed[i].err = fmt.Errorf(\"%w\\n\\nTrying again without AniLoom's video options (%s) did not help: %v\",\n\t\t\tfailed[i].err, strings.Join(dropped, \" \"), firstLine(err.Error()))\n", ""}},
 		kills: map[string][]string{playerPkg: {"TestStartVideoAcrossReportsWhatEachMPVSaid"}},
 	},
 	{

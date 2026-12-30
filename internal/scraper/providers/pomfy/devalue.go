@@ -3,7 +3,7 @@ package pomfy
 import (
 	"encoding/json"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // SvelteKit ships its server data as "devalue": one flat array where every

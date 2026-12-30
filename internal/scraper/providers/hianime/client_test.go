@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -97,11 +97,11 @@ func TestPreferredAudio(t *testing.T) {
 	assert.Equal(t, audioSub, preferredAudio(), "subtitled is the default")
 
 	t.Run("override", func(t *testing.T) {
-		t.Setenv("GOANIME_HIANIME_AUDIO", "dub")
+		t.Setenv("ANILOOM_HIANIME_AUDIO", "dub")
 		assert.Equal(t, audioDub, preferredAudio())
 	})
 	t.Run("unknown value falls back to sub", func(t *testing.T) {
-		t.Setenv("GOANIME_HIANIME_AUDIO", "klingon")
+		t.Setenv("ANILOOM_HIANIME_AUDIO", "klingon")
 		assert.Equal(t, audioSub, preferredAudio())
 	})
 }
@@ -528,7 +528,7 @@ func TestGetEpisodeStreamURL_UnavailableQualityKeepsTheMaster(t *testing.T) {
 }
 
 func TestGetEpisodeStreamURL_HonoursTheAudioPreference(t *testing.T) {
-	t.Setenv("GOANIME_HIANIME_AUDIO", "dub")
+	t.Setenv("ANILOOM_HIANIME_AUDIO", "dub")
 	srv := streamServer(t)
 
 	got, meta, err := NewClientForTest(srv.URL).GetEpisodeStreamURL(

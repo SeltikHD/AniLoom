@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/animesfhd"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/animesfhd"
 )
 
 func TestAnimesFHDVersionChoice(t *testing.T) {

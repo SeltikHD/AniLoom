@@ -68,14 +68,14 @@ func run(t *testing.T, color bool, args ...string) (string, string, int) {
 	return out.String(), errw.String(), code
 }
 
-const session = "===== GoAnime debug session =====\nSession  abc\n\n--- Environment ---\nSystem\n  OS / arch  linux / amd64\n--- Log ---\n" +
+const session = "===== AniLoom debug session =====\nSession  abc\n\n--- Environment ---\nSystem\n  OS / arch  linux / amd64\n--- Log ---\n" +
 	"19:13:38 Searching for anime query=naruto\n19:13:39 Provider check source=Goyabu result=challenge ms=3\n19:13:43 INFO  Loading episode...\n" +
 	"\n===== Session abc ended 19:14:10 · ran 32s · 0 warnings · 0 errors =====\n"
 
 func TestShowsTheNewestLogAsItIsWithoutColour(t *testing.T) {
 	dir := logsIn(t)
-	writeLog(t, dir, "goanime_2026-11-01_10-00-00.log", "an older session\n")
-	writeLog(t, dir, "goanime_2026-11-02_19-13-38.log", session)
+	writeLog(t, dir, "aniloom_2026-11-01_10-00-00.log", "an older session\n")
+	writeLog(t, dir, "aniloom_2026-11-02_19-13-38.log", session)
 
 	out, _, code := run(t, false)
 
@@ -83,7 +83,7 @@ func TestShowsTheNewestLogAsItIsWithoutColour(t *testing.T) {
 	assert.Equal(t, session, out, "without colour the file is printed exactly")
 }
 
-// "crash_" sorts before "goanime_", so a crash report is only ever picked by
+// "crash_" sorts before "aniloom_", so a crash report is only ever picked by
 // mistake when it is all there is.
 func TestCrashReportsAreNotSessionLogs(t *testing.T) {
 	dir := logsIn(t)
@@ -93,12 +93,12 @@ func TestCrashReportsAreNotSessionLogs(t *testing.T) {
 
 	assert.Equal(t, 1, code)
 	assert.Empty(t, out, "a crash report is not what 'logs' shows")
-	assert.Contains(t, errw, "goanime --debug")
+	assert.Contains(t, errw, "aniloom --debug")
 }
 
 func TestWithColourOnlyEscapeSequencesAreAdded(t *testing.T) {
 	dir := logsIn(t)
-	writeLog(t, dir, "goanime_2026-11-02_19-13-38.log", session)
+	writeLog(t, dir, "aniloom_2026-11-02_19-13-38.log", session)
 
 	out, _, code := run(t, true)
 
@@ -110,7 +110,7 @@ func TestWithColourOnlyEscapeSequencesAreAdded(t *testing.T) {
 
 func TestLastNLinesAreShownButTheReportStateIsKept(t *testing.T) {
 	dir := logsIn(t)
-	writeLog(t, dir, "goanime_2026-11-02_19-13-38.log", session)
+	writeLog(t, dir, "aniloom_2026-11-02_19-13-38.log", session)
 
 	out, _, _ := run(t, false, "-n", "2")
 	lines := strings.Split(strings.TrimSuffix(session, "\n"), "\n")
@@ -122,15 +122,15 @@ func TestLastNLinesAreShownButTheReportStateIsKept(t *testing.T) {
 
 func TestAFileCanBeNamedByNameByPathAndBeforeOrAfterTheFlags(t *testing.T) {
 	dir := logsIn(t)
-	older := writeLog(t, dir, "goanime_2026-11-01_10-00-00.log", "the older one\n")
-	writeLog(t, dir, "goanime_2026-11-02_10-00-00.log", "the newer one\n")
+	older := writeLog(t, dir, "aniloom_2026-11-01_10-00-00.log", "the older one\n")
+	writeLog(t, dir, "aniloom_2026-11-02_10-00-00.log", "the newer one\n")
 
-	byName, _, code := run(t, false, "goanime_2026-11-01_10-00-00.log")
+	byName, _, code := run(t, false, "aniloom_2026-11-01_10-00-00.log")
 	assert.Equal(t, 0, code)
 	assert.Equal(t, "the older one\n", byName)
 	byPath, _, _ := run(t, false, older)
 	assert.Equal(t, "the older one\n", byPath)
-	flagAfter, _, _ := run(t, false, "goanime_2026-11-01_10-00-00.log", "-n", "1")
+	flagAfter, _, _ := run(t, false, "aniloom_2026-11-01_10-00-00.log", "-n", "1")
 	assert.Equal(t, "the older one\n", flagAfter)
 }
 
@@ -139,7 +139,7 @@ func TestMissingThingsAreReportedNotHidden(t *testing.T) {
 
 	_, errw, code := run(t, false)
 	assert.Equal(t, 1, code)
-	assert.Contains(t, errw, "goanime --debug")
+	assert.Contains(t, errw, "aniloom --debug")
 
 	_, errw, code = run(t, false, "nope.log")
 	assert.Equal(t, 1, code)
@@ -147,7 +147,7 @@ func TestMissingThingsAreReportedNotHidden(t *testing.T) {
 
 	_, errw, code = run(t, false, "-x")
 	assert.Equal(t, 2, code, "a usage error")
-	assert.Contains(t, errw, "Usage: goanime logs")
+	assert.Contains(t, errw, "Usage: aniloom logs")
 
 	_, _, code = run(t, false, "-n", "-3")
 	assert.Equal(t, 2, code)
@@ -189,7 +189,7 @@ func eventually(t *testing.T, what string, cond func() bool) {
 
 func TestFollowingShowsWhatIsAppendedAndStopsWhenCancelled(t *testing.T) {
 	dir := logsIn(t)
-	p := writeLog(t, dir, "goanime_2026-11-02_19-13-38.log", "19:00:00 first\n")
+	p := writeLog(t, dir, "aniloom_2026-11-02_19-13-38.log", "19:00:00 first\n")
 
 	out, _, stop := follow(t, "-f")
 	eventually(t, "the history", func() bool { return strings.Contains(out.String(), "first") })
@@ -205,7 +205,7 @@ func TestFollowingShowsWhatIsAppendedAndStopsWhenCancelled(t *testing.T) {
 // pieces.
 func TestFollowingWaitsForTheEndOfALine(t *testing.T) {
 	dir := logsIn(t)
-	p := writeLog(t, dir, "goanime_2026-11-02_19-13-38.log", "19:00:00 first\n")
+	p := writeLog(t, dir, "aniloom_2026-11-02_19-13-38.log", "19:00:00 first\n")
 	out, _, stop := follow(t, "-f")
 	eventually(t, "the history", func() bool { return strings.Contains(out.String(), "first") })
 
@@ -218,20 +218,20 @@ func TestFollowingWaitsForTheEndOfALine(t *testing.T) {
 	assert.Equal(t, 0, stop())
 }
 
-// The usual use: "goanime logs -f" is open, then goanime --debug is started.
+// The usual use: "aniloom logs -f" is open, then aniloom --debug is started.
 func TestFollowingMovesToTheNewSession(t *testing.T) {
 	dir := logsIn(t)
-	writeLog(t, dir, "goanime_2026-11-02_10-00-00.log", "19:00:00 the previous session\n")
+	writeLog(t, dir, "aniloom_2026-11-02_10-00-00.log", "19:00:00 the previous session\n")
 	out, _, stop := follow(t, "-f")
 	eventually(t, "the previous session", func() bool { return strings.Contains(out.String(), "previous session") })
 
-	next := writeLog(t, dir, "goanime_2026-11-02_11-00-00.log", "11:00:00 the new session starts\n")
+	next := writeLog(t, dir, "aniloom_2026-11-02_11-00-00.log", "11:00:00 the new session starts\n")
 	eventually(t, "the new session", func() bool { return strings.Contains(out.String(), "the new session starts") })
 	appendTo(t, next, "11:00:01 and goes on\n")
 	eventually(t, "its later lines", func() bool { return strings.Contains(out.String(), "and goes on") })
 
 	got := out.String()
-	assert.Contains(t, got, "new session: goanime_2026-11-02_11-00-00.log")
+	assert.Contains(t, got, "new session: aniloom_2026-11-02_11-00-00.log")
 	assert.Less(t, strings.Index(got, "previous session"), strings.Index(got, "new session:"))
 	assert.Equal(t, 0, stop())
 }
@@ -241,18 +241,18 @@ func TestFollowingBeforeTheFirstSessionWaitsForIt(t *testing.T) {
 	out, errw, stop := follow(t, "-f")
 	eventually(t, "the waiting notice", func() bool { return strings.Contains(errw.String(), "Waiting") })
 
-	writeLog(t, dir, "goanime_2026-11-02_10-00-00.log", "10:00:00 finally\n")
+	writeLog(t, dir, "aniloom_2026-11-02_10-00-00.log", "10:00:00 finally\n")
 	eventually(t, "the first session", func() bool { return strings.Contains(out.String(), "finally") })
 	assert.Equal(t, 0, stop())
 }
 
 func TestANamedFileIsFollowedAndNotLeftForANewerOne(t *testing.T) {
 	dir := logsIn(t)
-	named := writeLog(t, dir, "goanime_2026-11-01_10-00-00.log", "19:00:00 mine\n")
-	out, _, stop := follow(t, "-f", "goanime_2026-11-01_10-00-00.log")
+	named := writeLog(t, dir, "aniloom_2026-11-01_10-00-00.log", "19:00:00 mine\n")
+	out, _, stop := follow(t, "-f", "aniloom_2026-11-01_10-00-00.log")
 	eventually(t, "the history", func() bool { return strings.Contains(out.String(), "mine") })
 
-	writeLog(t, dir, "goanime_2026-11-02_10-00-00.log", "19:00:00 someone else's\n")
+	writeLog(t, dir, "aniloom_2026-11-02_10-00-00.log", "19:00:00 someone else's\n")
 	appendTo(t, named, "19:00:01 still mine\n")
 	eventually(t, "my later line", func() bool { return strings.Contains(out.String(), "still mine") })
 
@@ -262,7 +262,7 @@ func TestANamedFileIsFollowedAndNotLeftForANewerOne(t *testing.T) {
 
 func TestATruncatedLogIsReadFromTheStartAgain(t *testing.T) {
 	dir := logsIn(t)
-	p := writeLog(t, dir, "goanime_2026-11-02_19-13-38.log", "19:00:00 a long first line of the old content\n")
+	p := writeLog(t, dir, "aniloom_2026-11-02_19-13-38.log", "19:00:00 a long first line of the old content\n")
 	out, _, stop := follow(t, "-f")
 	eventually(t, "the history", func() bool { return strings.Contains(out.String(), "old content") })
 
@@ -280,7 +280,7 @@ func TestALargeLogIsReadFromItsTailAndFollowedWithoutRepeats(t *testing.T) {
 	for i := range 200000 { // well over maxHistory
 		fmt.Fprintf(&b, "19:00:00 filler line number %07d with some padding to make it long\n", i)
 	}
-	p := writeLog(t, dir, "goanime_2026-11-02_19-13-38.log", b.String())
+	p := writeLog(t, dir, "aniloom_2026-11-02_19-13-38.log", b.String())
 	require.Greater(t, int64(b.Len()), int64(maxHistory))
 
 	out, _, stop := follow(t, "-f", "-n", "2")

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 func fixture(t *testing.T, name string) []byte {

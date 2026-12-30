@@ -5,7 +5,7 @@
 //
 // TopCine does not host video. Every title page iframes azullog.top, keyed by
 // TMDB id, and azullog hands both audio tracks to a single host, 1take.top,
-// which sits behind a Cloudflare Turnstile (checked 2026-10-09). GoAnime ships
+// which sits behind a Cloudflare Turnstile (checked 2026-10-09). AniLoom ships
 // no browser and does not solve challenges, so this package stops at the
 // catalog: the api layer plays TopCine titles by their TMDB id through the
 // StartFlix video panel, whose player hosts resolve over plain HTTP.

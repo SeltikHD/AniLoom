@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pomfy"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/pomfy"
+	"aniloom.local/aniloom/internal/tui"
 )
 
 // The api glue tests drive GetPomfyEpisodes/GetPomfyStreamURL over a test

@@ -24,7 +24,7 @@ import (
 // httptest server. The routeVIDSRC transport (vidsrc_test.go) sends even the
 // real-world hosts the chain names (relay3.videm.xyz segments) back to the
 // same server, so a test never touches the network. Gate and base are one
-// env: GOANIME_2EMBED_URL names the fake server, which turns the chain on
+// env: ANILOOM_2EMBED_URL names the fake server, which turns the chain on
 // and points it here in a single assignment.
 
 // server2Embed is one entry of Q["ssr"]["servers"].
@@ -479,7 +479,7 @@ func Test2EmbedRidesBehindVIDSRCFallback(t *testing.T) {
 
 	target, err := url.Parse(srv.URL)
 	require.NoError(t, err)
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	t.Setenv(Default2EmbedEnv, srv.URL)
 	prevBuzz := buzzHTTPFn
 	buzzHTTPFn = func() *http.Client {
@@ -509,7 +509,7 @@ func Test2EmbedEpisodeRidesBehindVIDSRCFallback(t *testing.T) {
 
 	target, err := url.Parse(srv.URL)
 	require.NoError(t, err)
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	t.Setenv(Default2EmbedEnv, srv.URL)
 	prevBuzz := buzzHTTPFn
 	buzzHTTPFn = func() *http.Client {
@@ -538,8 +538,8 @@ func Test2EmbedEpisodeRidesBehindVIDSRCFallback(t *testing.T) {
 // Matrix play (probe, 2026-10-28), so a title with no copy is not a broken
 // chain — change the title before suspecting the code.
 func Test2EmbedLiveTodoPoderoso(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") != "1" {
-		t.Skip("live test; run with GOANIME_LIVE=1")
+	if os.Getenv("ANILOOM_LIVE") != "1" {
+		t.Skip("live test; run with ANILOOM_LIVE=1")
 	}
 	t.Setenv(Default2EmbedEnv, Default2EmbedBase)
 	prev := buzzHTTPFn

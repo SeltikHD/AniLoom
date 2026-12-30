@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
 // homeWithThemes is a home screen over an in-memory themes folder, in a dark
@@ -23,7 +23,7 @@ func homeWithThemes(t *testing.T, w, h int) (*searchHomeModel, *themes.MemFS) {
 	fsys.Files[themeFile("mine")] = customThemeJSON("mine", "#FF0066")
 	useThemeFS(t, fsys)
 	SetThemeIsDark(true)
-	require.NoError(t, SetActiveTheme("goanime"))
+	require.NoError(t, SetActiveTheme("aniloom"))
 	m := newSearchHomeModel(SearchHomeOptions{})
 	_, _ = m.Update(tea.WindowSizeMsg{Width: w, Height: h})
 	return m, fsys
@@ -55,7 +55,7 @@ func TestF3AndCtrlTOpenTheThemesScreen(t *testing.T) {
 		require.NotNil(t, m.themes, key)
 		view := ansi.Strip(screen(m))
 		assert.Contains(t, view, "THEMES", key)
-		assert.Contains(t, view, "goanime", key)
+		assert.Contains(t, view, "aniloom", key)
 		assert.Contains(t, view, "mine", key)
 		footer := strings.Join(strings.Fields(view), " ")
 		assert.Contains(t, footer, "enter keep", key, "the footer names the keys")
@@ -70,7 +70,7 @@ func TestMovingThroughThemesRecolorsTheWholeScreenAtOnce(t *testing.T) {
 	headerBefore := m.shell.Theme.Header.GetBackground()
 
 	send(m, "f3")
-	// goanime, high-contrast, dracula: two steps down is dracula.
+	// aniloom, high-contrast, dracula: two steps down is dracula.
 	send(m, "down", "down")
 	assert.Equal(t, "dracula", ActiveThemeName())
 	assert.Equal(t, "BD93F9", accentOf(m), "the cursor row uses dracula's accent")
@@ -90,11 +90,11 @@ func TestEscapeOnTheThemesScreenRestoresEveryColor(t *testing.T) {
 	frameBefore := screen(m)
 
 	send(m, "f3", "down", "down", "down")
-	require.NotEqual(t, "goanime", ActiveThemeName())
+	require.NotEqual(t, "aniloom", ActiveThemeName())
 	send(m, "esc")
 
 	assert.Nil(t, m.themes)
-	assert.Equal(t, "goanime", ActiveThemeName())
+	assert.Equal(t, "aniloom", ActiveThemeName())
 	assert.Equal(t, headerBefore, m.shell.Theme.Header.GetBackground())
 	assert.Equal(t, promptBefore, m.input.Styles().Focused.Prompt.GetForeground())
 	assert.Equal(t, frameBefore, screen(m), "the home screen is exactly as it was")
@@ -108,7 +108,7 @@ func TestEnterOnTheThemesScreenKeepsAndSavesTheTheme(t *testing.T) {
 	assert.Equal(t, "dracula", ActiveThemeName())
 	assert.Equal(t, "BD93F9", accentOf(m), "the home screen stays in the new theme")
 	assert.Contains(t, ansi.Strip(screen(m)), "Theme dracula saved")
-	assert.Contains(t, string(fsys.Files[filepath.Join("cfg", "goanime", "theme.json")]), `"theme":"dracula"`)
+	assert.Contains(t, string(fsys.Files[filepath.Join("cfg", "aniloom", "theme.json")]), `"theme":"dracula"`)
 
 	// The next time the screen opens, the highlight starts on the saved theme.
 	send(m, "f3")
@@ -117,7 +117,7 @@ func TestEnterOnTheThemesScreenKeepsAndSavesTheTheme(t *testing.T) {
 
 func TestEnterWhenTheSaveFailsKeepsTheThemeForTheSession(t *testing.T) {
 	m, fsys := homeWithThemes(t, 100, 30)
-	fsys.WriteErr[filepath.Join("cfg", "goanime", "theme.json")] = assertErr("read-only")
+	fsys.WriteErr[filepath.Join("cfg", "aniloom", "theme.json")] = assertErr("read-only")
 	send(m, "f3", "down", "enter")
 	assert.Equal(t, "high-contrast", ActiveThemeName())
 	assert.Contains(t, ansi.Strip(screen(m)), "high-contrast is on for this session")
@@ -133,7 +133,7 @@ func TestCtrlCOnTheThemesScreenRestoresTheThemeAndQuits(t *testing.T) {
 	cmd := send(m, "ctrl+c")
 	assert.True(t, regIsQuit(cmd))
 	assert.ErrorIs(t, m.err, ErrSearchHomeCancelled)
-	assert.Equal(t, "goanime", ActiveThemeName(), "quitting does not leave a half-chosen theme")
+	assert.Equal(t, "aniloom", ActiveThemeName(), "quitting does not leave a half-chosen theme")
 }
 
 func TestOtherScreenKeysAreBlockedWhileThemesAreOpen(t *testing.T) {
@@ -181,7 +181,7 @@ func TestThemeChangeAlsoRestylesTheListNameBox(t *testing.T) {
 	fsys := themes.NewMemFS()
 	useThemeFS(t, fsys)
 	SetThemeIsDark(true)
-	require.NoError(t, SetActiveTheme("goanime"))
+	require.NoError(t, SetActiveTheme("aniloom"))
 	f := newHomeListsFake()
 	m := newSearchHomeModel(SearchHomeOptions{Lists: f, Favorites: slices.Clone(f.works[FavoritesListID])})
 	require.NotNil(t, m.lists)

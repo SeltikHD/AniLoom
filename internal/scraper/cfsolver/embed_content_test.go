@@ -15,7 +15,7 @@ import (
 
 // A bundled binary is kept only when the file already unpacked holds exactly
 // its bytes. Size alone is not identity: two cfsolve builds can have the same
-// size, and the stale one would be refused by this GoAnime's profile.
+// size, and the stale one would be refused by this AniLoom's profile.
 
 // contentCase is one file on disk (or none) compared with the bundled bytes.
 type contentCase struct {

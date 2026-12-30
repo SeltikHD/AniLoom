@@ -11,9 +11,9 @@ import (
 
 	charmlog "charm.land/log/v2"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/metadata"
-	"github.com/alvarorichard/Goanime/v2/internal/downloader/hls"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/providers/metadata"
+	"aniloom.local/aniloom/internal/downloader/hls"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // withHome points the default download directories at a temporary home so

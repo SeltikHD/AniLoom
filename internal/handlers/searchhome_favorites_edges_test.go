@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/favorites"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -18,7 +18,7 @@ import (
 // the search home without choosing a store would otherwise read (and, on a
 // corrupt file, rename) the developer's own favorites.json.
 func TestMain(m *testing.M) {
-	dir, err := os.MkdirTemp("", "goanime-handlers-favs-")
+	dir, err := os.MkdirTemp("", "aniloom-handlers-favs-")
 	if err != nil {
 		panic(err)
 	}
@@ -158,7 +158,7 @@ const fileWrittenByTheResultScreen = `{
 
 func TestTheHomeReadsWhatTheResultScreenWrites(t *testing.T) {
 	useFavorites(t)
-	path := filepath.Join(t.TempDir(), "goanime", "favorites.json")
+	path := filepath.Join(t.TempDir(), "aniloom", "favorites.json")
 	require.NoError(t, os.MkdirAll(filepath.Dir(path), 0o700))
 	require.NoError(t, os.WriteFile(path, []byte(fileWrittenByTheResultScreen), 0o600))
 	favoritesStore = func() *favorites.Store { return favorites.Open(path) }

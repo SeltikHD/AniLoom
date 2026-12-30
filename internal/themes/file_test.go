@@ -46,15 +46,15 @@ var fileCases = []fileCase{
 			assert.Equal(t, "#00FF88", d.Dark.Primary)
 			assert.Equal(t, "#282A36", d.Dark.Background, "inherited")
 		}},
-	{name: "adaptive base defaults to dark", stem: "mine", json: `{"base":"goanime"}`,
+	{name: "adaptive base defaults to dark", stem: "mine", json: `{"base":"aniloom"}`,
 		check: func(t require.TestingT, d Def) {
 			require.NotNil(t, d.Dark)
-			assert.Equal(t, "#FF5C70", d.Dark.Primary)
+			assert.Equal(t, "#67DBCC", d.Dark.Primary)
 		}},
-	{name: "adaptive base can be taken light", stem: "mine", json: `{"base":"goanime","variant":"light"}`,
+	{name: "adaptive base can be taken light", stem: "mine", json: `{"base":"aniloom","variant":"light"}`,
 		check: func(t require.TestingT, d Def) {
 			require.NotNil(t, d.Light)
-			assert.Equal(t, "#A3001F", d.Light.Primary)
+			assert.Equal(t, "#075E5E", d.Light.Primary)
 		}},
 	{name: "single-variant light base", stem: "mine", json: `{"base":"solarized-light"}`,
 		check: func(t require.TestingT, d Def) { require.NotNil(t, d.Light) }},

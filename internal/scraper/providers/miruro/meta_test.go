@@ -30,7 +30,7 @@ import (
 // chainFailures runs search → episodes → stream and lists what is wrong.
 func chainFailures(t *testing.T, s *stub) (f []string) {
 	t.Helper()
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	c := NewClientForTest(s.srv.URL)
 	ctx := context.Background()
 	base := s.srv.URL

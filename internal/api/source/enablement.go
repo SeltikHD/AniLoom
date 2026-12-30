@@ -3,22 +3,22 @@ package source
 import (
 	"slices"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Source enablement (ARCHITECTURE.md §7 S1 — manual kill-switch).
 //
 // A registered source still participates in resolution ONLY if it is enabled.
 // Disabling is a config decision (no rebuild): a source is off when it is
-// listed in GOANIME_DISABLED_SOURCES, or when its Descriptor is DefaultDisabled
-// and it was NOT opted in via GOANIME_ENABLED_SOURCES. The explicit-list
+// listed in ANILOOM_DISABLED_SOURCES, or when its Descriptor is DefaultDisabled
+// and it was NOT opted in via ANILOOM_ENABLED_SOURCES. The explicit-list
 // parsing lives in util so the search layer honors the same switch without an
 // import cycle (see util.SourceDisabled).
 
 // "Disabled" comes in two strengths, because "do not search this" and "I cannot
 // play what I already have" are different requests.
 //
-// GOANIME_DISABLED_SOURCES is the hard one: the source is gone, and anything
+// ANILOOM_DISABLED_SOURCES is the hard one: the source is gone, and anything
 // pointing at it stops resolving. DefaultDisabled is the soft one: the source
 // stays known, so an entry already tagged with it still routes home, but it does
 // not join the search unless asked for.
@@ -37,8 +37,8 @@ func IsEnabled(d Descriptor) bool {
 }
 
 // IsSearchEnabled reports whether d joins the search fan-out. The order of
-// authority is: the hard kill-switch (GOANIME_DISABLED_SOURCES) first; then
-// GOANIME_ENABLED_SOURCES, which opts in whatever was saved; then the user's
+// authority is: the hard kill-switch (ANILOOM_DISABLED_SOURCES) first; then
+// ANILOOM_ENABLED_SOURCES, which opts in whatever was saved; then the user's
 // saved choice from the SOURCES screen; and last the source's own default.
 func IsSearchEnabled(d Descriptor) bool {
 	if !IsEnabled(d) {

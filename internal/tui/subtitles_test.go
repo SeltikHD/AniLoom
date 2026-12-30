@@ -205,10 +205,10 @@ func TestSubtitlesView(t *testing.T) {
 	_, _ = model.Update(tea.WindowSizeMsg{Width: 120, Height: 31})
 	view := model.View()
 	assert.True(t, view.AltScreen)
-	assert.Equal(t, "GoAnime - Subtitles", view.WindowTitle)
+	assert.Equal(t, "AniLoom - Subtitles", view.WindowTitle)
 	stripped := ansi.Strip(view.Content)
 
-	assert.Contains(t, stripped, "GOANIME")
+	assert.Contains(t, stripped, "ANILOOM")
 	assert.Contains(t, stripped, "SUBTITLES")
 	assert.Contains(t, stripped, "Namakura Gatana")
 	assert.Contains(t, stripped, "HiAnime")

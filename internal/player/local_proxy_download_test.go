@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLocalProxyWaitsLongEnoughForHeaders: the StartFlix proxy answers a

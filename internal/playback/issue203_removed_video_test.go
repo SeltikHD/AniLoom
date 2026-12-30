@@ -3,7 +3,7 @@ package playback
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -42,11 +42,11 @@ func TestAlternateSources_ExcludesTheFailingSource(t *testing.T) {
 }
 
 func TestAlternateSources_FollowsOptInAndKillSwitch(t *testing.T) {
-	t.Setenv("GOANIME_ENABLED_SOURCES", "goyabu")
+	t.Setenv("ANILOOM_ENABLED_SOURCES", "goyabu")
 	assert.Equal(t, []string{"AnimeFire", "Goyabu"}, alternateSources("StartFlix"),
 		"an opted-in source is offered again")
 
-	t.Setenv("GOANIME_DISABLED_SOURCES", "animefire")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "animefire")
 	assert.Equal(t, []string{"Goyabu"}, alternateSources("StartFlix"),
 		"a killed source is never offered")
 }

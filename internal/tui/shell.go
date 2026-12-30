@@ -13,9 +13,9 @@ const (
 	shellChromeHeight  = 4
 )
 
-// brandGloss is GoAnime in katakana, shown beside the header block when the
+// brandGloss is AniLoom in katakana, shown beside the header block when the
 // terminal has room for it.
-const brandGloss = "ゴーアニメ"
+const brandGloss = "アニルーム"
 
 // stepGlosses names the screens of the app the way the site labels its
 // sections: the word in capitals, its Japanese beside it.
@@ -55,7 +55,7 @@ type Hint struct {
 	Essential bool
 }
 
-// Shell renders common GoAnime navigation around a screen body.
+// Shell renders common AniLoom navigation around a screen body.
 type Shell struct {
 	Theme      Theme
 	Breadcrumb string
@@ -129,13 +129,13 @@ func (s *Shell) Render(body string, hints []Hint) string {
 	)
 }
 
-// header lays out the GOANIME block, the brand gloss, the breadcrumb trail
+// header lays out the ANILOOM block, the brand gloss, the breadcrumb trail
 // and the context, dropping the least useful part until the line fits.
 // In plain mode the Japanese glosses are hidden (tela 9): screen readers
 // read each one aloud. They are hidden too where no font can draw them
 // (ShowJapanese), since they would render as boxes.
 func (s *Shell) header(width int) string {
-	block := s.Theme.Header.Render("GOANIME")
+	block := s.Theme.Header.Render("ANILOOM")
 	brand := brandGloss
 	steps := breadcrumbSteps(s.Breadcrumb)
 	context := singleLine(s.Context)

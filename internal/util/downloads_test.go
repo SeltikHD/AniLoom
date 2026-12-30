@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
+	"aniloom.local/aniloom/internal/downloads"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -24,7 +24,7 @@ func TestLibraryRequests(t *testing.T) {
 		{[]string{"--set-download-dir", "~/Anime"}, LibraryRequest{Set: "~/Anime"}},
 		{[]string{"--reset-download-dir"}, LibraryRequest{Reset: true}},
 	} {
-		os.Args = append([]string{"goanime"}, tc.args...)
+		os.Args = append([]string{"aniloom"}, tc.args...)
 		_, err := FlagParser()
 		require.ErrorIs(t, err, ErrLibraryRequested)
 		assert.Equal(t, tc.want, GlobalLibraryRequest)
@@ -32,12 +32,12 @@ func TestLibraryRequests(t *testing.T) {
 	for _, args := range [][]string{
 		{"--downloads", "--list-downloads"}, {"--set-download-dir="}, {"--reset-download-dir", "-o", "~/Other"}, {"--downloads", "-d", "show", "1"},
 	} {
-		os.Args = append([]string{"goanime"}, args...)
+		os.Args = append([]string{"aniloom"}, args...)
 		_, err := FlagParser()
 		assert.Error(t, err)
 		assert.NotErrorIs(t, err, ErrLibraryRequested)
 	}
-	os.Args = []string{"goanime", "-d", "--download-dir", "~/Other", "naruto", "5"}
+	os.Args = []string{"aniloom", "-d", "--download-dir", "~/Other", "naruto", "5"}
 	_, err := FlagParser()
 	require.ErrorIs(t, err, ErrDownloadRequested)
 	assert.Equal(t, "~/Other", GlobalDownloadRequest.OutputDir)

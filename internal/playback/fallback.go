@@ -10,12 +10,12 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/naming"
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/providers"
+	"aniloom.local/aniloom/internal/api/providers/naming"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // When an episode will not load on the source the user picked (AnimeFire has
@@ -62,7 +62,7 @@ var (
 
 // fallbackKinds are the sources worth trying for a title that failed on
 // current: registered, reached by the search (not turned off by
-// GOANIME_DISABLED_SOURCES, not shipped off and left off), and not current.
+// ANILOOM_DISABLED_SOURCES, not shipped off and left off), and not current.
 func fallbackKinds(current string) []apisource.SourceKind {
 	var kinds []apisource.SourceKind
 	for _, k := range fallbackOrder {

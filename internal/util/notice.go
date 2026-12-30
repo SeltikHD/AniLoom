@@ -1,6 +1,6 @@
 package util
 
-import "github.com/alvarorichard/Goanime/v2/internal/tui"
+import "aniloom.local/aniloom/internal/tui"
 
 // NoticeOnNextPicker makes the next list screen (the episode list, a season
 // menu) show text above its list, once. It is for a source that has something

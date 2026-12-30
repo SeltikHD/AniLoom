@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -26,12 +26,12 @@ func TestNewClientForTest_PointsAtServerAndDisablesRetries(t *testing.T) {
 }
 
 func TestAnimeDriveBaseURLEnvOverride(t *testing.T) {
-	t.Setenv("GOANIME_ANIMEDRIVE_URL", "https://mirror.example/")
+	t.Setenv("ANILOOM_ANIMEDRIVE_URL", "https://mirror.example/")
 	assert.Equal(t, "https://mirror.example", animeDriveBaseURL())
 	assert.Equal(t, "https://mirror.example", NewAnimeDriveClient().baseURL,
 		"the client must honor the override at construction time")
 
-	t.Setenv("GOANIME_ANIMEDRIVE_URL", "   ")
+	t.Setenv("ANILOOM_ANIMEDRIVE_URL", "   ")
 	assert.Equal(t, AnimeDriveBase, animeDriveBaseURL(),
 		"a blank override falls back to the compiled host")
 }

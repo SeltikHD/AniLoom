@@ -74,14 +74,14 @@ func friendly(err error) string {
 // fileProblemSentence words a failure to read or write the saved lists.
 func fileProblemSentence(reason string) string {
 	switch {
-	case strings.Contains(reason, "newer goanime"):
-		return uiText("Your saved lists were written by a newer GoAnime, so this one leaves them alone. Update GoAnime to change them.", "Uma versão mais recente do GoAnime gravou suas listas. Atualize o GoAnime para alterá-las.")
+	case strings.Contains(reason, "newer aniloom"):
+		return uiText("Your saved lists were written by a newer AniLoom, so this one leaves them alone. Update AniLoom to change them.", "Uma versão mais recente do AniLoom gravou suas listas. Atualize o AniLoom para alterá-las.")
 	case strings.Contains(reason, "damaged"):
 		return uiText("Your saved lists file is damaged and could not be moved aside, so nothing was changed.", "O arquivo de listas está danificado. Não foi possível movê-lo e nenhuma alteração foi feita.")
 	case strings.Contains(reason, "permission denied"), strings.Contains(reason, "read-only"):
-		return uiText("GoAnime could not save your lists: it is not allowed to write to its data folder. Check that the folder is not read-only.", "O GoAnime não tem permissão para salvar as listas. Confira se a pasta de dados permite gravação.")
+		return uiText("AniLoom could not save your lists: it is not allowed to write to its data folder. Check that the folder is not read-only.", "O AniLoom não tem permissão para salvar as listas. Confira se a pasta de dados permite gravação.")
 	case strings.Contains(reason, "no space left"):
-		return uiText("GoAnime could not save your lists: the disk is full.", "O GoAnime não pôde salvar suas listas porque o disco está cheio.")
+		return uiText("AniLoom could not save your lists: the disk is full.", "O AniLoom não pôde salvar suas listas porque o disco está cheio.")
 	}
-	return uiText("GoAnime could not save your lists (", "O GoAnime não pôde salvar suas listas (") + reason + ")."
+	return uiText("AniLoom could not save your lists (", "O AniLoom não pôde salvar suas listas (") + reason + ")."
 }

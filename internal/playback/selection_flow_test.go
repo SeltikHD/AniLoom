@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

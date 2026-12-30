@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -107,7 +107,7 @@ func TestGetUserInput_MenuKeys(t *testing.T) {
 }
 
 func TestPortuguesePlaybackMenuKeepsActionCodes(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	swapFindMenu(t, func(items []menuItem) (int, error) {
 		assert.Equal(t, "Episódio anterior", items[1].Label)
 		assert.Equal(t, "p", items[1].Key)

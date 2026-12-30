@@ -8,17 +8,17 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pomfy"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/pomfy"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Pomfy flow. The catalog is keyed by TMDB id and every watch page hands a
 // Byse video code over; the streaming itself — the proof-of-work captcha, the
 // AES-256-GCM seal — lives in the pomfy package. What the api layer adds is
-// the shape the rest of GoAnime expects: a movie is one episode; a series
+// the shape the rest of AniLoom expects: a movie is one episode; a series
 // lists its seasons and asks which to open (the shared season picker), with
 // the available episode numbers and names read from Pomfy's keyless season
 // API rather than from TMDB.

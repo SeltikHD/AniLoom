@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
+	"aniloom.local/aniloom/internal/favorites"
+	"aniloom.local/aniloom/internal/models"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -444,7 +444,7 @@ func TestFavoritesSectionIsOnTheMenuWhateverTheOtherListsHold(t *testing.T) {
 // result model, reads the file the way the handlers do (newest first, same
 // fields), puts the rows on the real home model and walks them with the keys.
 func TestFavoritesFlowFromTheResultScreenToTheHomeScreen(t *testing.T) {
-	path := filepath.Join(t.TempDir(), "goanime", "favorites.json")
+	path := filepath.Join(t.TempDir(), "aniloom", "favorites.json")
 	store := favorites.Open(path)
 	prev := newFavorites
 	newFavorites = func() favoritesAPI { return favorites.Open(path) } // a fresh instance, like a new run

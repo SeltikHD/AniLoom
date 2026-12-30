@@ -16,7 +16,7 @@ import (
 func TestInstallGlyphFont(t *testing.T) {
 	data := t.TempDir()
 	t.Setenv("XDG_DATA_HOME", data)
-	dir := filepath.Join(data, "fonts", "goanime")
+	dir := filepath.Join(data, "fonts", "aniloom")
 
 	note := installGlyphFont()
 	assert.Contains(t, note, dir)
@@ -52,13 +52,13 @@ func TestGlyphFontDir(t *testing.T) {
 	t.Setenv("XDG_DATA_HOME", "/data")
 	dir, err := glyphFontDir()
 	require.NoError(t, err)
-	assert.Equal(t, "/data/fonts/goanime", dir)
+	assert.Equal(t, "/data/fonts/aniloom", dir)
 
 	t.Setenv("XDG_DATA_HOME", "relative/data")
 	t.Setenv("HOME", "/home/someone")
 	dir, err = glyphFontDir()
 	require.NoError(t, err)
-	assert.Equal(t, "/home/someone/.local/share/fonts/goanime", dir, "a relative XDG_DATA_HOME is ignored, as the XDG spec asks")
+	assert.Equal(t, "/home/someone/.local/share/fonts/aniloom", dir, "a relative XDG_DATA_HOME is ignored, as the XDG spec asks")
 }
 
 func TestGlyphFontState(t *testing.T) {
@@ -66,7 +66,7 @@ func TestGlyphFontState(t *testing.T) {
 	t.Cleanup(func() { terminalStart = saved })
 	data := t.TempDir()
 	t.Setenv("XDG_DATA_HOME", data)
-	ours := filepath.Join(data, "fonts", "goanime", glyphFontFile)
+	ours := filepath.Join(data, "fonts", "aniloom", glyphFontFile)
 
 	assert.Equal(t, fontPresent, glyphFontState([]string{"/usr/share/fonts/noto/NotoSansCJK.ttc", ours}),
 		"another Japanese font: the terminal already had it")
@@ -161,7 +161,7 @@ func TestJapaneseFontCascade(t *testing.T) {
 			installFont: func() { note = installGlyphFont() },
 		})
 	}
-	font := filepath.Join(data, "fonts", "goanime", glyphFontFile)
+	font := filepath.Join(data, "fonts", "aniloom", glyphFontFile)
 	var installed time.Time
 
 	stages := []struct {

@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // The catalog's search corpus. Production asks the site's /api catalog first;
@@ -293,7 +293,7 @@ func corpusCachePath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(base, "GoAnime")
+	dir := filepath.Join(base, "AniLoom")
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return "", err
 	}

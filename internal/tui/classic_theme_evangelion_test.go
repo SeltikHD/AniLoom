@@ -1,8 +1,8 @@
 package tui
 
 import (
+	"aniloom.local/aniloom/internal/themes"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

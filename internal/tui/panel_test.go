@@ -89,7 +89,7 @@ func TestPanelLines_TextAndCommand(t *testing.T) {
 	content := &panelContent{
 		label:   "Skip this menu",
 		lines:   []string{"Start with a quality and this menu opens only when an episode does not have it."},
-		command: "goanime --quality 720p",
+		command: "aniloom --quality 720p",
 	}
 	lines := panelLines(&theme, content, 30, false)
 	for _, line := range lines {
@@ -97,7 +97,7 @@ func TestPanelLines_TextAndCommand(t *testing.T) {
 	}
 	plain := ansi.Strip(strings.Join(lines, "\n"))
 	assert.Contains(t, plain, "SKIP THIS MENU")
-	assert.Contains(t, plain, " $ goanime --quality 720p")
+	assert.Contains(t, plain, " $ aniloom --quality 720p")
 	assert.Greater(t, strings.Count(plain, "\n"), 4, "the text wraps to the panel")
 }
 

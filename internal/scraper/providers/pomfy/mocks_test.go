@@ -10,7 +10,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/movie"
+	"aniloom.local/aniloom/internal/api/movie"
 )
 
 // Every fake below is a recording of how the production service answers,

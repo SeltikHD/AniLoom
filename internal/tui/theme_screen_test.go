@@ -10,7 +10,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
 // fakeThemes is a themeHost that records what the screen asks of it.
@@ -122,7 +122,7 @@ func TestThemeKeysAreTheDocumentedOnes(t *testing.T) {
 }
 
 func TestThemePanelOpensOnTheThemeInUse(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula", "nord")
+	f := newFakeThemes("aniloom", "dracula", "nord")
 	f.active = "nord"
 	p := themePanelFor(f)
 	assert.Equal(t, 2, p.cursor)
@@ -134,7 +134,7 @@ func TestThemePanelOpensOnTheThemeInUse(t *testing.T) {
 }
 
 func TestMovingAppliesEachThemeAsTheHighlightLands(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula", "nord", "gruvbox")
+	f := newFakeThemes("aniloom", "dracula", "nord", "gruvbox")
 	p := themePanelFor(f)
 
 	res := p.update(keyMsg("down"))
@@ -172,7 +172,7 @@ func TestMovingAppliesEachThemeAsTheHighlightLands(t *testing.T) {
 
 func TestEscapeGoesBackToTheThemeFromBefore(t *testing.T) {
 	for _, key := range []string{"esc", "q"} {
-		f := newFakeThemes("goanime", "dracula", "nord")
+		f := newFakeThemes("aniloom", "dracula", "nord")
 		p := themePanelFor(f)
 		p.update(keyMsg("down"))
 		p.update(keyMsg("down"))
@@ -181,13 +181,13 @@ func TestEscapeGoesBackToTheThemeFromBefore(t *testing.T) {
 		res := p.update(keyMsg(key))
 		assert.True(t, res.closed, key)
 		assert.True(t, res.changed, key+": the colors went back")
-		assert.Equal(t, "goanime", f.active, key)
+		assert.Equal(t, "aniloom", f.active, key)
 		assert.Empty(t, f.saved, key+": nothing is saved")
 		assert.Empty(t, res.message)
 	}
 
 	// Closing without having moved leaves the theme alone.
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	p := themePanelFor(f)
 	res := p.update(keyMsg("esc"))
 	assert.True(t, res.closed)
@@ -196,7 +196,7 @@ func TestEscapeGoesBackToTheThemeFromBefore(t *testing.T) {
 }
 
 func TestEnterKeepsAndSavesTheHighlightedTheme(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula", "nord")
+	f := newFakeThemes("aniloom", "dracula", "nord")
 	p := themePanelFor(f)
 	p.update(keyMsg("down"))
 	res := p.update(keyMsg("enter"))
@@ -208,7 +208,7 @@ func TestEnterKeepsAndSavesTheHighlightedTheme(t *testing.T) {
 }
 
 func TestEnterSaysSoWhenTheSaveFails(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	f.saveErr = errors.New("disk full\nsecond line")
 	p := themePanelFor(f)
 	p.update(keyMsg("down"))
@@ -221,7 +221,7 @@ func TestEnterSaysSoWhenTheSaveFails(t *testing.T) {
 }
 
 func TestAThemeThatCannotBeAppliedStaysOnTheOldOne(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	f.applyErr = errors.New("theme file vanished")
 	p := themePanelFor(f)
 	res := p.update(keyMsg("down"))
@@ -232,7 +232,7 @@ func TestAThemeThatCannotBeAppliedStaysOnTheOldOne(t *testing.T) {
 }
 
 func TestNewCopyWritesAFileAndSelectsIt(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	f.createName = "my-dracula"
 	p := themePanelFor(f)
 	p.update(keyMsg("down"))
@@ -249,7 +249,7 @@ func TestNewCopyWritesAFileAndSelectsIt(t *testing.T) {
 }
 
 func TestNewCopyFailureIsReportedAndChangesNothing(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	f.createErr = errors.New("read-only folder")
 	p := themePanelFor(f)
 	res := p.update(keyMsg("n"))
@@ -261,7 +261,7 @@ func TestNewCopyFailureIsReportedAndChangesNothing(t *testing.T) {
 }
 
 func TestReloadPicksUpEditedFiles(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	f.pending = []themes.Def{namedDef("fresh", true)}
 	p := themePanelFor(f)
 	res := p.update(keyMsg("r"))
@@ -281,7 +281,7 @@ func TestReloadPicksUpEditedFiles(t *testing.T) {
 }
 
 func TestReloadKeepsTheHighlightOnTheSameTheme(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula", "nord")
+	f := newFakeThemes("aniloom", "dracula", "nord")
 	p := themePanelFor(f)
 	p.update(keyMsg("end"))
 	f.defs = f.defs[:3]
@@ -307,7 +307,7 @@ func TestReloadKeepsTheHighlightOnTheSameTheme(t *testing.T) {
 }
 
 func TestUnknownKeysDoNothing(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	p := themePanelFor(f)
 	assert.Equal(t, themeResult{}, p.update(keyMsg("z")))
 	assert.Equal(t, themeResult{}, p.update(keyMsg("f3")))
@@ -315,7 +315,7 @@ func TestUnknownKeysDoNothing(t *testing.T) {
 }
 
 func TestThemePanelFooter(t *testing.T) {
-	p := themePanelFor(newFakeThemes("goanime"))
+	p := themePanelFor(newFakeThemes("aniloom"))
 	line := regHintLine(p.hints())
 	assert.Equal(t, "enter:keep! | ↑↓:preview | n:new | r:reload | esc:cancel!", line)
 	SetPlain(true)
@@ -324,7 +324,7 @@ func TestThemePanelFooter(t *testing.T) {
 }
 
 func TestThemePanelViewShowsTheListAndTheState(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula")
+	f := newFakeThemes("aniloom", "dracula")
 	f.defs = append(f.defs, namedDef("mine", true))
 	bad := namedDef("loud", true)
 	bad.Warnings = []string{"text on background is 1.0:1, below 4.5:1"}
@@ -332,7 +332,7 @@ func TestThemePanelViewShowsTheListAndTheState(t *testing.T) {
 	p := themePanelFor(f)
 
 	view := ansi.Strip(p.view(100, 30))
-	for _, want := range []string{"THEMES", "Moving the highlight applies a theme", "goanime", "[saved]", "dracula", "mine", "[yours]", "[yours, low contrast]", "the dracula theme", "1 of 4", "text", "soft", "muted", "selected", "TAG"} {
+	for _, want := range []string{"THEMES", "Moving the highlight applies a theme", "aniloom", "[saved]", "dracula", "mine", "[yours]", "[yours, low contrast]", "the dracula theme", "1 of 4", "text", "soft", "muted", "selected", "TAG"} {
 		assert.Contains(t, view, want)
 	}
 	assert.Contains(t, view, "▶", "the highlighted row has a pointer")
@@ -344,7 +344,7 @@ func TestThemePanelViewShowsTheListAndTheState(t *testing.T) {
 func TestThemePanelViewIsPortuguese(t *testing.T) {
 	selectedLanguage.Store(uint32(languagePortuguese))
 	t.Cleanup(func() { selectedLanguage.Store(uint32(languageUnset)) })
-	p := themePanelFor(newFakeThemes("goanime", "dracula"))
+	p := themePanelFor(newFakeThemes("aniloom", "dracula"))
 	view := ansi.Strip(p.view(100, 30))
 	assert.Contains(t, view, "TEMAS")
 	assert.Contains(t, view, "[salvo]")
@@ -353,7 +353,7 @@ func TestThemePanelViewIsPortuguese(t *testing.T) {
 }
 
 func TestThemePanelFitsEverySize(t *testing.T) {
-	f := newFakeThemes("goanime", "high-contrast", "dracula", "nord", "gruvbox", "catppuccin", "tokyo-night", "solarized-dark", "solarized-light")
+	f := newFakeThemes("aniloom", "high-contrast", "dracula", "nord", "gruvbox", "catppuccin", "tokyo-night", "solarized-dark", "solarized-light")
 	f.defs = append(f.defs, namedDef("a-custom-theme-with-a-long-name", true))
 	for _, size := range [][2]int{{200, 60}, {100, 30}, {80, 24}, {60, 16}, {40, 12}, {30, 8}, {20, 5}, {12, 3}, {5, 1}} {
 		w, h := size[0], size[1]
@@ -390,23 +390,23 @@ func TestThemePanelScrollsToKeepTheHighlightInView(t *testing.T) {
 }
 
 func TestThemePanelDropsTheSampleBeforeTheList(t *testing.T) {
-	f := newFakeThemes("goanime", "dracula", "nord", "gruvbox")
+	f := newFakeThemes("aniloom", "dracula", "nord", "gruvbox")
 	p := themePanelFor(f)
 	tall := ansi.Strip(p.view(80, 30))
 	short := ansi.Strip(p.view(80, 9))
 	assert.Contains(t, tall, "primary")
 	assert.NotContains(t, short, "primary", "no room: the sample goes first")
-	assert.Contains(t, short, "goanime")
+	assert.Contains(t, short, "aniloom")
 }
 
 func TestThemePanelInPlainMode(t *testing.T) {
 	SetPlain(true)
 	t.Cleanup(func() { plainMu.Lock(); plainOverride = nil; plainMu.Unlock() })
-	p := themePanelFor(newFakeThemes("goanime", "dracula"))
+	p := themePanelFor(newFakeThemes("aniloom", "dracula"))
 	view := p.view(80, 24)
 	assert.Contains(t, view, "Plain mode has no colors")
 	assert.NotContains(t, view, "primary", "no color sample without color")
-	assert.Contains(t, view, "> goanime", "an ASCII pointer")
+	assert.Contains(t, view, "> aniloom", "an ASCII pointer")
 	assert.NotContains(t, view, "▶")
 }
 
@@ -532,7 +532,7 @@ func TestRealThemeHostIsWiredToTheProcess(t *testing.T) {
 // panelViolations drives a panel built by newPanel through one scripted
 // session and reports every promise it broke.
 func panelViolations(newPanel func(*Theme, themeHost) panelDriver) []string {
-	f := newFakeThemes("goanime", "dracula", "nord")
+	f := newFakeThemes("aniloom", "dracula", "nord")
 	th := NewTheme(true)
 	p := newPanel(&th, f.host())
 	var out []string
@@ -540,14 +540,14 @@ func panelViolations(newPanel func(*Theme, themeHost) panelDriver) []string {
 	if r := p.Update(keyMsg("down")); !r.changed || f.active != "dracula" {
 		out = append(out, "moving does not apply the theme")
 	}
-	if r := p.Update(keyMsg("esc")); !r.closed || f.active != "goanime" {
+	if r := p.Update(keyMsg("esc")); !r.closed || f.active != "aniloom" {
 		out = append(out, "esc does not restore the previous theme")
 	}
 	if len(f.saved) != 0 {
 		out = append(out, "esc saved something")
 	}
 
-	f = newFakeThemes("goanime", "dracula", "nord")
+	f = newFakeThemes("aniloom", "dracula", "nord")
 	p = newPanel(&th, f.host())
 	p.Update(keyMsg("down"))
 	p.Update(keyMsg("down"))
@@ -556,14 +556,14 @@ func panelViolations(newPanel func(*Theme, themeHost) panelDriver) []string {
 		out = append(out, "enter does not keep and save the highlighted theme")
 	}
 
-	f = newFakeThemes("goanime", "dracula")
+	f = newFakeThemes("aniloom", "dracula")
 	f.saveErr = errors.New("x")
 	p = newPanel(&th, f.host())
 	if r := p.Update(keyMsg("enter")); !r.bad || r.message == "" {
 		out = append(out, "a failed save is not reported")
 	}
 
-	f = newFakeThemes("goanime", "dracula")
+	f = newFakeThemes("aniloom", "dracula")
 	p = newPanel(&th, f.host())
 	p.Update(keyMsg("up"))
 	p.Update(keyMsg("k"))
@@ -632,7 +632,7 @@ func TestThemePanelMeta(t *testing.T) {
 		}, nil),
 		"esc saves": mutate(func(in realPanel, k tea.KeyPressMsg) themeResult {
 			if k.String() == "esc" {
-				_ = in.p.host.Save("goanime")
+				_ = in.p.host.Save("aniloom")
 			}
 			return in.Update(k)
 		}, nil),

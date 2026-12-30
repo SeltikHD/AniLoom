@@ -3,8 +3,8 @@ package tui
 import (
 	"testing"
 
+	"aniloom.local/aniloom/internal/models"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

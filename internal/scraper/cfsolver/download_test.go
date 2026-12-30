@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/version"
+	"aniloom.local/aniloom/internal/version"
 )
 
 const (
@@ -28,7 +28,7 @@ const (
 
 func sum(b []byte) string { h := sha256.Sum256(b); return hex.EncodeToString(h[:]) }
 
-// release serves a fake GoAnime release: binary plus SHA256SUMS. sums overrides
+// release serves a fake AniLoom release: binary plus SHA256SUMS. sums overrides
 // the checksum line; hits counts requests.
 func release(t *testing.T, binary []byte, sums string) (*Installer, *atomic.Int32) {
 	t.Helper()
@@ -243,7 +243,7 @@ func TestLockFileNamesAFullCommit(t *testing.T) {
 func TestAutoDownloadOptOut(t *testing.T) {
 	t.Setenv(envAutoDownload, "0")
 	if AutoDownloadEnabled() {
-		t.Error("GOANIME_CFSOLVE_AUTODOWNLOAD=0 must disable the download")
+		t.Error("ANILOOM_CFSOLVE_AUTODOWNLOAD=0 must disable the download")
 	}
 	t.Setenv(envAutoDownload, "")
 	if !AutoDownloadEnabled() {

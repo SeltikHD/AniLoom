@@ -11,9 +11,9 @@ import (
 	"time"
 )
 
-// Japanese glosses (ゴーアニメ, 探索, ソース…) are drawn by the terminal with
+// Japanese glosses (アニルーム, 探索, ソース…) are drawn by the terminal with
 // its own fonts. On a machine without a Japanese font every gloss becomes a
-// row of boxes, as in the Arch Linux recording of #215, so GoAnime hides
+// row of boxes, as in the Arch Linux recording of #215, so AniLoom hides
 // them there, as plain mode does, instead of printing boxes. On Linux it
 // also installs GoAnime Glyphs, a font with just those characters, for the
 // terminal to use once it is reopened (japanese_font_linux.go); Windows
@@ -23,9 +23,9 @@ import (
 //
 // resolveJapanese is the pure decision: env and the platform probes are
 // passed in so unit tests cover every branch. ShowJapanese is the cached
-// runtime wrapper every screen asks. GOANIME_JAPANESE=1|0 overrides it.
+// runtime wrapper every screen asks. ANILOOM_JAPANESE=1|0 overrides it.
 
-// GoAnime Glyphs is Noto Sans Mono CJK JP cut down to the characters GoAnime
+// GoAnime Glyphs is Noto Sans Mono CJK JP cut down to the characters AniLoom
 // draws (fonts/build.py): 11 KB instead of the 16 MB a Japanese font takes.
 
 //go:embed fonts/GoAnimeGlyphs.ttf
@@ -114,7 +114,7 @@ func resolveJapanese(env []string, probes *japaneseProbes) bool {
 		}
 		return ""
 	}
-	switch strings.ToLower(get("GOANIME_JAPANESE")) {
+	switch strings.ToLower(get("ANILOOM_JAPANESE")) {
 	case "1", "true", "yes", "on":
 		return true
 	case "0", "false", "no", "off":

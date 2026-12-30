@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // SourceHealthStatus is the result class for a provider health probe.
@@ -18,7 +18,7 @@ const (
 	SourceHealthHealthy SourceHealthStatus = "healthy"
 	// SourceHealthSkipped means the provider is offline/blocked and CI should not fail.
 	SourceHealthSkipped SourceHealthStatus = "skipped"
-	// SourceHealthFailed means the provider responded but GoAnime likely needs a fix.
+	// SourceHealthFailed means the provider responded but AniLoom likely needs a fix.
 	SourceHealthFailed SourceHealthStatus = "failed"
 )
 

@@ -57,19 +57,19 @@ func TestBuiltinThemesSatisfyTheContract(t *testing.T) {
 	assert.Equal(t, len(all), len(BuiltinNames()))
 }
 
-// The default theme is the palette the interface had before themes existed.
-func TestDefaultThemeKeepsTheOriginalColors(t *testing.T) {
+// The default theme uses the AniLoom palette in both terminal variants.
+func TestDefaultThemeUsesAniLoomColors(t *testing.T) {
 	t.Parallel()
 	d := Builtin()[0]
 	dark, isDark := d.Palette(true)
 	assert.True(t, isDark)
-	assert.Equal(t, "#FF5C70", dark.Primary)
-	assert.Equal(t, "#A3001F", dark.Accent)
+	assert.Equal(t, "#67DBCC", dark.Primary)
+	assert.Equal(t, "#075E5E", dark.Accent)
 	assert.Equal(t, "#F5F7FA", dark.Panel)
-	assert.Equal(t, "#FFD9DF", dark.SelectedMuted)
+	assert.Equal(t, "#C4F6EF", dark.SelectedMuted)
 	light, isDark := d.Palette(false)
 	assert.False(t, isDark)
-	assert.Equal(t, "#A3001F", light.Primary)
+	assert.Equal(t, "#075E5E", light.Primary)
 	assert.Equal(t, "#111116", light.Panel)
 	assert.Equal(t, "#24242C", light.PanelCode)
 }
@@ -102,7 +102,7 @@ func TestDefPalettePicksTheVariant(t *testing.T) {
 	// A theme with nothing falls back to the default instead of drawing blank.
 	p, isDark = Def{}.Palette(true)
 	assert.True(t, isDark)
-	assert.Equal(t, "#FF5C70", p.Primary)
+	assert.Equal(t, "#67DBCC", p.Primary)
 }
 
 // ---- metatest: the contract helper must see what is wrong -------------------

@@ -3,6 +3,7 @@
 package downloads
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -19,14 +20,14 @@ import (
 // Scans get a snapshot of the roots before leaving the UI thread.
 type Library struct {
 	Home, Standard, Override, Saved string
-	// Env is the folder GOANIME_DOWNLOAD_DIR names. It wins over Saved, and
+	// Env is the folder ANILOOM_DOWNLOAD_DIR names. It wins over Saved, and
 	// Override (-o) wins over it.
 	Env    string
 	config string
 }
 
 // EnvDir is the variable that names the default download folder.
-const EnvDir = "GOANIME_DOWNLOAD_DIR"
+const EnvDir = "ANILOOM_DOWNLOAD_DIR"
 
 // Keep the fallible OS operations together. A disk failure must leave the
 // last committed preference usable both in memory and on disk.
@@ -48,7 +49,7 @@ func Open(override string) (*Library, error) {
 	if err != nil {
 		return nil, err
 	}
-	l := &Library{Home: home, Standard: filepath.Join(home, ".local", "goanime", "downloads"), config: filepath.Join(dir, "goanime", "download-dir.json")}
+	l := &Library{Home: home, Standard: filepath.Join(home, ".local", "aniloom", "downloads"), config: filepath.Join(dir, "aniloom", "download-dir.json")}
 	if override != "" {
 		l.Override, err = l.Resolve(override)
 		if err != nil {
@@ -206,7 +207,7 @@ func (l *Library) Default() string {
 	return l.Standard
 }
 
-// Chosen is the default folder the user picked, by GOANIME_DOWNLOAD_DIR or by
+// Chosen is the default folder the user picked, by ANILOOM_DOWNLOAD_DIR or by
 // saving one. Empty keeps the separate anime and movie folders.
 func (l *Library) Chosen() string {
 	if l.Env != "" {
@@ -247,12 +248,26 @@ func Scan(roots []string) ([]Video, error) {
 	return scan(roots, filepath.WalkDir)
 }
 
+func ScanContext(ctx context.Context, roots []string) ([]Video, error) {
+	return scanWithContext(ctx, roots, filepath.WalkDir)
+}
+
 func scan(roots []string, walk func(string, fs.WalkDirFunc) error) ([]Video, error) {
+	return scanWithContext(context.Background(), roots, walk)
+}
+
+func scanWithContext(ctx context.Context, roots []string, walk func(string, fs.WalkDirFunc) error) ([]Video, error) {
 	var videos []Video
 	var problem error
 	seen := make(map[string]bool)
 	for _, root := range roots {
+		if err := ctx.Err(); err != nil {
+			return videos, err
+		}
 		err := walk(root, func(path string, entry fs.DirEntry, err error) error {
+			if cancelErr := ctx.Err(); cancelErr != nil {
+				return cancelErr
+			}
 			if err != nil {
 				if !errors.Is(err, fs.ErrNotExist) && problem == nil {
 					problem = err

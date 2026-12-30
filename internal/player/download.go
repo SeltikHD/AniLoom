@@ -19,19 +19,19 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/downloader/hls"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/rangedl"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/ytdlpdl"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/huh/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/downloader/hls"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/rangedl"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
-	"github.com/alvarorichard/Goanime/v2/internal/ytdlpdl"
 	"golang.org/x/term"
 )
 
@@ -508,7 +508,7 @@ func downloadBloggerChunk(url string, from, to int64, part int, destPath string,
 }
 
 // downloadTransport is the SSRF-guarded transport for media downloads, except
-// that it lets a request through to one of GoAnime's own loopback stream
+// that it lets a request through to one of AniLoom's own loopback stream
 // proxies (util.IsLocalProxyURL) — the guard refuses loopback, and those
 // proxies are how a stream that needs rewriting reaches the downloader as a
 // plain file.
@@ -1091,7 +1091,7 @@ func ExtractVideoSourcesWithPrompt(episodeURL string) (string, error) {
 	// live in buildQualityMenu and are pinned by quality_menu_test.go.
 	idx, err := tui.Pick(qualityPickItems(items, resolutions), tui.PickOptions{
 		Breadcrumb:   "Playback > Quality",
-		WindowTitle:  tui.UIText("GoAnime - Quality", "GoAnime - Qualidade"),
+		WindowTitle:  tui.UIText("AniLoom - Quality", "AniLoom - Qualidade"),
 		ItemSingular: tui.UIText("quality", "qualidade"),
 		ItemPlural:   tui.UIText("qualities", "qualidades"),
 		Action:       tui.UIText("play", "reproduzir"),
@@ -1882,7 +1882,7 @@ func watchDownloadedRange(episodes []models.Episode, animeURL string, startNum, 
 	}
 	idx, err := pickLabelsFn(labels, tui.PickOptions{
 		Breadcrumb:   breadcrumb,
-		WindowTitle:  tui.UIText("GoAnime - Watch Downloaded", "GoAnime - Assistir aos downloads"),
+		WindowTitle:  tui.UIText("AniLoom - Watch Downloaded", "AniLoom - Assistir aos downloads"),
 		ItemSingular: tui.UIText("episode", "episódio"),
 		ItemPlural:   tui.UIText("episodes", "episódios"),
 	})

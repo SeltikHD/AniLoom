@@ -226,10 +226,10 @@ func TestUnreadableVariantsFallBackInsteadOfFailing(t *testing.T) {
 
 // TestFixturesMatchLiveShape checks the fixtures against the real site, so a
 // silent upstream change surfaces here instead of as "no results" in the app.
-// Opt in with GOANIME_LIVE=1; never runs in CI.
+// Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestFixturesMatchLiveShape(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	c := NewHiAnimeClient()
 	ctx := context.Background()

@@ -6,18 +6,18 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/appflow"
-	"github.com/alvarorichard/Goanime/v2/internal/discord"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/playback"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/tracking"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/version"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/appflow"
+	"aniloom.local/aniloom/internal/discord"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/playback"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/tracking"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/version"
 )
 
 // HandlePlaybackMode processes normal anime playback
@@ -34,14 +34,14 @@ func HandlePlaybackMode(animeName string) {
 	util.InitLogger()
 
 	// Confirm the manual kill-switch (S1) visibly: if the user disabled any
-	// source via GOANIME_DISABLED_SOURCES, say so once at startup so a turned-
+	// source via ANILOOM_DISABLED_SOURCES, say so once at startup so a turned-
 	// off source is never a silent surprise (R5).
 	if disabled := source.DisabledSources(); len(disabled) > 0 {
 		names := make([]string, len(disabled))
 		for i, k := range disabled {
 			names[i] = string(k)
 		}
-		util.Warnf("Sources disabled by config (GOANIME_DISABLED_SOURCES): %s", strings.Join(names, ", "))
+		util.Warnf("Sources disabled by config (ANILOOM_DISABLED_SOURCES): %s", strings.Join(names, ", "))
 	}
 
 	// Pre-warm connections are now started in main() so they run while the
@@ -49,7 +49,7 @@ func HandlePlaybackMode(animeName string) {
 	util.PreWarmConnections()
 
 	tracking.HandleTrackingNotice()
-	util.Debugf("[PERF] starting Goanime v%s", version.Version)
+	util.Debugf("[PERF] starting AniLoom v%s", version.Version)
 
 	// Discord init runs in background - doesn't block startup
 	discordManager := discord.NewManager()

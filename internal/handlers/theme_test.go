@@ -10,14 +10,14 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/themes"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
-func themeDirFor() string          { return filepath.Join("cfg", "goanime", "themes") }
+func themeDirFor() string          { return filepath.Join("cfg", "aniloom", "themes") }
 func themeFileFor(n string) string { return filepath.Join(themeDirFor(), n+".json") }
-func prefFileFor() string          { return filepath.Join("cfg", "goanime", "theme.json") }
+func prefFileFor() string          { return filepath.Join("cfg", "aniloom", "theme.json") }
 
 func themeCatalogOn(fsys *themes.MemFS) *themes.Catalog {
 	return themes.NewCatalog(themes.Store{FS: fsys, ConfigDir: func() (string, error) { return "cfg", nil }})
@@ -26,10 +26,10 @@ func themeCatalogOn(fsys *themes.MemFS) *themes.Catalog {
 const mineJSON = `{"name":"mine","description":"my own","base":"nord","colors":{"accent":"#FF0066"}}`
 
 func TestRunThemeRefusesWithoutARequest(t *testing.T) {
-	err := runTheme(nil, themeCatalogOn(themes.NewMemFS()), "goanime", &bytes.Buffer{})
+	err := runTheme(nil, themeCatalogOn(themes.NewMemFS()), "aniloom", &bytes.Buffer{})
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "--list-themes")
-	err = runTheme(&util.ThemeRequest{Action: 99}, themeCatalogOn(themes.NewMemFS()), "goanime", &bytes.Buffer{})
+	err = runTheme(&util.ThemeRequest{Action: 99}, themeCatalogOn(themes.NewMemFS()), "aniloom", &bytes.Buffer{})
 	assert.Error(t, err)
 }
 
@@ -119,7 +119,7 @@ func TestListThemesReportsAFolderThatCannotBeRead(t *testing.T) {
 	fsys := themes.NewMemFS()
 	fsys.ReadDirErr[themeDirFor()] = errors.New("permission denied")
 	var out bytes.Buffer
-	require.NoError(t, listThemes(themeCatalogOn(fsys), "goanime", &out))
+	require.NoError(t, listThemes(themeCatalogOn(fsys), "aniloom", &out))
 	assert.Contains(t, out.String(), "ignored: ")
 	assert.Contains(t, out.String(), "permission denied")
 }
@@ -129,33 +129,33 @@ type failingWriter struct{}
 func (failingWriter) Write([]byte) (int, error) { return 0, errors.New("closed pipe") }
 
 func TestListThemesSurfacesAWriteError(t *testing.T) {
-	assert.Error(t, listThemes(themeCatalogOn(themes.NewMemFS()), "goanime", failingWriter{}))
+	assert.Error(t, listThemes(themeCatalogOn(themes.NewMemFS()), "aniloom", failingWriter{}))
 }
 
 func TestSetThemeSavesTheChoice(t *testing.T) {
-	t.Setenv("GOANIME_THEME", "")
+	t.Setenv("ANILOOM_THEME", "")
 	fsys := themes.NewMemFS()
 	fsys.Files[themeFileFor("mine")] = []byte(mineJSON)
 	c := themeCatalogOn(fsys)
 	var out bytes.Buffer
 
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "  NORD "}, c, "goanime", &out))
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "  NORD "}, c, "aniloom", &out))
 	assert.Contains(t, out.String(), "Theme nord saved")
 	assert.Contains(t, string(fsys.Files[prefFileFor()]), `"nord"`)
 
 	out.Reset()
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "mine"}, c, "goanime", &out))
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "mine"}, c, "aniloom", &out))
 	assert.Contains(t, string(fsys.Files[prefFileFor()]), `"mine"`, "your own theme can be the default")
 
 	out.Reset()
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "goanime"}, c, "mine", &out))
-	assert.Contains(t, string(fsys.Files[prefFileFor()]), `"goanime"`)
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "aniloom"}, c, "mine", &out))
+	assert.Contains(t, string(fsys.Files[prefFileFor()]), `"aniloom"`)
 }
 
 func TestSetThemeRefusesWhatDoesNotExist(t *testing.T) {
 	fsys := themes.NewMemFS()
 	var out bytes.Buffer
-	err := runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nordic"}, themeCatalogOn(fsys), "goanime", &out)
+	err := runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nordic"}, themeCatalogOn(fsys), "aniloom", &out)
 	var nf *tui.ThemeNotFoundError
 	require.ErrorAs(t, err, &nf)
 	assert.Contains(t, nf.Available, "nord")
@@ -166,25 +166,25 @@ func TestSetThemeRefusesWhatDoesNotExist(t *testing.T) {
 func TestSetThemeReportsAFailedSave(t *testing.T) {
 	fsys := themes.NewMemFS()
 	fsys.WriteErr[prefFileFor()] = errors.New("read-only")
-	err := runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(fsys), "goanime", &bytes.Buffer{})
+	err := runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(fsys), "aniloom", &bytes.Buffer{})
 	require.Error(t, err)
 	assert.Contains(t, err.Error(), "read-only")
 }
 
 func TestSetThemeWarnsWhenTheEnvironmentWins(t *testing.T) {
-	t.Setenv("GOANIME_THEME", "dracula")
+	t.Setenv("ANILOOM_THEME", "dracula")
 	var out bytes.Buffer
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(themes.NewMemFS()), "goanime", &out))
-	assert.Contains(t, out.String(), "GOANIME_THEME=dracula is set and wins")
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(themes.NewMemFS()), "aniloom", &out))
+	assert.Contains(t, out.String(), "ANILOOM_THEME=dracula is set and wins")
 
 	out.Reset()
-	t.Setenv("GOANIME_THEME", "nord")
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(themes.NewMemFS()), "goanime", &out))
+	t.Setenv("ANILOOM_THEME", "nord")
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(themes.NewMemFS()), "aniloom", &out))
 	assert.NotContains(t, out.String(), "wins", "the same theme needs no warning")
 
 	out.Reset()
-	t.Setenv("GOANIME_THEME", "light") // a brightness, not a theme
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(themes.NewMemFS()), "goanime", &out))
+	t.Setenv("ANILOOM_THEME", "light") // a brightness, not a theme
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeSet, Name: "nord"}, themeCatalogOn(themes.NewMemFS()), "aniloom", &out))
 	assert.NotContains(t, out.String(), "wins")
 }
 
@@ -193,7 +193,7 @@ func TestNewThemeWritesAFileToEdit(t *testing.T) {
 	c := themeCatalogOn(fsys)
 	var out bytes.Buffer
 
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeNew, Name: " Sunset ", Base: "dracula"}, c, "goanime", &out))
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeNew, Name: " Sunset ", Base: "dracula"}, c, "aniloom", &out))
 	data := fsys.Files[themeFileFor("sunset")]
 	require.NotEmpty(t, data)
 	def, err := themes.ParseFile(data, "sunset")
@@ -215,7 +215,7 @@ func TestNewThemeWritesAFileToEdit(t *testing.T) {
 	// A custom theme is copied whole, not named as a base.
 	c.Reload()
 	out.Reset()
-	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeNew, Name: "third", Base: "sunset"}, c, "goanime", &out))
+	require.NoError(t, runTheme(&util.ThemeRequest{Action: util.ThemeNew, Name: "third", Base: "sunset"}, c, "aniloom", &out))
 	assert.NotContains(t, string(fsys.Files[themeFileFor("third")]), `"base"`)
 	_, err = themes.ParseFile(fsys.Files[themeFileFor("third")], "third")
 	assert.NoError(t, err)
@@ -225,7 +225,7 @@ func TestNewThemeFailures(t *testing.T) {
 	fsys := themes.NewMemFS()
 	c := themeCatalogOn(fsys)
 	run := func(name, base string) error {
-		return runTheme(&util.ThemeRequest{Action: util.ThemeNew, Name: name, Base: base}, c, "goanime", &bytes.Buffer{})
+		return runTheme(&util.ThemeRequest{Action: util.ThemeNew, Name: name, Base: base}, c, "aniloom", &bytes.Buffer{})
 	}
 
 	assert.Error(t, run("Bad Name", ""), "invalid name")
@@ -263,7 +263,7 @@ func TestVariantLabel(t *testing.T) {
 	for _, d := range themes.Builtin() {
 		byName[d.Name] = variantLabel(d)
 	}
-	assert.Equal(t, "auto", byName["goanime"])
+	assert.Equal(t, "auto", byName["aniloom"])
 	assert.Equal(t, "dark", byName["dracula"])
 	assert.Equal(t, "light", byName["solarized-light"])
 }

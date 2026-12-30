@@ -20,7 +20,7 @@ import (
 // and a front (vidsrc.io) whose origin never answers.
 
 // TestVIDSRCTypeWord pins the vs_src vocabulary: the endpoint keys a series as
-// "tv". GoAnime's own "series" word is answered with the MOVIE page of the
+// "tv". AniLoom's own "series" word is answered with the MOVIE page of the
 // same TMDB id (live: type=series&id=1396 landed on /embed/movie/1396, not
 // Breaking Bad), so it never goes on the wire.
 func TestVIDSRCTypeWord(t *testing.T) {

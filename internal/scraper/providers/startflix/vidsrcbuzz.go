@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // This file implements the second id-keyed fallback source: 2Embed's own
@@ -53,7 +53,7 @@ import (
 // fails moves on to the next one, then the next signed ref, mirroring the
 // player page's own server-hopping.
 //
-// The chain ships off unless GOANIME_2EMBED_URL names a base — the same env
+// The chain ships off unless ANILOOM_2EMBED_URL names a base — the same env
 // both enables it and repoints it. Default-off because the source's content
 // state above was recorded on 2026-10-21; standing this on by default would
 // spend real playback turns on a chain that answers but does not play. The
@@ -66,7 +66,7 @@ const (
 
 	// Default2EmbedEnv both enables the chain and repoints its base when
 	// set: "" (the default) keeps the chain off the air.
-	Default2EmbedEnv = "GOANIME_2EMBED_URL"
+	Default2EmbedEnv = "ANILOOM_2EMBED_URL"
 
 	// buzzUserAgent is what every request of the chain sends. A /_stream
 	// address answers only the User-Agent it was minted for and gives any other
@@ -100,7 +100,7 @@ var err2EmbedDisabled = fmt.Errorf("2embed fallback disabled")
 var err2EmbedUnavailable = errors.New("2embed: server copy unavailable")
 
 // buzzFallbackAllowed reports whether the chain may run: only when
-// GOANIME_2EMBED_URL names a base. It is not wired to the test-binary gate:
+// ANILOOM_2EMBED_URL names a base. It is not wired to the test-binary gate:
 // the vidsrc gate already keeps MovieFallback away from the network under
 // `go test`, and the dedicated 2Embed tests set the env themselves.
 func buzzFallbackAllowed() bool {

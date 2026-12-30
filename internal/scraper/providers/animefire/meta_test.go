@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -271,10 +271,10 @@ func TestOfflineStaysDistinguishableFromBroken(t *testing.T) {
 
 // TestFixturesMatchLiveShape checks the payload shapes against the real API, so
 // the next rewrite surfaces here instead of as silence in the app.
-// Opt in with GOANIME_LIVE=1; never runs in CI.
+// Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestFixturesMatchLiveShape(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	c := NewAnimefireClient()
 

@@ -3,7 +3,7 @@ package naming
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 )
 
 func TestSanitizeFilename(t *testing.T) {

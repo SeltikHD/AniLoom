@@ -33,7 +33,7 @@ import (
 //   - Resetting the scroll region (DECSTBM) moves the cursor to the top-left
 //     corner.
 //
-// Either way the shell's prompt was written over what GoAnime printed last.
+// Either way the shell's prompt was written over what AniLoom printed last.
 // That once passed for TUI leftovers and was hidden by clearing the screen at
 // every exit, which in turn pushed every final message (--version, --help, an
 // error) out of sight. So the cursor is saved first, which also makes it the

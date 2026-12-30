@@ -12,7 +12,7 @@ func TestFormTheme(t *testing.T) {
 	styles := FormTheme().Theme(true)
 
 	assert.Equal(t, theme.Primary.GetForeground(), styles.Focused.Title.GetForeground())
-	assert.Equal(t, theme.Shadow.GetForeground(), styles.Focused.Base.GetBorderLeftForeground(), "the focused field's bar is crimson")
+	assert.Equal(t, theme.Shadow.GetForeground(), styles.Focused.Base.GetBorderLeftForeground(), "the focused field's bar uses the accent")
 	assert.Equal(t, theme.Selected.GetBackground(), styles.Focused.FocusedButton.GetBackground())
 	assert.Equal(t, theme.Keycap.GetBackground(), styles.Focused.BlurredButton.GetBackground())
 	assert.Equal(t, styles.Focused.Title, styles.Group.Title)

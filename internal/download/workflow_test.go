@@ -5,8 +5,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/require"
 )
 

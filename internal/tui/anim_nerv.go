@@ -141,7 +141,7 @@ func bootText(theme *Theme, frame int) []string {
 		lines[2+i] = theme.Primary.Render(mark+" "+name+pad) + theme.PanelLabel.Render("  "+word+" ")
 	}
 	if frame >= 11 {
-		lines[6] = theme.Header.Render("GOANIME") + theme.Primary.Render(" // "+nervStation())
+		lines[6] = theme.Header.Render("ANILOOM") + theme.Primary.Render(" // "+nervStation())
 	}
 	if frame >= 13 {
 		lines[7] = theme.Muted.Render(uiText("SYNCHRONIZATION COMPLETE", "SINCRONIZAÇÃO COMPLETA"))

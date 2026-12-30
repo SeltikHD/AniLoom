@@ -6,13 +6,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 func skipUnlessLive(t *testing.T) {
 	t.Helper()
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 }
 
@@ -26,7 +26,7 @@ func timeoutCtx(t *testing.T, d time.Duration) context.Context {
 
 // TestLivePobreflixCatalog walks search → title page on the live site. The
 // production client asks the site's /api catalog first; the sitemap corpus is
-// the browserless fallback. Opt in with GOANIME_LIVE=1.
+// the browserless fallback. Opt in with ANILOOM_LIVE=1.
 func TestLivePobreflixCatalog(t *testing.T) {
 	skipUnlessLive(t)
 	util.InitLogger()

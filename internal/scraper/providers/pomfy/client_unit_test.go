@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -18,12 +18,12 @@ import (
 // small shapers, and the for-test helpers' own round trip.
 
 func TestNewClientEnvBase(t *testing.T) {
-	t.Setenv("GOANIME_POMFY_URL", "https://mirror.example/")
+	t.Setenv("ANILOOM_POMFY_URL", "https://mirror.example/")
 	c := NewClient()
 	assert.Equal(t, "https://mirror.example", c.BaseURL(), "env wins and the trailing slash drops")
 	assert.Equal(t, apiCatalog+"/api/tmdb-season", c.catalogBase+"/api/tmdb-season", "the season host stays the partner one")
 
-	t.Setenv("GOANIME_POMFY_URL", "   ")
+	t.Setenv("ANILOOM_POMFY_URL", "   ")
 	bare := NewClient()
 	assert.Equal(t, DefaultBase, bare.BaseURL(), "a blank env falls to the default watch site")
 }

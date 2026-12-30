@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 )
 
 // Against the real sources: the same episode of a title that failed on one

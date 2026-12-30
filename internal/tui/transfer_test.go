@@ -27,7 +27,7 @@ func TestRenderTransfer_Running(t *testing.T) {
 
 	assert.Equal(t, []string{
 		"",
-		" GOANIME   DOWNLOAD  ダウンロード",
+		" ANILOOM   DOWNLOAD  ダウンロード",
 		"",
 		" [PT-BR] Namakura Gatana",
 		" Episode 1",

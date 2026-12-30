@@ -38,7 +38,7 @@ func parseClearArgs(t *testing.T, args ...string) (string, error) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
 	GlobalClearRequest = nil
-	os.Args = append([]string{"goanime"}, args...)
+	os.Args = append([]string{"aniloom"}, args...)
 	return FlagParser()
 }
 

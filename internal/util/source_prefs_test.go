@@ -68,7 +68,7 @@ func TestSourcePrefsPath(t *testing.T) {
 	userConfigDir = func() (string, error) { return "cfg", nil }
 	got, err := SourcePrefsPath()
 	require.NoError(t, err)
-	assert.Equal(t, filepath.Join("cfg", "goanime", "sources.json"), got)
+	assert.Equal(t, filepath.Join("cfg", "aniloom", "sources.json"), got)
 
 	userConfigDir = func() (string, error) { return "", errors.New("no home") }
 	_, err = SourcePrefsPath()
@@ -78,7 +78,7 @@ func TestSourcePrefsPath(t *testing.T) {
 
 func TestSaveLoadRoundTrip(t *testing.T) {
 	cleanPrefs(t)
-	path := filepath.Join(t.TempDir(), "nested", "goanime", "sources.json")
+	path := filepath.Join(t.TempDir(), "nested", "aniloom", "sources.json")
 
 	SetSourcePref("Goyabu", true)
 	SetSourcePref("HiAnime", false)
@@ -166,8 +166,8 @@ func TestLoadSavedSourcePrefsUsesTheConfigFolder(t *testing.T) {
 
 	cfg := t.TempDir()
 	userConfigDir = func() (string, error) { return cfg, nil }
-	require.NoError(t, os.MkdirAll(filepath.Join(cfg, "goanime"), 0o750))
-	require.NoError(t, os.WriteFile(filepath.Join(cfg, "goanime", "sources.json"), []byte(`{"version":1,"sources":{"goyabu":true}}`), 0o600))
+	require.NoError(t, os.MkdirAll(filepath.Join(cfg, "aniloom"), 0o750))
+	require.NoError(t, os.WriteFile(filepath.Join(cfg, "aniloom", "sources.json"), []byte(`{"version":1,"sources":{"goyabu":true}}`), 0o600))
 
 	require.NoError(t, LoadSavedSourcePrefs())
 	on, set := SourcePref("goyabu")

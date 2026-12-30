@@ -10,9 +10,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -54,7 +54,7 @@ var playbackResolveUrl = "%s/playback-resolve.php";</script>`, srv.URL)
 
 	useFakeStartFlix(t, 0, 0)
 	usePanelTransport(t, srv)
-	t.Setenv("GOANIME_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
+	t.Setenv("ANILOOM_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
 	prev := pbClientFn
 	pbClientFn = func() *pobreflix.Client {
 		return pobreflix.NewClientForTest(srv.Client(), srv.URL, filepath.Join(t.TempDir(), "cache.json"))
@@ -162,7 +162,7 @@ func TestPobreflixNoSolverSkipsTheTurnstilePlayerForTheOpenOne(t *testing.T) {
 	open := newRedeflixFake(t, "https://cdn.example/open.mp4", false)
 	// "localhost" and 127.0.0.1 are different hosts: only the latter is open.
 	turnstile := "http://localhost:1/filme/310"
-	t.Setenv("GOANIME_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
+	t.Setenv("ANILOOM_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
 
 	got, err := playPobreflixMovie(t, pobreflixCatalog(t, turnstile, open.srv.URL+"/filme/310"))
 
@@ -176,7 +176,7 @@ func TestPobreflixTriesTheNextPlayerWhenOneFails(t *testing.T) {
 	netx.RegisterChallengeSolver(nil)
 	broken := newRedeflixFake(t, "https://cdn.example/never.mp4", true)
 	working := newRedeflixFake(t, "https://cdn.example/second.mp4", false)
-	t.Setenv("GOANIME_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
+	t.Setenv("ANILOOM_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
 
 	got, err := playPobreflixMovie(t, pobreflixCatalog(t, broken.srv.URL+"/filme/310", working.srv.URL+"/filme/310"))
 
@@ -190,7 +190,7 @@ func TestPobreflixTriesTheNextPlayerWhenOneFails(t *testing.T) {
 func TestPobreflixDoesNotTryTheSamePlayerTwice(t *testing.T) {
 	netx.RegisterChallengeSolver(nil)
 	broken := newRedeflixFake(t, "https://cdn.example/never.mp4", true)
-	t.Setenv("GOANIME_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
+	t.Setenv("ANILOOM_POBREFLIX_OPEN_PLAYER_HOSTS", "127.0.0.1")
 	url := broken.srv.URL + "/filme/310"
 
 	_, err := playPobreflixMovie(t, pobreflixCatalog(t, url, url))

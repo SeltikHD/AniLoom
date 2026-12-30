@@ -14,7 +14,7 @@ import (
 // gone from the walk, its origin dark (Cloudflare 522) since 2026-11-10. When a front goes
 // away this fails loudly instead of the walk silently losing a base.
 func TestVIDSRCBasesDefaultIncludeSh(t *testing.T) {
-	t.Setenv("GOANIME_VIDSRC_URL", "")
+	t.Setenv("ANILOOM_VIDSRC_URL", "")
 	bases := vidsrcBasesFn()
 	assert.Equal(t, []string{
 		"https://vidsrc.sh",

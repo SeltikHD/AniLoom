@@ -9,16 +9,16 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLiveHiAnimeThroughRegistry drives the real registry the way the app does:
 // search fan-out → Resolve → FetchEpisodes → FetchStreamURL. Opt in with
-// GOANIME_LIVE=1; never runs in CI.
+// ANILOOM_LIVE=1; never runs in CI.
 func TestLiveHiAnimeThroughRegistry(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	util.InitLogger()
 	ctx := context.Background()

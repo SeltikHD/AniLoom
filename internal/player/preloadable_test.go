@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/plutotv"
+	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
 )
 
 // The next episode is read ahead only when its address is a page the generic

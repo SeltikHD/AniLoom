@@ -5,7 +5,7 @@ package player
 //
 // Symptom (reproduced live):
 //
-//	go run cmd/goanime/main.go --debug
+//	go run cmd/aniloom/main.go --debug
 //	WARN  Failed to get content length: server does not support partial
 //	      content: status code 401, using fallback estimate
 //	Download failed
@@ -35,9 +35,9 @@ package player
 // ============================================================================
 
 import (
+	"aniloom.local/aniloom/internal/rangedl"
 	"bytes"
 	"errors"
-	"github.com/alvarorichard/Goanime/v2/internal/rangedl"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -47,7 +47,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -282,7 +282,7 @@ func TestDownloadPart_AnimeFireCDN_AddsRefererFromGlobal(t *testing.T) {
 	defer restore()
 	util.SetGlobalReferer("https://animefire.io")
 
-	payload := []byte("goanime-bytes")
+	payload := []byte("aniloom-bytes")
 	srv, stats := startMockAnimeFireCDN(t, payload)
 
 	outPath := filepath.Join(t.TempDir(), "episode.mp4")
@@ -345,7 +345,7 @@ func TestDownloadVideo_AnimeFireCDN_EndToEnd(t *testing.T) {
 
 	// Payload large enough that splitting by numThreads=4 actually
 	// exercises multiple ranged parts.
-	payload := bytes.Repeat([]byte("GOANIME-CDN-PAYLOAD-"), 2048)
+	payload := bytes.Repeat([]byte("ANILOOM-CDN-PAYLOAD-"), 2048)
 
 	srv, stats := startMockAnimeFireCDN(t, payload)
 

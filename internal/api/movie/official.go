@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Seams, swapped by tests so the lookup runs without network.

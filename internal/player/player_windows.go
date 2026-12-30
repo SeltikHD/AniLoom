@@ -8,7 +8,7 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 func setProcessGroup(cmd *exec.Cmd) {
@@ -20,7 +20,7 @@ func setProcessGroup(cmd *exec.Cmd) {
 }
 
 // findMPVPath searches for mpv executable in PATH and common installation directories on Windows.
-// This function handles the case where mpv is installed via the GoAnime installer but
+// This function handles the case where mpv is installed via the AniLoom installer but
 // the PATH environment variable hasn't been updated yet (common in Windows Sandbox).
 func findMPVPath() (string, error) {
 	l := mpvLocator{lookPath: exec.LookPath, stat: os.Stat}
@@ -37,7 +37,7 @@ func findMPVPath() (string, error) {
 }
 
 // findAllMPVPaths lists every mpv found, the one on PATH first, then the one
-// the GoAnime installer ships next to goanime.exe and the usual install
+// the AniLoom installer ships next to aniloom.exe and the usual install
 // directories; see locateAllMPV.
 func findAllMPVPaths() []string {
 	l := mpvLocator{lookPath: exec.LookPath, stat: os.Stat}

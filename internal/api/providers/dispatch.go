@@ -8,11 +8,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // searchBreaker is the registry-wide per-source circuit breaker for search.
@@ -276,7 +276,7 @@ func reportPartialFailure(failures []SourceFailure) {
 //	no results for "matrix" (all sources failed): <source>: server returned:
 //	429 Too Many Requests
 //
-// cannot tell whether GoAnime is broken, the title does not exist, or the host
+// cannot tell whether AniLoom is broken, the title does not exist, or the host
 // is refusing them — and the third is the only one they can do something about
 // (wait). The raw errors stay in the chain for errors.Is/As and the debug log.
 func finishSearch(query string, searchers []activeSearcher, off []models.SearchOffEntry, all []*models.Anime, failures []SourceFailure) ([]*models.Anime, error) {
@@ -317,11 +317,11 @@ func FetchEpisodes(ctx context.Context, anime *models.Anime) ([]models.Episode, 
 	src, resolved := source.Resolve(anime)
 	if src == nil {
 		if util.StrictSourceResolution() {
-			return nil, fmt.Errorf("unrecognized source for %q (%s); best-effort disabled by GOANIME_STRICT_SOURCE", anime.Name, resolved.Reason)
+			return nil, fmt.Errorf("unrecognized source for %q (%s); best-effort disabled by ANILOOM_STRICT_SOURCE", anime.Name, resolved.Reason)
 		}
 		best, ok := source.Enabled(resolved.BestEffortKind())
 		if !ok {
-			return nil, fmt.Errorf("no enabled source for %q (%s); it may be off via GOANIME_DISABLED_SOURCES", resolved.BestEffortKind(), resolved.Reason)
+			return nil, fmt.Errorf("no enabled source for %q (%s); it may be off via ANILOOM_DISABLED_SOURCES", resolved.BestEffortKind(), resolved.Reason)
 		}
 		util.Warn("unrecognized source; listing episodes best-effort", "anime", anime.Name, "kind", best.Describe().Kind, "reason", resolved.Reason)
 		src = best
@@ -349,11 +349,11 @@ func streamSource(ctx context.Context, anime *models.Anime) (source.Source, sour
 	src, resolved := source.Resolve(anime)
 	if src == nil {
 		if util.StrictSourceResolution() {
-			return nil, resolved, fmt.Errorf("unrecognized source for %q (%s); best-effort disabled by GOANIME_STRICT_SOURCE", anime.Name, resolved.Reason)
+			return nil, resolved, fmt.Errorf("unrecognized source for %q (%s); best-effort disabled by ANILOOM_STRICT_SOURCE", anime.Name, resolved.Reason)
 		}
 		best, ok := source.Enabled(resolved.BestEffortKind())
 		if !ok {
-			return nil, resolved, fmt.Errorf("no enabled source for %q (%s); it may be off via GOANIME_DISABLED_SOURCES", resolved.BestEffortKind(), resolved.Reason)
+			return nil, resolved, fmt.Errorf("no enabled source for %q (%s); it may be off via ANILOOM_DISABLED_SOURCES", resolved.BestEffortKind(), resolved.Reason)
 		}
 		util.Warn("unrecognized source; resolving stream best-effort", "anime", anime.Name, "kind", best.Describe().Kind, "reason", resolved.Reason)
 		src = best

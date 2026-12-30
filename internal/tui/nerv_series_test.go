@@ -25,7 +25,7 @@ func TestSeriesBriefingFitsAndSanitizes(t *testing.T) {
 			assert.Len(t, strings.Split(got, "\n"), 5)
 		}
 	}
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	got := ansi.Strip(seriesBriefing(&theme, "Teste", "Fonte", "DUB", 1, true, 99))
 	for _, label := range []string{"SÉRIE", "Teste", "1 EPISÓDIO", "SÉRIE DE TV", "Fonte", "DUB"} {
 		assert.Contains(t, got, label)
@@ -114,7 +114,7 @@ func TestNERVAnimationMilestones(t *testing.T) {
 	theme := nervTheme(t)
 	assert.Equal(t, 125*time.Millisecond, animInterval)
 	assert.NotContains(t, strings.Join(bootText(&theme, 10), ""), "TOKYO-3")
-	assert.Contains(t, ansi.Strip(strings.Join(bootScreen(&theme, 11, 110, 24), "\n")), "GOANIME  // TOKYO-3")
+	assert.Contains(t, ansi.Strip(strings.Join(bootScreen(&theme, 11, 110, 24), "\n")), "ANILOOM  // TOKYO-3")
 	_, left := commandColumns(91)
 	_, right := commandColumns(92)
 	assert.Zero(t, left)

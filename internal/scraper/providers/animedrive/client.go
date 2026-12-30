@@ -14,23 +14,23 @@ import (
 	"strings"
 	"time"
 
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 const (
 	// AnimeDriveBase is the catalog host. The provider's domain has moved
 	// before and is intermittently unreachable from some networks, so
-	// GOANIME_ANIMEDRIVE_URL can repoint it without a release.
+	// ANILOOM_ANIMEDRIVE_URL can repoint it without a release.
 	AnimeDriveBase = "https://animesdrive.cloud"
 )
 
 // animeDriveBaseURL is the catalog host for this process: the env override
 // when set, the compiled default otherwise.
 func animeDriveBaseURL() string {
-	if base := strings.TrimSpace(os.Getenv("GOANIME_ANIMEDRIVE_URL")); base != "" {
+	if base := strings.TrimSpace(os.Getenv("ANILOOM_ANIMEDRIVE_URL")); base != "" {
 		return strings.TrimRight(base, "/")
 	}
 	return AnimeDriveBase

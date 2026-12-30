@@ -3,9 +3,9 @@ package appflow
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

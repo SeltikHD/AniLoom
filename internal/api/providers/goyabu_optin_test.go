@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -19,10 +19,10 @@ import (
 // it stays out of the search rather than slowing every query. With one — the
 // optional cfsolve tool, registered at startup when installed — it joins the
 // search with no setup. Measured 2026-11-01, cfsolve clears the gate in about
-// 8s and GoAnime's own client accepts the resulting clearance.
+// 8s and AniLoom's own client accepts the resulting clearance.
 //
-// GOANIME_ENABLED_SOURCES=goyabu still forces it on for an unchallenged
-// network, and GOANIME_DISABLED_SOURCES=goyabu still forces it off.
+// ANILOOM_ENABLED_SOURCES=goyabu still forces it on for an unchallenged
+// network, and ANILOOM_DISABLED_SOURCES=goyabu still forces it off.
 
 // stubSolver is a registered solver that is never asked to solve anything.
 type stubSolver struct{}
@@ -71,7 +71,7 @@ func TestGoyabu_IsOnByDefaultWithASolver(t *testing.T) {
 
 func TestGoyabu_ComesBackWhenAskedFor(t *testing.T) {
 	withSolver(t, false)
-	t.Setenv("GOANIME_ENABLED_SOURCES", "goyabu")
+	t.Setenv("ANILOOM_ENABLED_SOURCES", "goyabu")
 	assert.True(t, source.IsSearchEnabled(goyabuDescriptor(t)),
 		"the opt-in must work, or this is a removal wearing a default's clothes")
 }
@@ -81,8 +81,8 @@ func TestGoyabu_ComesBackWhenAskedFor(t *testing.T) {
 // one run.
 func TestGoyabu_KillSwitchStillWins(t *testing.T) {
 	withSolver(t, true)
-	t.Setenv("GOANIME_ENABLED_SOURCES", "goyabu")
-	t.Setenv("GOANIME_DISABLED_SOURCES", "goyabu")
+	t.Setenv("ANILOOM_ENABLED_SOURCES", "goyabu")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "goyabu")
 	d := goyabuDescriptor(t)
 	assert.False(t, source.IsSearchEnabled(d))
 	assert.False(t, source.IsEnabled(d), "the kill-switch is the one that makes it unusable")

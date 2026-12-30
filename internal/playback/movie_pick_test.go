@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
 )
 
 // A title of one item (a movie, or a series season of one episode) gets the

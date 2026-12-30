@@ -14,11 +14,11 @@ import (
 )
 
 // liveClient skips unless the run opted in: the real service answers per
-// country, and CI must never depend on it. Opt in with GOANIME_LIVE=1.
+// country, and CI must never depend on it. Opt in with ANILOOM_LIVE=1.
 func liveClient(t *testing.T) *Client {
 	t.Helper()
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	return NewClient()
 }

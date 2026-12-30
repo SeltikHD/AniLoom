@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/appflow"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/appflow"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -29,7 +29,7 @@ func TestGetSocketPath_PerOS(t *testing.T) {
 	t.Parallel()
 	got := getSocketPath()
 	if runtime.GOOS == "windows" {
-		assert.Equal(t, `\\.\pipe\goanime_mpvsocket`, got)
+		assert.Equal(t, `\\.\pipe\aniloom_mpvsocket`, got)
 	} else {
 		assert.True(t, strings.HasSuffix(got, "mpvsocket"))
 	}

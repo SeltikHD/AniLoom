@@ -98,7 +98,7 @@ func (l *Library) MediaDir(dir string) (string, error) {
 
 // A readable folder may be read-only. Probe only on explicit confirmation.
 func probeFolder(dir string) error {
-	f, err := os.CreateTemp(dir, ".goanime-write-*")
+	f, err := os.CreateTemp(dir, ".aniloom-write-*")
 	if err != nil {
 		return err
 	}

@@ -87,39 +87,39 @@ func TestSessionFooterPluralisation(t *testing.T) {
 func TestPruneLogsKeepsTheNewestAndOnlyOurOwnFiles(t *testing.T) {
 	dir := t.TempDir()
 	for i := range 35 {
-		name := fmt.Sprintf("goanime_2026-10-%02d_10-00-00.log", i+1)
+		name := fmt.Sprintf("aniloom_2026-10-%02d_10-00-00.log", i+1)
 		require.NoError(t, os.WriteFile(filepath.Join(dir, name), []byte("x"), 0o600))
 	}
 	stranger := filepath.Join(dir, "notes.log")
-	other := filepath.Join(dir, "goanime_backup.txt")
+	other := filepath.Join(dir, "aniloom_backup.txt")
 	require.NoError(t, os.WriteFile(stranger, []byte("x"), 0o600))
 	require.NoError(t, os.WriteFile(other, []byte("x"), 0o600))
 
-	pruneLogs(dir, "goanime_", 30, "")
+	pruneLogs(dir, "aniloom_", 30, "")
 
 	entries, _ := os.ReadDir(dir)
 	var logs []string
 	for _, e := range entries {
-		if strings.HasPrefix(e.Name(), "goanime_2026") {
+		if strings.HasPrefix(e.Name(), "aniloom_2026") {
 			logs = append(logs, e.Name())
 		}
 	}
 	assert.Len(t, logs, 30)
-	assert.NotContains(t, logs, "goanime_2026-10-01_10-00-00.log", "the oldest went")
-	assert.Contains(t, logs, "goanime_2026-10-35_10-00-00.log", "the newest stayed")
+	assert.NotContains(t, logs, "aniloom_2026-10-01_10-00-00.log", "the oldest went")
+	assert.Contains(t, logs, "aniloom_2026-10-35_10-00-00.log", "the newest stayed")
 	assert.FileExists(t, stranger, "a file that is not one of ours is never touched")
 	assert.FileExists(t, other)
 }
 
 func TestPruneNeverRemovesTheFileJustCreated(t *testing.T) {
 	dir := t.TempDir()
-	current := filepath.Join(dir, "goanime_2026-01-01_00-00-00.log") // sorts first, i.e. looks oldest
+	current := filepath.Join(dir, "aniloom_2026-01-01_00-00-00.log") // sorts first, i.e. looks oldest
 	require.NoError(t, os.WriteFile(current, []byte("x"), 0o600))
 	for i := range 3 {
-		require.NoError(t, os.WriteFile(filepath.Join(dir, fmt.Sprintf("goanime_2026-02-0%d_00-00-00.log", i+1)), []byte("x"), 0o600))
+		require.NoError(t, os.WriteFile(filepath.Join(dir, fmt.Sprintf("aniloom_2026-02-0%d_00-00-00.log", i+1)), []byte("x"), 0o600))
 	}
 
-	pruneLogs(dir, "goanime_", 2, current)
+	pruneLogs(dir, "aniloom_", 2, current)
 
 	assert.FileExists(t, current)
 }
@@ -157,14 +157,14 @@ func TestCrashReportsAreKeptApartFromSessionLogs(t *testing.T) {
 		require.NoError(t, os.WriteFile(filepath.Join(dir, fmt.Sprintf("crash_2026-10-%02d_00-00-00_abcd.log", i+1)), []byte("x"), 0o600))
 	}
 	for i := range 3 {
-		require.NoError(t, os.WriteFile(filepath.Join(dir, fmt.Sprintf("goanime_2026-10-%02d_00-00-00.log", i+1)), []byte("x"), 0o600))
+		require.NoError(t, os.WriteFile(filepath.Join(dir, fmt.Sprintf("aniloom_2026-10-%02d_00-00-00.log", i+1)), []byte("x"), 0o600))
 	}
 
-	pruneLogs(dir, "goanime_", 30, "")
+	pruneLogs(dir, "aniloom_", 30, "")
 	pruneLogs(dir, "crash_", 10, "")
 
 	crashes, _ := filepath.Glob(filepath.Join(dir, "crash_*.log"))
-	sessions, _ := filepath.Glob(filepath.Join(dir, "goanime_*.log"))
+	sessions, _ := filepath.Glob(filepath.Join(dir, "aniloom_*.log"))
 	assert.Len(t, crashes, 10)
 	assert.Len(t, sessions, 3, "session logs are not counted against the crash reports")
 }
@@ -172,7 +172,7 @@ func TestCrashReportsAreKeptApartFromSessionLogs(t *testing.T) {
 // A line names the code that logged it. Before, every line said logger.go,
 // the wrapper, which told a reader nothing.
 func TestLogLinesNameTheCallerNotTheWrapper(t *testing.T) {
-	t.Setenv("GOANIME_LOG_SOURCE", "1") // the caller is off by default
+	t.Setenv("ANILOOM_LOG_SOURCE", "1") // the caller is off by default
 	snapshotLogger(t)
 	withRedirectedHome(t)
 	IsDebug = true
@@ -334,7 +334,7 @@ func TestEscapeSequencesInLoggedDataNeverReachTheFile(t *testing.T) {
 }
 
 // A line of the file is what happened, not where in the code it was logged and
-// not which program logged it (the file is all GoAnime's): a timestamp and the
+// not which program logged it (the file is all AniLoom's): a timestamp and the
 // message. Debug lines, nearly all of them, carry no level label; the rare INFO,
 // WARN and ERROR do, so they stand out.
 func TestLogLinesCarryTheTimeAndTheMessageNotThePrefixOrTheCaller(t *testing.T) {
@@ -361,7 +361,7 @@ func TestLogLinesCarryTheTimeAndTheMessageNotThePrefixOrTheCaller(t *testing.T) 
 	timePrefix := regexp.MustCompile(`^\d{2}:\d{2}:\d{2} `)
 	for key, line := range lines {
 		assert.Regexp(t, timePrefix, line, key)
-		assert.NotContains(t, line, "GoAnime:", "the file is all GoAnime's: %s", key)
+		assert.NotContains(t, line, "AniLoom:", "the file is all AniLoom's: %s", key)
 		assert.NotRegexp(t, `<[a-z]+/[a-z_.]+:\d+>`, line, "no <file:line> caller tag: %s", key)
 	}
 	require.Len(t, lines, 4)
@@ -373,11 +373,11 @@ func TestLogLinesCarryTheTimeAndTheMessageNotThePrefixOrTheCaller(t *testing.T) 
 	assert.Contains(t, lines["something broke"], " ERROR ")
 }
 
-// The code location is still there for whoever debugs GoAnime itself.
+// The code location is still there for whoever debugs AniLoom itself.
 func TestTheCallerCanStillBeSwitchedOnForDevelopment(t *testing.T) {
 	snapshotLogger(t)
 	withRedirectedHome(t)
-	t.Setenv("GOANIME_LOG_SOURCE", "1")
+	t.Setenv("ANILOOM_LOG_SOURCE", "1")
 	IsDebug = true
 	Logger = newConsoleLogger(io.Discard, colorprofile.NoTTY, false)
 	setLogFile(initFileLogger())

@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/net/publicsuffix"
@@ -376,7 +376,7 @@ func TestGateTransport_AFailedSolveIsNotRetriedForEveryRequest(t *testing.T) {
 }
 
 // The cooldown must not outlive its usefulness: once it lapses, a source that
-// recovered has to be reachable again without restarting GoAnime.
+// recovered has to be reachable again without restarting AniLoom.
 func TestGateTransport_CooldownLapsesAndLetsTheSolveRetry(t *testing.T) {
 	surf := &recordingTransport{respond: respondWith(http.StatusForbidden, challengeHTML,
 		http.Header{"Cf-Mitigated": {"challenge"}})}

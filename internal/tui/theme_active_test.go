@@ -9,17 +9,17 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
 // These tests change the process theme, so none of them runs in parallel, and
 // each puts the globals back when it ends.
 
 func themeFile(name string) string {
-	return filepath.Join("cfg", "goanime", "themes", name+".json")
+	return filepath.Join("cfg", "aniloom", "themes", name+".json")
 }
 
-func prefFile() string { return filepath.Join("cfg", "goanime", "theme.json") }
+func prefFile() string { return filepath.Join("cfg", "aniloom", "theme.json") }
 
 // useThemeFS points the theme catalog at an in-memory folder for one test.
 func useThemeFS(t *testing.T, fsys *themes.MemFS) *themes.Catalog {
@@ -56,9 +56,9 @@ func TestSetActiveThemeSwitchesTheColors(t *testing.T) {
 	useThemeFS(t, fsys)
 	SetThemeIsDark(true)
 
-	require.NoError(t, SetActiveTheme("goanime"))
+	require.NoError(t, SetActiveTheme("aniloom"))
 	before := CurrentTheme()
-	assert.Equal(t, "goanime", ActiveThemeName())
+	assert.Equal(t, "aniloom", ActiveThemeName())
 
 	require.NoError(t, SetActiveTheme("  DrAcUlA "))
 	assert.Equal(t, "dracula", ActiveThemeName(), "names are canonical")
@@ -97,11 +97,11 @@ func TestSetActiveThemeRejectsAnUnknownName(t *testing.T) {
 func TestTheDefaultThemeNeverReadsTheDisk(t *testing.T) {
 	fsys := themes.NewMemFS()
 	boom := errors.New("must not be read")
-	fsys.ReadDirErr[filepath.Join("cfg", "goanime", "themes")] = boom
+	fsys.ReadDirErr[filepath.Join("cfg", "aniloom", "themes")] = boom
 	c := useThemeFS(t, fsys)
 	require.ErrorIs(t, c.LoadError(), boom, "the fake folder fails to read")
 
-	require.NoError(t, SetActiveTheme("goanime"))
+	require.NoError(t, SetActiveTheme("aniloom"))
 	assert.Equal(t, themes.DefaultName, ActiveThemeDef().Name)
 	assert.Equal(t, NewTheme(true).Primary.GetForeground(), BuildTheme(ptr(mustPalette(true))).Primary.GetForeground())
 }
@@ -129,14 +129,14 @@ func TestThemeIsDarkFollowsTheThemeNotJustTheTerminal(t *testing.T) {
 	useThemeFS(t, themes.NewMemFS())
 
 	SetThemeIsDark(false) // a light terminal
-	require.NoError(t, SetActiveTheme("goanime"))
+	require.NoError(t, SetActiveTheme("aniloom"))
 	assert.False(t, ThemeIsDark(), "an adaptive theme follows the terminal")
 	require.NoError(t, SetActiveTheme("dracula"))
 	assert.True(t, ThemeIsDark(), "a dark-only theme stays dark on a light terminal")
 	require.NoError(t, SetActiveTheme("solarized-light"))
 	SetThemeIsDark(true) // a dark terminal
 	assert.False(t, ThemeIsDark(), "a light-only theme stays light on a dark terminal")
-	require.NoError(t, SetActiveTheme("goanime"))
+	require.NoError(t, SetActiveTheme("aniloom"))
 	assert.True(t, ThemeIsDark())
 }
 
@@ -156,13 +156,13 @@ func TestResolveThemeName(t *testing.T) {
 		want string
 	}{
 		{nil, ""},
-		{[]string{"GOANIME_THEME=nord"}, "nord"},
-		{[]string{"HOME=/x", "GOANIME_THEME=  Nord "}, "nord"},
-		{[]string{"GOANIME_THEME=light"}, ""},
-		{[]string{"GOANIME_THEME=DARK"}, ""},
-		{[]string{"GOANIME_THEME=auto"}, ""},
-		{[]string{"GOANIME_THEME="}, ""},
-		{[]string{"OTHER_GOANIME_THEME=nord"}, ""},
+		{[]string{"ANILOOM_THEME=nord"}, "nord"},
+		{[]string{"HOME=/x", "ANILOOM_THEME=  Nord "}, "nord"},
+		{[]string{"ANILOOM_THEME=light"}, ""},
+		{[]string{"ANILOOM_THEME=DARK"}, ""},
+		{[]string{"ANILOOM_THEME=auto"}, ""},
+		{[]string{"ANILOOM_THEME="}, ""},
+		{[]string{"OTHER_ANILOOM_THEME=nord"}, ""},
 	} {
 		assert.Equal(t, tc.want, ResolveThemeName(tc.env), tc.env)
 	}
@@ -176,14 +176,14 @@ var chooseCases = []struct {
 	want       string
 	notes      int
 }{
-	{"nothing chosen", "", "", nil, "goanime", 0},
+	{"nothing chosen", "", "", nil, "aniloom", 0},
 	{"saved wins over the default", "", "nord", []string{"nord"}, "nord", 0},
 	{"environment wins over saved", "dracula", "nord", []string{"nord", "dracula"}, "dracula", 0},
 	{"unknown environment falls to saved", "nope", "nord", []string{"nord"}, "nord", 1},
-	{"unknown saved falls to the default", "", "gone", nil, "goanime", 1},
-	{"both unknown", "a", "b", nil, "goanime", 2},
-	{"the default needs no lookup", "goanime", "", nil, "goanime", 0},
-	{"saved default beats nothing", "", "goanime", nil, "goanime", 0},
+	{"unknown saved falls to the default", "", "gone", nil, "aniloom", 1},
+	{"both unknown", "a", "b", nil, "aniloom", 2},
+	{"the default needs no lookup", "aniloom", "", nil, "aniloom", 0},
+	{"saved default beats nothing", "", "aniloom", nil, "aniloom", 0},
 }
 
 type chooseFn func(env, saved string, exists func(string) bool) (string, []string)
@@ -210,7 +210,7 @@ func TestChooseTheme(t *testing.T) {
 	assert.Empty(t, chooseViolations(ChooseTheme))
 	_, notes := ChooseTheme("nope", "", func(string) bool { return false })
 	require.Len(t, notes, 1)
-	assert.Contains(t, notes[0], "GOANIME_THEME")
+	assert.Contains(t, notes[0], "ANILOOM_THEME")
 	assert.Contains(t, notes[0], `"nope"`)
 	_, notes = ChooseTheme("", "gone", func(string) bool { return false })
 	assert.Contains(t, notes[0], "saved theme")
@@ -262,11 +262,11 @@ func TestLoadThemeAtStartup(t *testing.T) {
 	assert.Equal(t, "mine", ActiveThemeName())
 
 	// The environment outranks the saved choice.
-	loadThemeWith([]string{"GOANIME_THEME=dracula"}, c)
+	loadThemeWith([]string{"ANILOOM_THEME=dracula"}, c)
 	assert.Equal(t, "dracula", ActiveThemeName())
 
-	// GOANIME_THEME=light is a terminal brightness, not a theme name.
-	loadThemeWith([]string{"GOANIME_THEME=light"}, c)
+	// ANILOOM_THEME=light is a terminal brightness, not a theme name.
+	loadThemeWith([]string{"ANILOOM_THEME=light"}, c)
 	assert.Equal(t, "mine", ActiveThemeName())
 
 	// A saved theme that was deleted falls back and says so.
@@ -283,7 +283,7 @@ func TestLoadThemeAtStartup(t *testing.T) {
 	assert.True(t, containsAny(warnings, "is not valid"), warnings)
 
 	// A themes folder that cannot be read is reported too.
-	fsys.ReadDirErr[filepath.Join("cfg", "goanime", "themes")] = errors.New("denied")
+	fsys.ReadDirErr[filepath.Join("cfg", "aniloom", "themes")] = errors.New("denied")
 	c.Reload()
 	assert.True(t, containsAny(loadThemeWith(nil, c), "denied"))
 }

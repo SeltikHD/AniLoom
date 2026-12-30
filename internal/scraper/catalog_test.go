@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -435,8 +435,8 @@ func TestCatalogFallbackFnRoutesByKind(t *testing.T) {
 		http.NotFound(w, r)
 	}))
 	t.Cleanup(srv.Close)
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
-	t.Setenv("GOANIME_VIDSRC_URL", srv.URL)
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_URL", srv.URL)
 
 	_, err := catalogFallbackFn(context.Background(), startflix.Panel{Kind: startflix.KindMovie, IMDBID: "tt7"}, 0, 0)
 	require.Error(t, err)

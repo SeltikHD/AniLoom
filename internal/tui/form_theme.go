@@ -7,7 +7,7 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// FormKeyMap localizes the help for the fields used in GoAnime's forms.
+// FormKeyMap localizes the help for the fields used in AniLoom's forms.
 func FormKeyMap() *huh.KeyMap {
 	keys := huh.NewDefaultKeyMap()
 	if currentLanguage() != languagePortuguese {

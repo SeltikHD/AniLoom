@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 // Pobreflix's own player moved behind a Cloudflare Turnstile in October 2026.
@@ -27,7 +27,7 @@ import (
 // (which may answer 404 "Vídeo indisponível" while the catalog is being moved)
 // or a streambetter page such as https://streambetter.lat/filme/<tmdb>.
 //
-// The page renders a standalone Turnstile widget. GoAnime solves it with the
+// The page renders a standalone Turnstile widget. AniLoom solves it with the
 // optional netx.TurnstileSolver (the cfsolve tool, when installed), posts the
 // token to /api/turnstile-verify, and reloads the page with the proof in ?tsv=.
 // That reload carries window.__PLAYER_PARAMS__, a query string whose "sources"
@@ -45,7 +45,7 @@ import (
 
 const (
 	// DefaultPlayerBase is where the site's player pages live. The catalog
-	// moved from .lol to .lat in October 2026; GOANIME_POBREFLIX_PLAYER_URL
+	// moved from .lol to .lat in October 2026; ANILOOM_POBREFLIX_PLAYER_URL
 	// repoints it without a release.
 	DefaultPlayerBase = "https://streambetter.lat"
 
@@ -91,7 +91,7 @@ type Stream struct {
 // playerBaseFromEnv reads the optional player-host override. Tests point it at
 // their own server; production normally uses DefaultPlayerBase.
 func playerBaseFromEnv() string {
-	base := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_POBREFLIX_PLAYER_URL")), "/")
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_POBREFLIX_PLAYER_URL")), "/")
 	if base == "" {
 		return DefaultPlayerBase
 	}

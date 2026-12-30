@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // The resolveByse paths: every recording shape the fake CDN can answer —

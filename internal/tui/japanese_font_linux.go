@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-// GoAnime Glyphs is Noto Sans Mono CJK JP cut down to the characters GoAnime
+// GoAnime Glyphs is Noto Sans Mono CJK JP cut down to the characters AniLoom
 // draws (fonts/build.py): 11 KB instead of the 16 MB a Japanese font takes.
 // The font bytes live in japanese.go so the Windows installer shares them.
 // Linux terminals use it for the glosses once fontconfig finds it.
@@ -23,17 +23,17 @@ import (
 // supports.
 const clockTicks = 100
 
-// glyphFontDir is the folder GoAnime installs its font into: one of its own
+// glyphFontDir is the folder AniLoom installs its font into: one of its own
 // inside the user's font directory, which fontconfig reads by default.
 func glyphFontDir() (string, error) {
 	if data := os.Getenv("XDG_DATA_HOME"); filepath.IsAbs(data) {
-		return filepath.Join(data, "fonts", "goanime"), nil
+		return filepath.Join(data, "fonts", "aniloom"), nil
 	}
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(home, ".local", "share", "fonts", "goanime"), nil
+	return filepath.Join(home, ".local", "share", "fonts", "aniloom"), nil
 }
 
 // japaneseFontProbe asks fontconfig the question about this machine's fonts.
@@ -124,7 +124,7 @@ func terminalStarted() (time.Time, bool) {
 	return time.Time{}, false
 }
 
-// procStat holds the fields GoAnime reads from /proc/<pid>/stat.
+// procStat holds the fields AniLoom reads from /proc/<pid>/stat.
 type procStat struct {
 	ppid, tty int
 	start     int64 // clock ticks after boot

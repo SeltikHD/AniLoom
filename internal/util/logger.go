@@ -15,10 +15,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"aniloom.local/aniloom/internal/diag"
+	"aniloom.local/aniloom/internal/tui"
 	"charm.land/lipgloss/v2"
 	"charm.land/log/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/diag"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
 	"github.com/charmbracelet/colorprofile"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/charmbracelet/x/term"
@@ -241,22 +241,22 @@ func getColoredPrefix() string {
 	return prefixForProfile(tui.ConsoleColorProfile(os.Stderr))
 }
 
-// prefixForProfile builds the GoAnime logger prefix for the given profile.
+// prefixForProfile builds the AniLoom logger prefix for the given profile.
 // Exported-to-tests via package scope so regressions cannot reintroduce
 // baked-in TrueColor ANSI on ASCII/NoTTY profiles.
 func prefixForProfile(p colorprofile.Profile) string {
 	if p <= colorprofile.ASCII {
-		return "GoAnime"
+		return "AniLoom"
 	}
 	theme := tui.CurrentTheme()
-	return theme.Header.MarginRight(1).Render("GoAnime")
+	return theme.Header.MarginRight(1).Render("AniLoom")
 }
 
 // GetLogDir returns the platform-specific directory for storing log files.
 // The paths are chosen to be easily accessible for non-technical users:
-//   - Windows: %LOCALAPPDATA%\GoAnime\logs
-//   - macOS:   ~/Library/Logs/GoAnime
-//   - Linux:   ~/.local/share/goanime/logs
+//   - Windows: %LOCALAPPDATA%\AniLoom\logs
+//   - macOS:   ~/Library/Logs/AniLoom
+//   - Linux:   ~/.local/share/aniloom/logs
 func GetLogDir() string {
 	switch runtime.GOOS {
 	case "windows":
@@ -265,13 +265,13 @@ func GetLogDir() string {
 			home, _ := os.UserHomeDir()
 			localAppData = filepath.Join(home, "AppData", "Local")
 		}
-		return filepath.Join(localAppData, "GoAnime", "logs")
+		return filepath.Join(localAppData, "AniLoom", "logs")
 	case "darwin":
 		home, _ := os.UserHomeDir()
-		return filepath.Join(home, "Library", "Logs", "GoAnime")
+		return filepath.Join(home, "Library", "Logs", "AniLoom")
 	default: // linux and others
 		home, _ := os.UserHomeDir()
-		return filepath.Join(home, ".local", "share", "goanime", "logs")
+		return filepath.Join(home, ".local", "share", "aniloom", "logs")
 	}
 }
 
@@ -285,16 +285,16 @@ func initFileLogger() *logSink {
 		return nil
 	}
 
-	// Each session gets a unique file: goanime_2026-02-27_15-44-10.log
+	// Each session gets a unique file: aniloom_2026-02-27_15-44-10.log
 	// This ensures multiple runs per day never collide or mix logs
 	now := time.Now()
-	filename := fmt.Sprintf("goanime_%s.log", now.Format("2006-01-02_15-04-05"))
+	filename := fmt.Sprintf("aniloom_%s.log", now.Format("2006-01-02_15-04-05"))
 	logPath := filepath.Join(logDir, filename)
 
 	// In the unlikely event of two runs in the same second, append a counter
 	if _, err := os.Stat(logPath); err == nil {
 		for i := 2; i <= 100; i++ {
-			candidate := filepath.Join(logDir, fmt.Sprintf("goanime_%s_%d.log", now.Format("2006-01-02_15-04-05"), i))
+			candidate := filepath.Join(logDir, fmt.Sprintf("aniloom_%s_%d.log", now.Format("2006-01-02_15-04-05"), i))
 			if _, err := os.Stat(candidate); os.IsNotExist(err) {
 				logPath = candidate
 				break
@@ -316,17 +316,17 @@ func initFileLogger() *logSink {
 	}
 
 	sink := &logSink{f: f}
-	pruneLogs(logDir, "goanime_", maxSessionLogs, logPath)
+	pruneLogs(logDir, "aniloom_", maxSessionLogs, logPath)
 	pruneLogs(logDir, "crash_", maxCrashLogs, "")
 
 	_, _ = sink.Write([]byte(sessionHeader(now, logPath)))
 
 	// Create a plain-text logger that writes to the file (no ANSI colors)
 	fileLogger = log.NewWithOptions(sink, log.Options{
-		// The code location is for whoever debugs GoAnime itself, so it is
+		// The code location is for whoever debugs AniLoom itself, so it is
 		// off unless asked for; the file is for the person reading what
 		// happened.
-		ReportCaller:    os.Getenv("GOANIME_LOG_SOURCE") != "",
+		ReportCaller:    os.Getenv("ANILOOM_LOG_SOURCE") != "",
 		ReportTimestamp: true,
 		TimeFormat:      "15:04:05",
 	})
@@ -342,7 +342,7 @@ func initFileLogger() *logSink {
 // sessionHeader opens the log: who this run is and the promise that the file
 // is safe to share.
 func sessionHeader(now time.Time, path string) string {
-	return fmt.Sprintf(`===== GoAnime debug session =====
+	return fmt.Sprintf(`===== AniLoom debug session =====
 Session  %s
 Started  %s
 Log      %s
@@ -354,7 +354,7 @@ your home folder are removed before anything is written.
 
 // fileLogStyles is the look of a line in the log file: the time, then the
 // message and its fields. A debug line, which is nearly every line, has no
-// level label and no "GoAnime:" (the file is all GoAnime's); the few INFO,
+// level label and no "AniLoom:" (the file is all AniLoom's); the few INFO,
 // WARN and ERROR lines are labelled so they stand out. No colour: the file
 // holds text.
 func fileLogStyles() *log.Styles {
@@ -493,7 +493,7 @@ func InitLogger() {
 	if !tui.Plain() {
 		note := tui.JapaneseNote()
 		if note == "" && !tui.ShowJapanese() {
-			note = "Japanese labels hidden: this terminal cannot draw them (GOANIME_JAPANESE=1 shows them anyway)"
+			note = "Japanese labels hidden: this terminal cannot draw them (ANILOOM_JAPANESE=1 shows them anyway)"
 		}
 		if note != "" {
 			if IsDebug && currentLogFile() != nil {

@@ -8,11 +8,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pomfy"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper"
+	"aniloom.local/aniloom/internal/scraper/providers/pomfy"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

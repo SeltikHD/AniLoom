@@ -98,7 +98,7 @@ func TestOtherThemesAndTheFavoritesTabKeepTheStandardHome(t *testing.T) {
 	send(m, "tab", "tab", "tab", "tab")
 	require.True(t, m.onFavorites())
 	assert.False(t, m.commandHome(100, 30))
-	require.NoError(t, SetActiveTheme("goanime"))
+	require.NoError(t, SetActiveTheme("aniloom"))
 	m = newSearchHomeModel(SearchHomeOptions{})
 	assert.False(t, m.commandHome(100, 30))
 }
@@ -186,7 +186,7 @@ func TestNERVHeroMeta(t *testing.T) {
 	assert.NotEmpty(t, heroViolations(func(th *Theme, w int) []string { return nervHero(th, w+9) }, &theme), "too wide")
 	assert.NotEmpty(t, heroViolations(func(th *Theme, w int) []string {
 		rows := nervHero(th, w)
-		rows[2] = th.Primary.Render("GOANIME")
+		rows[2] = th.Primary.Render("ANILOOM")
 		return rows
 	}, &theme), "spells the name")
 	assert.NotEmpty(t, heroViolations(func(th *Theme, w int) []string {

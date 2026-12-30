@@ -4,10 +4,10 @@ import (
 	"context"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/naming"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper"
+	"aniloom.local/aniloom/internal/api/providers/naming"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -174,17 +174,17 @@ func TestHiAnime_KillSwitchAppliesToTheNewSource(t *testing.T) {
 
 	assert.True(t, source.IsEnabled(d), "HiAnime ships enabled")
 
-	t.Setenv("GOANIME_DISABLED_SOURCES", "HiAnime")
-	assert.False(t, source.IsEnabled(d), "GOANIME_DISABLED_SOURCES must turn HiAnime off")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "HiAnime")
+	assert.False(t, source.IsEnabled(d), "ANILOOM_DISABLED_SOURCES must turn HiAnime off")
 
-	t.Setenv("GOANIME_DISABLED_SOURCES", "  HIANIME , Goyabu ")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "  HIANIME , Goyabu ")
 	assert.False(t, source.IsEnabled(d),
 		"matching is case-insensitive and tolerates spaces inside the list")
 
 	// Documented limitation, not a bug: util.canonSourceToken strips dots, so
 	// the host spelling "hianime.at" normalises to "hianimeat" and does NOT match
 	// the kind "HiAnime". The switch keys on the SourceKind name.
-	t.Setenv("GOANIME_DISABLED_SOURCES", "hianime.at")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "hianime.at")
 	assert.True(t, source.IsEnabled(d),
 		"the kill-switch keys on the SourceKind name, not on the host")
 }

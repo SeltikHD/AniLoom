@@ -2,16 +2,16 @@
 // cfsolve tool (github.com/chris124567/cfsolve), which solves them from plain
 // requests with no browser.
 //
-// cfsolve is a Rust program, so GoAnime does not link it: it runs the "challenge"
+// cfsolve is a Rust program, so AniLoom does not link it: it runs the "challenge"
 // binary when one is installed and registers itself as the process-wide
 // netx.ChallengeSolver only then. Without the binary nothing is registered and
 // gated sources keep reporting the challenge as blocked.
 //
 // cfsolve is no longer maintained (2026-12-22) and no longer clears the gates of
 // Goyabu and Pobreflix, so the program does not ship, download or look for it:
-// it runs only when GOANIME_CFSOLVE_BIN points at a "challenge" binary
+// it runs only when ANILOOM_CFSOLVE_BIN points at a "challenge" binary
 // (RegisterConfigured). The browser profile it impersonates is embedded in
-// GoAnime (see profile.go) and unpacked on first use. The bundling and download
+// AniLoom (see profile.go) and unpacked on first use. The bundling and download
 // code is unused and goes away with this package.
 package cfsolver
 
@@ -29,12 +29,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 )
 
 const (
-	envBin = "GOANIME_CFSOLVE_BIN"
+	envBin = "ANILOOM_CFSOLVE_BIN"
 
 	clearanceName = "cf_clearance"
 )
@@ -45,7 +45,7 @@ type Solver struct {
 	Profile string
 }
 
-// A Solver answers both gates GoAnime knows: a full challenge page and a
+// A Solver answers both gates AniLoom knows: a full challenge page and a
 // standalone Turnstile widget rendered by a player page.
 var (
 	_ netx.ChallengeSolver = (*Solver)(nil)
@@ -63,7 +63,7 @@ func binaryDirs() []string {
 		dirs = append(dirs, d, filepath.Join(d, "cfsolve"))
 	}
 	if cfg, err := os.UserConfigDir(); err == nil {
-		dirs = append(dirs, filepath.Join(cfg, "goanime", "cfsolve"))
+		dirs = append(dirs, filepath.Join(cfg, "aniloom", "cfsolve"))
 	}
 	return dirs
 }
@@ -101,7 +101,7 @@ func Discover() (*Solver, bool) {
 		util.Debug("cfsolve: binary not found", "bin", bin)
 		return nil, false
 	}
-	// The profile is always GoAnime's own embedded copy, unpacked by us.
+	// The profile is always AniLoom's own embedded copy, unpacked by us.
 	profile, err := defaultProfilePath()
 	if err != nil {
 		util.Debug("cfsolve: cannot prepare the embedded profile", "err", err)
@@ -114,7 +114,7 @@ func Discover() (*Solver, bool) {
 // It does nothing, and reports false, when cfsolve is not installed.
 func Register() bool {
 	// A release build carries cfsolve itself; unpack it first so it is the one
-	// found (GOANIME_CFSOLVE_BIN still wins).
+	// found (ANILOOM_CFSOLVE_BIN still wins).
 	if os.Getenv(envBin) == "" {
 		EnsureEmbedded()
 	}
@@ -126,11 +126,11 @@ func Register() bool {
 	return true
 }
 
-// Configured reports whether the user pointed GoAnime at a cfsolve binary.
+// Configured reports whether the user pointed AniLoom at a cfsolve binary.
 func Configured() bool { return os.Getenv(envBin) != "" }
 
 // RegisterConfigured is Register for the program itself: it uses cfsolve only
-// when GOANIME_CFSOLVE_BIN names it. A copy an earlier GoAnime unpacked or
+// when ANILOOM_CFSOLVE_BIN names it. A copy an earlier AniLoom unpacked or
 // downloaded is left alone, because it no longer clears any gate.
 func RegisterConfigured() bool {
 	return Configured() && Register()
@@ -172,7 +172,7 @@ func (s *Solver) SolveChallenge(ctx context.Context, targetURL string, timeout t
 	}
 
 	// cfsolve wants an empty or missing directory for its request log.
-	tmp, err := os.MkdirTemp("", "goanime-cfsolve-")
+	tmp, err := os.MkdirTemp("", "aniloom-cfsolve-")
 	if err != nil {
 		return nil, err
 	}
@@ -229,7 +229,7 @@ func (s *Solver) SolveTurnstile(ctx context.Context, r netx.TurnstileRequest, ti
 			return "", err
 		}
 	}
-	tmp, err := os.MkdirTemp("", "goanime-cfsolve-")
+	tmp, err := os.MkdirTemp("", "aniloom-cfsolve-")
 	if err != nil {
 		return "", err
 	}
@@ -281,8 +281,8 @@ func parseClearance(out string) (string, bool) {
 }
 
 // ErrProfileMismatch means the installed cfsolve binary and the profile
-// embedded in GoAnime come from different cfsolve commits.
-var ErrProfileMismatch = errors.New("the installed cfsolve does not match this GoAnime's browser profile")
+// embedded in AniLoom come from different cfsolve commits.
+var ErrProfileMismatch = errors.New("the installed cfsolve does not match this AniLoom's browser profile")
 
 // runError wraps a failed cfsolve run. The tool refuses a profile from another
 // build with "the stored answers name reference build X, not the embedded Y";

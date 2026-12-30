@@ -10,14 +10,14 @@ import (
 )
 
 // TestNewClientBaseURL pins the catalog host: the default, and the
-// GOANIME_STARTFLIX_URL override (trimmed, without a trailing slash) for when
+// ANILOOM_STARTFLIX_URL override (trimmed, without a trailing slash) for when
 // the site moves. Not parallel: it sets the environment.
 func TestNewClientBaseURL(t *testing.T) {
-	t.Setenv("GOANIME_STARTFLIX_URL", "")
+	t.Setenv("ANILOOM_STARTFLIX_URL", "")
 	if got := NewClient().BaseURL(); got != DefaultBase {
 		t.Errorf("default base = %q, want %q", got, DefaultBase)
 	}
-	t.Setenv("GOANIME_STARTFLIX_URL", "  https://startflix.example/ ")
+	t.Setenv("ANILOOM_STARTFLIX_URL", "  https://startflix.example/ ")
 	if got := NewClient().BaseURL(); got != "https://startflix.example" {
 		t.Errorf("override base = %q", got)
 	}
@@ -27,7 +27,7 @@ func TestNewClientBaseURL(t *testing.T) {
 // serves the catalog pages, but the proxy's upstream stays the SSRF-guarded
 // stream client, so mocking the catalog never unguards playback.
 func TestNewClientWithHTTPKeepsTheGuardedStreamClient(t *testing.T) {
-	t.Setenv("GOANIME_STARTFLIX_URL", "")
+	t.Setenv("ANILOOM_STARTFLIX_URL", "")
 	hc := &http.Client{}
 	c := NewClientWithHTTP(hc)
 	if c.http != hc {
@@ -89,7 +89,7 @@ func TestCopyAbyssChunkRangeRejectsBadRanges(t *testing.T) {
 // page would iframe, so the season/player caches and the referer logic treat it
 // the same. Not parallel: it sets the environment.
 func TestPanelsByID(t *testing.T) {
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "")
 	if DefaultPanelBase != "https://www.painel-aso.sbs" {
 		t.Errorf("DefaultPanelBase = %q; update this pin together with the host (2026-10-09)", DefaultPanelBase)
 	}
@@ -101,7 +101,7 @@ func TestPanelsByID(t *testing.T) {
 	if want, ok := panelFromURL(DefaultPanelBase + "/filme/tt34385135"); !ok || movie != want {
 		t.Errorf("MoviePanel = %+v, want %+v", movie, want)
 	}
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", " https://painel.example/ ")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", " https://painel.example/ ")
 	if got := SeriesPanel(1).URL; got != "https://painel.example/embed/1" {
 		t.Errorf("override panel URL = %q", got)
 	}
@@ -110,15 +110,15 @@ func TestPanelsByID(t *testing.T) {
 // TestPanelBase: the panel host defaults to the pinned one and follows a
 // trimmed override. Not parallel: it sets the environment.
 func TestPanelBase(t *testing.T) {
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "")
 	if got := panelBase(); got != DefaultPanelBase {
 		t.Errorf("panelBase = %q, want %q", got, DefaultPanelBase)
 	}
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "   ")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "   ")
 	if got := panelBase(); got != DefaultPanelBase {
 		t.Errorf("blank override: panelBase = %q, want the default", got)
 	}
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", " https://painel.example// ")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", " https://painel.example// ")
 	if got := panelBase(); got != "https://painel.example" {
 		t.Errorf("override: panelBase = %q", got)
 	}
@@ -127,7 +127,7 @@ func TestPanelBase(t *testing.T) {
 // TestSeriesPanel: keyed by TMDB id, with the episode endpoint on its origin.
 // Not parallel: it sets the environment.
 func TestSeriesPanel(t *testing.T) {
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "https://painel.test")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "https://painel.test")
 	p := SeriesPanel(1396)
 	if p.URL != "https://painel.test/embed/1396" || p.Kind != KindSeries || p.TMDBID != 1396 || p.IMDBID != "" {
 		t.Errorf("SeriesPanel = %+v", p)
@@ -140,7 +140,7 @@ func TestSeriesPanel(t *testing.T) {
 // TestMoviePanel: keyed by IMDb id; the URL is the players list itself.
 // Not parallel: it sets the environment.
 func TestMoviePanel(t *testing.T) {
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "https://painel.test")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "https://painel.test")
 	p := MoviePanel("tt34385135")
 	if p.URL != "https://painel.test/filme/tt34385135" || p.Kind != KindMovie || p.IMDBID != "tt34385135" || p.TMDBID != 0 {
 		t.Errorf("MoviePanel = %+v", p)

@@ -42,7 +42,7 @@ func (t routeVIDSRC) RoundTrip(req *http.Request) (*http.Response, error) {
 // lifetime and forces the fallback gate on under this test binary.
 func vidsrcHTTPClientForTest(t *testing.T, srv *httptest.Server) *url.URL {
 	t.Helper()
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	target, err := url.Parse(srv.URL)
 	require.NoError(t, err)
 	prev := vidsrcHTTPFn
@@ -58,7 +58,7 @@ func vidsrcHTTPClientForTest(t *testing.T, srv *httptest.Server) *url.URL {
 // stage two REAL httptest bases and let the walk hit them directly.
 func vidsrcHTTPClientForTestPlain(t *testing.T) {
 	t.Helper()
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	prev := vidsrcHTTPFn
 	vidsrcHTTPFn = vidsrcHTTPDefault
 	t.Cleanup(func() { vidsrcHTTPFn = prev })
@@ -415,11 +415,11 @@ func TestVIDSRCDecryptFixture(t *testing.T) {
 	require.Error(t, err)
 }
 
-// TestVIDSRCFallbackGate pins the gate: without GOANIME_VIDSRC_FALLBACK_TEST,
+// TestVIDSRCFallbackGate pins the gate: without ANILOOM_VIDSRC_FALLBACK_TEST,
 // a test binary must not reach the fallback (regression tests exercise panel
 // failures against fixtures and would otherwise pull the real source).
 func TestVIDSRCFallbackGate(t *testing.T) {
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "")
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "")
 	_, err := MovieFallback(context.Background(), "tt1", 0)
 	require.ErrorIs(t, err, errVIDSRCDisabled)
 	_, err = EpisodeFallback(context.Background(), 310, 1, 1)
@@ -532,12 +532,12 @@ func TestVIDSRCRateLimitedTokenRecovers(t *testing.T) {
 
 // TestVIDSRCLiveTodoPoderoso is the opt-in integration check for the user's
 // report: the fallback must resolve Bruce Almighty (2003) headlessly. Run
-// with GOANIME_LIVE=1; it exercises the real chain, so it needs the network.
+// with ANILOOM_LIVE=1; it exercises the real chain, so it needs the network.
 func TestVIDSRCLiveTodoPoderoso(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") != "1" {
-		t.Skip("live test; run with GOANIME_LIVE=1")
+	if os.Getenv("ANILOOM_LIVE") != "1" {
+		t.Skip("live test; run with ANILOOM_LIVE=1")
 	}
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	prev := vidsrcHTTPFn
 	vidsrcHTTPFn = vidsrcHTTPDefault
 	t.Cleanup(func() { vidsrcHTTPFn = prev })

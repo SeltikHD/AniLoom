@@ -12,14 +12,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/movie"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/movie"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // ytdlpOnPath reports whether the yt-dlp binary is available for the
@@ -51,7 +51,7 @@ var (
 		source, _, _ := strings.Cut(prompt, " > ")
 		return tui.PickLabels(labels, tui.PickOptions{
 			Breadcrumb:   prompt,
-			WindowTitle:  "GoAnime - " + source,
+			WindowTitle:  "AniLoom - " + source,
 			ItemSingular: tui.UIText("option", "opção"),
 			ItemPlural:   tui.UIText("options", "opções"),
 		})
@@ -77,7 +77,7 @@ func describePanelErr(sourceName string, err error) error {
 	case err == nil:
 		return nil
 	case errors.As(err, &noStream) && len(noStream.Failures) == 0:
-		msg := sourceName + tui.UIText(" only offers this on servers GoAnime can't play yet (", " só oferece este vídeo em servidores incompatíveis com o GoAnime (") +
+		msg := sourceName + tui.UIText(" only offers this on servers AniLoom can't play yet (", " só oferece este vídeo em servidores incompatíveis com o AniLoom (") +
 			strings.Join(noStream.Unsupported, ", ") + tui.UIText("). Try another episode, or another title.", "). Tente outro episódio ou título.")
 		if !ytdlpOnPath() {
 			msg += tui.UIText(" Installing yt-dlp unlocks more servers.", " Instale o yt-dlp para acessar mais servidores.")
@@ -166,7 +166,7 @@ func isPanelDead(titleURL string) bool {
 
 // isPanelDeadErr reports whether err means "listed but no video": the panel
 // has no content for the title, the title embeds no panel at all, or the
-// panel lists the title only on hosts GoAnime (including the yt-dlp
+// panel lists the title only on hosts AniLoom (including the yt-dlp
 // fallback) cannot play. The last case is also stale upstream — e.g. an old
 // movie whose five player hosts are all long-dead DNS — and retrying it in
 // the same session cannot heal, so the title is hidden like a dead panel.
@@ -193,7 +193,7 @@ func isPanelDeadErr(err error) bool {
 // by id (see topcine.go): their pages are third-party catalog entries that
 // keep naming the same TMDB id no matter what the panel serves today. The
 // panel's player records change upstream (its base is even env-repointable,
-// GOANIME_STARTFLIX_PANEL_URL), so hiding their search result over a panel
+// ANILOOM_STARTFLIX_PANEL_URL), so hiding their search result over a panel
 // failure would take a still-real title out of search for the session —
 // "Todo Poderoso (2003)" on Pobreflix is exactly that: every server the panel
 // lists for it is dead, and the title must stay visible and re-triable. The
@@ -711,10 +711,10 @@ func wantedStreamAudio(media *models.Anime, episode *models.Episode) startflix.A
 	return startflix.AudioDubbed
 }
 
-// ErrAudioUnavailable is returned when no server GoAnime can play carries the
+// ErrAudioUnavailable is returned when no server AniLoom can play carries the
 // audio the user is watching in, and the user did not take the other audio
 // that does play.
-var ErrAudioUnavailable = errors.New("the chosen audio is not on any server GoAnime can play")
+var ErrAudioUnavailable = errors.New("the chosen audio is not on any server AniLoom can play")
 
 // audioSwap is the question asked before a stream in another audio plays.
 type audioSwap struct {
@@ -734,7 +734,7 @@ var sfxAudioSwapFn = func(swap audioSwap) (bool, error) {
 		{Label: tui.UIText("Back", "Voltar")},
 	}, tui.PickOptions{
 		Breadcrumb:   swap.Source + " > " + string(swap.Want) + tui.UIText(" unavailable", " indisponível"),
-		WindowTitle:  "GoAnime - " + swap.Source,
+		WindowTitle:  "AniLoom - " + swap.Source,
 		ItemSingular: tui.UIText("option", "opção"),
 		ItemPlural:   tui.UIText("options", "opções"),
 		Panel: &tui.PickPanel{
@@ -792,7 +792,7 @@ func acceptAudioSwap(media *models.Anime, want, have startflix.Audio, offered []
 		return nil
 	}
 	cause := fmt.Errorf("%w: %s plays, %s does not", ErrAudioUnavailable, have, want)
-	msg := fmt.Sprintf(tui.UIText("No server GoAnime can play has this title %s right now, so the %s was not played in its place.", "Nenhum servidor compatível tem este título em %s no momento. A opção alternativa (%s) não foi reproduzida."),
+	msg := fmt.Sprintf(tui.UIText("No server AniLoom can play has this title %s right now, so the %s was not played in its place.", "Nenhum servidor compatível tem este título em %s no momento. A opção alternativa (%s) não foi reproduzida."),
 		want, audioDescription(have))
 	if err != nil && !errors.Is(err, tui.ErrPickBack) && !errors.Is(err, tui.ErrPickCancelled) {
 		util.Debug("Audio swap question unavailable, refusing the swap", "err", err)
@@ -807,7 +807,7 @@ func acceptAudioSwap(media *models.Anime, want, have startflix.Audio, offered []
 // audioSwapReasons explains the swap: what failed, and what plays instead.
 func audioSwapReasons(media *models.Anime, want, have startflix.Audio, stream *startflix.Stream, panelErr error, tcLine string) []string {
 	sourceName := panelSourceName(media)
-	line := fmt.Sprintf(tui.UIText("%s lists this title %s, but none of the %s servers GoAnime plays it from worked.", "%s lista este título como %s, mas nenhum servidor com áudio %s respondeu."), sourceName, want, want)
+	line := fmt.Sprintf(tui.UIText("%s lists this title %s, but none of the %s servers AniLoom plays it from worked.", "%s lista este título como %s, mas nenhum servidor com áudio %s respondeu."), sourceName, want, want)
 	var noStream *startflix.NoStreamError
 	if errors.As(panelErr, &noStream) && len(noStream.Unsupported) > 0 {
 		line += tui.UIText(" Listed: ", " Servidores listados: ") + strings.Join(noStream.Unsupported, ", ") + "."

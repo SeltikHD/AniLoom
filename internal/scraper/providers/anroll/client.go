@@ -19,10 +19,10 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 const (
@@ -81,7 +81,7 @@ type Client struct {
 
 // NewClient builds the production client without doing network I/O.
 func NewClient() *Client {
-	base := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_ANROLL_URL")), "/")
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_ANROLL_URL")), "/")
 	if base == "" {
 		base = DefaultBase
 	}
@@ -131,8 +131,8 @@ func ParseVariants(rawURL string) Variants {
 	}
 	encoded, dubbedOnly := "", false
 	if values, err := url.ParseQuery(u.Fragment); err == nil {
-		encoded = values.Get("goanime-dub")
-		dubbedOnly = values.Get("goanime-dublado-only") == "1"
+		encoded = values.Get("aniloom-dub")
+		dubbedOnly = values.Get("aniloom-dublado-only") == "1"
 	}
 	u.Fragment = ""
 	clean := u.String()
@@ -157,7 +157,7 @@ func markDubbedOnly(rawURL string) string {
 		return rawURL
 	}
 	values := url.Values{}
-	values.Set("goanime-dublado-only", "1")
+	values.Set("aniloom-dublado-only", "1")
 	u.Fragment = values.Encode()
 	return u.String()
 }
@@ -174,7 +174,7 @@ func mergeVariantURLs(subtitled, dubbed string) string {
 		return subtitled
 	}
 	values := url.Values{}
-	values.Set("goanime-dub", base64.RawURLEncoding.EncodeToString([]byte(dubbed)))
+	values.Set("aniloom-dub", base64.RawURLEncoding.EncodeToString([]byte(dubbed)))
 	u.Fragment = values.Encode()
 	return u.String()
 }

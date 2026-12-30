@@ -69,7 +69,7 @@ func classicNervFooterRule(theme *Theme, width int) string {
 		theme.Border.Render("──")
 }
 
-// nervBrand is what stands beside the GOANIME block: the agency in Japanese
+// nervBrand is what stands beside the ANILOOM block: the agency in Japanese
 // where the font draws it, in Latin letters otherwise.
 func nervBrand(japanese bool) string {
 	if japanese {

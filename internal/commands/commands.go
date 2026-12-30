@@ -1,0 +1,282 @@
+package commands
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/provider"
+	"aniloom.local/aniloom/internal/provider/builtin"
+	"aniloom.local/aniloom/internal/tracking"
+	"aniloom.local/aniloom/internal/tui"
+)
+
+const Usage = `AniLoom
+Your anime. Your sources. Your terminal.
+
+Usage
+  aniloom                                    Open the terminal interface
+  aniloom search [--provider ID] [--json] TITLE
+  aniloom watch TITLE [--provider ID] [--episode N] [--dry-run]
+  aniloom history [--json]
+  aniloom continue                           Resume compatible history
+  aniloom providers list|info|add|remove|enable|disable|update|doctor
+  aniloom doctor [--json]                   Check providers and MPV
+  aniloom --version
+  aniloom --legacy-help                     Show upstream compatibility options
+`
+
+type App struct {
+	registry   provider.Registry
+	out        io.Writer
+	diagnostic io.Writer
+}
+
+func New(out, diagnostic io.Writer) App {
+	return App{
+		registry: provider.NewRegistry(
+			builtin.Local{Roots: filepath.SplitList(os.Getenv("ANILOOM_LIBRARY_DIRS"))},
+			builtin.NewAniList(),
+			builtin.Crunchyroll{},
+		),
+		out: out, diagnostic: diagnostic,
+	}
+}
+
+func (a App) Run(ctx context.Context, args []string) (bool, error) {
+	if len(args) == 0 {
+		return false, nil
+	}
+	var err error
+	switch args[0] {
+	case "search", "watch":
+		err = a.query(ctx, args[0], args[1:])
+	case "providers":
+		err = a.providers(ctx, args[1:])
+	case "doctor":
+		err = a.doctor(ctx, args[1:], true)
+	case "history":
+		err = a.history(args[1:])
+	default:
+		return false, nil
+	}
+	if errors.Is(err, flag.ErrHelp) {
+		err = nil
+	}
+	return true, err
+}
+
+func (a App) flags(name, usage string) *flag.FlagSet {
+	flags := flag.NewFlagSet(name, flag.ContinueOnError)
+	flags.SetOutput(a.diagnostic)
+	flags.Usage = func() { fmt.Fprintln(a.diagnostic, usage); flags.PrintDefaults() }
+	return flags
+}
+
+func (a App) query(ctx context.Context, verb string, args []string) error {
+	flags := a.flags(verb, "Usage: aniloom "+verb+" [options] TITLE")
+	id := flags.String("provider", "", "provider ID")
+	asJSON := false
+	episode := 0
+	dryRun := false
+	if verb == "search" {
+		flags.BoolVar(&asJSON, "json", false, "write machine-readable JSON")
+	} else {
+		flags.IntVar(&episode, "episode", 0, "episode number")
+		flags.BoolVar(&dryRun, "dry-run", false, "print the resolved target without launching playback")
+	}
+	// Accept a quoted title first as well as the flag package's usual flags-first form.
+	var title string
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		title, args = args[0], args[1:]
+	}
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if title == "" && flags.NArg() == 1 {
+		title = flags.Arg(0)
+	} else if flags.NArg() > 0 {
+		flags.Usage()
+		return errors.New("supply one quoted title")
+	}
+	if strings.TrimSpace(title) == "" {
+		return errors.New("supply a title")
+	}
+	var episodeSpecified bool
+	flags.Visit(func(f *flag.Flag) { episodeSpecified = episodeSpecified || f.Name == "episode" })
+	if episodeSpecified && episode < 1 {
+		return errors.New("episode must be positive")
+	}
+	if *id == "" && strings.HasPrefix(strings.TrimSpace(title), "https://") {
+		*id = "crunchyroll"
+	}
+	report, err := a.registry.Search(ctx, title, *id)
+	a.searchWarnings(report)
+	if verb == "search" {
+		if asJSON {
+			if encodeErr := json.NewEncoder(a.out).Encode(report); encodeErr != nil {
+				return encodeErr
+			}
+		} else {
+			for _, result := range report.Results {
+				fmt.Fprintf(a.out, "%s\t%s\t%s\n", result.Provider, tui.SingleLine(result.Title), tui.SingleLine(result.URL))
+			}
+		}
+		return err
+	}
+	if err != nil {
+		return err
+	}
+	choice, err := a.selectPlayable(report.Results, title)
+	if err != nil {
+		return err
+	}
+	return a.watch(ctx, choice, episode, dryRun)
+}
+
+func (a App) searchWarnings(report provider.SearchReport) {
+	for _, p := range a.registry.Providers() {
+		id := p.Metadata().ID
+		if warning, ok := report.Warnings[id]; ok {
+			fmt.Fprintf(a.diagnostic, "%s: %s\n", id, tui.SingleLine(warning))
+		}
+	}
+}
+
+func (a App) selectPlayable(results []provider.Result, title string) (provider.Result, error) {
+	var candidates, exact []provider.Result
+	for _, result := range results {
+		p, _ := a.registry.Find(result.Provider)
+		if !slices.Contains(p.Metadata().Capabilities, provider.MetadataOnly) {
+			candidates = append(candidates, result)
+			if strings.EqualFold(strings.TrimSpace(title), result.Title) {
+				exact = append(exact, result)
+			}
+		}
+	}
+	if len(exact) == 1 {
+		return exact[0], nil
+	}
+	if len(candidates) == 1 {
+		return candidates[0], nil
+	}
+	if len(candidates) == 0 {
+		return provider.Result{}, errors.New("no playable result; configure a local library or provide an official Crunchyroll URL")
+	}
+	return provider.Result{}, errors.New("multiple playable matches; choose a more specific title or use the terminal interface")
+}
+
+func (a App) watch(ctx context.Context, result provider.Result, number int, dryRun bool) error {
+	p, ok := a.registry.Find(result.Provider)
+	if !ok {
+		return fmt.Errorf("provider %q is unavailable", result.Provider)
+	}
+	ctxResolve, cancel := context.WithTimeout(ctx, provider.RequestTimeout)
+	defer cancel()
+	query := provider.EpisodeQuery{AnimeID: result.ID}
+	var episodeID string
+	if !slices.Contains(p.Metadata().Capabilities, provider.BrowserPlayback) {
+		if number == 0 {
+			number = 1
+		}
+		episodes, err := p.Episodes(ctxResolve, query)
+		if err != nil {
+			return err
+		}
+		for _, episode := range episodes {
+			if episode.Number == number {
+				episodeID = episode.ID
+				break
+			}
+		}
+		if episodeID == "" {
+			return fmt.Errorf("episode %d is unavailable", number)
+		}
+	} else if number != 0 {
+		return errors.New("provide the official episode URL directly for browser playback")
+	}
+	return a.resolveAndPlay(ctx, ctxResolve, p, query, episodeID, dryRun)
+}
+
+func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider, query provider.EpisodeQuery, episodeID string, dryRun bool) error {
+	playback, err := p.Resolve(resolution, query, episodeID)
+	if err != nil {
+		return err
+	}
+	expected := map[provider.PlaybackType]provider.Capability{
+		provider.LocalFile:        provider.LocalMedia,
+		provider.AuthorizedStream: provider.DirectStream,
+		provider.ExternalURL:      provider.BrowserPlayback,
+	}
+	if capability, ok := expected[playback.Type]; !ok || !slices.Contains(p.Metadata().Capabilities, capability) {
+		return fmt.Errorf("provider %q returned an undeclared playback type", p.Metadata().ID)
+	}
+	return a.play(ctx, playback, dryRun)
+}
+
+func (a App) history(args []string) error {
+	flags := a.flags("history", "Usage: aniloom history [--json]")
+	asJSON := flags.Bool("json", false, "write machine-readable JSON")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New("history accepts only --json")
+	}
+	if !tracking.IsCgoEnabled {
+		return errors.New("SQLite history requires a CGO-enabled build")
+	}
+	defer tracking.CloseGlobalTracker()
+	rows, err := tracking.ContinueEntries()
+	if err != nil {
+		return err
+	}
+	if *asJSON {
+		if rows == nil {
+			rows = []tracking.Anime{}
+		}
+		return json.NewEncoder(a.out).Encode(rows)
+	}
+	for _, row := range rows {
+		title := row.AnimeTitle
+		if title == "" {
+			title = row.Title
+		}
+		fmt.Fprintf(a.out, "%s\tepisode %d\t%d/%ds\n", tui.SingleLine(title), row.EpisodeNumber, row.PlaybackTime, row.Duration)
+	}
+	return nil
+}
+
+func (a App) doctor(ctx context.Context, args []string, playerCheck bool) error {
+	flags := a.flags("doctor", "Usage: aniloom doctor [--json]")
+	asJSON := flags.Bool("json", false, "write machine-readable JSON")
+	if err := flags.Parse(args); err != nil {
+		return err
+	}
+	if flags.NArg() != 0 {
+		return errors.New("doctor accepts only --json")
+	}
+	report, err := a.providerChecks(ctx)
+	if playerCheck {
+		status := "available"
+		if _, mpvErr := player.LocalVideoCommand("probe"); mpvErr != nil {
+			status = "unavailable: install MPV and add it to PATH"
+		}
+		report = append(report, check{"mpv", status})
+	}
+	if *asJSON {
+		return errors.Join(err, json.NewEncoder(a.out).Encode(report))
+	}
+	for _, item := range report {
+		fmt.Fprintf(a.out, "%s\t%s\n", item.ID, tui.SingleLine(item.Status))
+	}
+	return err
+}

@@ -3,7 +3,7 @@ package player
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/anroll"
+	"aniloom.local/aniloom/internal/scraper/providers/anroll"
 )
 
 // AnimesROLL's Blogger links are signed for the User-Agent that asked for the

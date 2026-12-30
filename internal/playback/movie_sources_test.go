@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/api"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -39,7 +39,7 @@ func TestAlternateMovieSources(t *testing.T) {
 }
 
 func TestAlternateMovieSourcesExcludesDisabled(t *testing.T) {
-	t.Setenv("GOANIME_DISABLED_SOURCES", "Pobreflix")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "Pobreflix")
 	assert.Empty(t, alternateMovieSources("StartFlix"), "Pobreflix is on the kill-switch")
 	assert.Empty(t, alternateMovieSources("TopCine"))
 	assert.Equal(t, []string{"StartFlix"}, alternateMovieSources("Pobreflix"),
@@ -66,8 +66,8 @@ func TestMovieFriendlyErr(t *testing.T) {
 			name: "friendly wording rides the chain",
 			err: fmt.Errorf("failed to get TopCine stream URL: %w",
 				api.Friendly(errors.New("dead server"),
-					"TopCine only offers this on servers GoAnime can't play yet. Try it on another source.")),
-			want: "TopCine only offers this on servers GoAnime can't play yet. Try it on another source.",
+					"TopCine only offers this on servers AniLoom can't play yet. Try it on another source.")),
+			want: "TopCine only offers this on servers AniLoom can't play yet. Try it on another source.",
 		},
 		{
 			name: "chain without friendly wording is returned whole",

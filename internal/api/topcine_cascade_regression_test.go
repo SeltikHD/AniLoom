@@ -7,10 +7,10 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -57,7 +57,7 @@ func useFlatTitle(t *testing.T) {
 		_, _ = fmt.Fprint(w, splitPanelPage)
 	}))
 	t.Cleanup(panel.Close)
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", panel.URL)
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", panel.URL)
 	prevSfx := sfxClientFn
 	sfxClientFn = func() *startflix.Client {
 		return startflix.NewClientForTest(http.DefaultClient, "https://startflix.test")

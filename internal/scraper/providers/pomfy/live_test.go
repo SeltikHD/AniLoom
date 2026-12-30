@@ -10,11 +10,11 @@ import (
 
 // Live proofs for the whole umbrella: catalog, seasons and one full
 // captcha→PoW→playback→decrypt chain against pomfy.my and the byse CDN.
-// Opt in with GOANIME_LIVE=1; it never runs in CI.
+// Opt in with ANILOOM_LIVE=1; it never runs in CI.
 func requireLive(t *testing.T) {
 	t.Helper()
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 }
 

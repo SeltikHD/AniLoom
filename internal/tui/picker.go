@@ -598,7 +598,7 @@ func (m *pickerModel) View() tea.View {
 	view.AltScreen = true
 	title := m.options.WindowTitle
 	if title == "" {
-		title = "GoAnime"
+		title = "AniLoom"
 	}
 	view.WindowTitle = title
 	return view

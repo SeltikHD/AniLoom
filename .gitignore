@@ -17,9 +17,9 @@ main
 result
 
 # Local build binaries
-/goanime
-/goanime-test
-build/goanime-local
+/aniloom
+/aniloom-test
+build/aniloom-local
 
 #Ignore vscode AI rules
 .github/copilot-instructions.md
@@ -37,3 +37,8 @@ claude
 # cfsolve binaries (no longer bundled into the build)
 internal/scraper/cfsolver/embedded/*
 !internal/scraper/cfsolver/embedded/.gitkeep
+/build/aniloom-linux
+/build/aniloom-darwin-*
+/build/aniloom.exe
+/build/staging/
+/dist/

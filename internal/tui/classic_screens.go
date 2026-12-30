@@ -240,7 +240,7 @@ func classicNervWipe(theme *Theme, content string, step, width, height int) stri
 // the battery timer's figures, the work listed under a titled frame, and a
 // banner for the outcome.
 func classicRenderNERVTransfer(theme *Theme, t *Transfer, width, frame int) string {
-	head := theme.Header.Render("GOANIME") + "  " + theme.Primary.Render(strings.ToUpper(singleLine(t.Label)))
+	head := theme.Header.Render("ANILOOM") + "  " + theme.Primary.Render(strings.ToUpper(singleLine(t.Label)))
 	if gloss := singleLine(t.Gloss); gloss != "" && ShowJapanese() {
 		head += theme.Gloss.Render("  " + gloss)
 	}

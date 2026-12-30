@@ -15,7 +15,7 @@ import (
 // sessions) once left the probe's read running for the life of the process.
 // It then took the next keys typed, up to 64 bytes, from whichever menu came
 // next, and the episode picker of the first title looked frozen to the user
-// (found 2026-11-21 by driving goanime in tmux). These tests hold the probe
+// (found 2026-11-21 by driving aniloom in tmux). These tests hold the probe
 // to one rule: when readOSCReply returns, nothing it started is reading.
 
 // fakeTerminal is stdin as the probe sees it: bytes the terminal sends, and a

@@ -3,7 +3,7 @@ package handlers
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
+	"aniloom.local/aniloom/internal/favorites"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -37,15 +37,15 @@ func stub(kind source.SourceKind, priority int, mutate ...func(*source.Descripto
 // saved choices, and the config folder redirected to a temp dir.
 func sourcesWorld(t *testing.T) (prefsFile string) {
 	t.Helper()
-	t.Setenv("GOANIME_DISABLED_SOURCES", "")
-	t.Setenv("GOANIME_ENABLED_SOURCES", "")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "")
+	t.Setenv("ANILOOM_ENABLED_SOURCES", "")
 	util.ResetSourcePrefs()
 	restore := source.SwapRegistryForTesting(
 		stub(source.AnimeFire, 10),
 		stub(source.HiAnime, 20),
 		stub(source.Goyabu, 30, func(d *source.Descriptor) { d.DefaultDisabled = true; d.Note = "needs cfsolve" }),
 	)
-	prefsFile = filepath.Join(t.TempDir(), "goanime", "sources.json")
+	prefsFile = filepath.Join(t.TempDir(), "aniloom", "sources.json")
 	oldPath := sourcePrefsPath
 	sourcePrefsPath = func() (string, error) { return prefsFile, nil }
 	t.Cleanup(func() {

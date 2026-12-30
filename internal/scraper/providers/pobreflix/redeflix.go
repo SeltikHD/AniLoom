@@ -15,7 +15,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // Since 2026-11-02 the site lists, next to the Turnstile player, a RedeFlixApi
@@ -51,7 +51,7 @@ const (
 
 // envOpenPlayerHosts lists extra hosts (comma separated) known to serve the
 // RedeFlixApi player, for when the site moves it without a release.
-const envOpenPlayerHosts = "GOANIME_POBREFLIX_OPEN_PLAYER_HOSTS"
+const envOpenPlayerHosts = "ANILOOM_POBREFLIX_OPEN_PLAYER_HOSTS"
 
 // IsSolverFreePlayer reports whether rawURL is on a host that serves the
 // RedeFlixApi player, which needs no Turnstile solver. It is judged by the host

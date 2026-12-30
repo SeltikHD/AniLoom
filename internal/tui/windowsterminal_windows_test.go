@@ -34,7 +34,7 @@ func TestPortableWindowsTerminalPath(t *testing.T) {
 	_, ok := portableWindowsTerminalPath()
 	assert.False(t, ok, "no copy exists before the first install")
 
-	wt := filepath.Join(local, "GoAnime", "WindowsTerminal", "current", "wt.exe")
+	wt := filepath.Join(local, "AniLoom", "WindowsTerminal", "current", "wt.exe")
 	require.NoError(t, os.MkdirAll(filepath.Dir(wt), 0o750))
 	require.NoError(t, os.WriteFile(wt, []byte("wt"), 0o600))
 
@@ -55,7 +55,7 @@ func TestInstalledAliasWinsOverPortableCopy(t *testing.T) {
 	require.NoError(t, os.MkdirAll(filepath.Dir(alias), 0o750))
 	require.NoError(t, os.WriteFile(alias, []byte("wt"), 0o600))
 
-	portable := filepath.Join(local, "GoAnime", "WindowsTerminal", "current", "wt.exe")
+	portable := filepath.Join(local, "AniLoom", "WindowsTerminal", "current", "wt.exe")
 	require.NoError(t, os.MkdirAll(filepath.Dir(portable), 0o750))
 	require.NoError(t, os.WriteFile(portable, []byte("wt"), 0o600))
 
@@ -75,7 +75,7 @@ func TestInstallPortableWindowsTerminalUsesCachedCopy(t *testing.T) {
 	local := t.TempDir()
 	t.Setenv("LOCALAPPDATA", local)
 
-	wt := filepath.Join(local, "GoAnime", "WindowsTerminal", "current", "wt.exe")
+	wt := filepath.Join(local, "AniLoom", "WindowsTerminal", "current", "wt.exe")
 	require.NoError(t, os.MkdirAll(filepath.Dir(wt), 0o750))
 	require.NoError(t, os.WriteFile(wt, []byte("wt"), 0o600))
 
@@ -147,7 +147,7 @@ func TestInstallBundledWindowsTerminal(t *testing.T) {
 	wt, err := installBundledWindowsTerminal()
 	require.NoError(t, err)
 
-	current := filepath.Join(local, "GoAnime", "WindowsTerminal", "current")
+	current := filepath.Join(local, "AniLoom", "WindowsTerminal", "current")
 	assert.Equal(t, filepath.Join(current, "wt.exe"), wt)
 	for _, name := range []string{"wt.exe", "WindowsTerminal.exe", "NOTICE.html"} {
 		assert.FileExists(t, filepath.Join(current, name))

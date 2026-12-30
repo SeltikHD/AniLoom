@@ -3,12 +3,12 @@ package providers
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
+	"aniloom.local/aniloom/internal/api/source"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-// TestModelC_NoSourceIsBrowserGated pins that GoAnime drives no browser: every
+// TestModelC_NoSourceIsBrowserGated pins that AniLoom drives no browser: every
 // registered source is plain HTTP, so none implements BrowserGated. A new
 // source that needs one should make this test fail on purpose.
 func TestModelC_NoSourceIsBrowserGated(t *testing.T) {

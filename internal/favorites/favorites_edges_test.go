@@ -691,7 +691,7 @@ func TestDefaultLivesBesideTheWatchHistory(t *testing.T) {
 // instead of writing into the working directory. It needs a process of its own:
 // Default is computed once.
 func TestDefaultWithoutAHomeHasNoPath(t *testing.T) {
-	if os.Getenv("GOANIME_FAV_NOHOME") == "1" {
+	if os.Getenv("ANILOOM_FAV_NOHOME") == "1" {
 		s := Default()
 		if s.path != "" {
 			t.Fatalf("Default() has a path without a home directory: %q", s.path)
@@ -705,7 +705,7 @@ func TestDefaultWithoutAHomeHasNoPath(t *testing.T) {
 		t.Skip("os.UserHomeDir falls back to other variables here")
 	}
 	cmd := exec.Command(os.Args[0], "-test.run=^TestDefaultWithoutAHomeHasNoPath$", "-test.count=1")
-	cmd.Env = append(envWithout("HOME"), "HOME=", "GOANIME_FAV_NOHOME=1")
+	cmd.Env = append(envWithout("HOME"), "HOME=", "ANILOOM_FAV_NOHOME=1")
 	cmd.Dir = t.TempDir()
 	out, err := cmd.CombinedOutput()
 	require.NoError(t, err, string(out))

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/models"
 )
 
 // The -dm dispatch tests: Pomfy titles run through the site's own season

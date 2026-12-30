@@ -3,8 +3,8 @@ package source
 import (
 	"context"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Subtitle is one caption track that comes with a stream.

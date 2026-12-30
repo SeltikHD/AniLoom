@@ -13,7 +13,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // A title read out of the stitched playlist is several ranges. In most titles

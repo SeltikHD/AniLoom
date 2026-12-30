@@ -8,7 +8,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // HandleClearRequest runs --clear-continue, --clear-recent and

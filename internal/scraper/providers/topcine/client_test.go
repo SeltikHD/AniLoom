@@ -12,8 +12,8 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // routeTo sends every request to srv whatever host it names, so tests can use
@@ -58,7 +58,7 @@ func TestDefaultBasePinned(t *testing.T) {
 }
 
 func TestNewClientHonoursEnvOverride(t *testing.T) {
-	t.Setenv("GOANIME_TOPCINE_URL", " https://topcine4.site/ ")
+	t.Setenv("ANILOOM_TOPCINE_URL", " https://topcine4.site/ ")
 	if got := NewClient().BaseURL(); got != "https://topcine4.site" {
 		t.Errorf("BaseURL = %q, want the trimmed override", got)
 	}

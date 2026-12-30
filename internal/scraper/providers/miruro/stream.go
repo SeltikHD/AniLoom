@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // sourcesData is the watch page's list of sources for one episode: per audio
@@ -323,7 +323,7 @@ func selectVariant(playlist []byte, playlistURL, quality string) (string, bool) 
 }
 
 // subtitleLanguage names the languages offered to the player: English, the
-// site's own, and Portuguese, GoAnime's. Anything else returns "".
+// site's own, and Portuguese, AniLoom's. Anything else returns "".
 //
 // The site's "default" flag is not trusted for this: on the episodes sampled
 // one provider flagged Arabic as its default.

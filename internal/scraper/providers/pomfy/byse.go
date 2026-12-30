@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // The Byse player API on the CDN the embeds come from (pomfy-cdn.shop). This
@@ -140,7 +140,7 @@ type byseTrack struct {
 
 // fingerprint is the identity payload the captcha and playback requests both
 // carry. The bundle's value is browser-derived; every shape of that reached
-// the server only as these four fields (checked 2026-11-02), so GoAnime fills
+// the server only as these four fields (checked 2026-11-02), so AniLoom fills
 // them with random hex at the same lengths the bundle produces.
 type fingerprint struct {
 	Token      string  `json:"token"`

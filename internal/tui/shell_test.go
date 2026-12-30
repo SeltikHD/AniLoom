@@ -143,7 +143,7 @@ func TestShellRender(t *testing.T) {
 			got := shell.Render("BODY", testHints)
 			plain := ansi.Strip(got)
 
-			assert.Contains(t, plain, "GOANIME")
+			assert.Contains(t, plain, "ANILOOM")
 			assert.Contains(t, plain, "BODY")
 			assert.Contains(t, plain, tt.wantFooter)
 			if tt.droppedHint != "" {
@@ -186,7 +186,7 @@ func TestShellHeader(t *testing.T) {
 	t.Run("everything fits", func(t *testing.T) {
 		t.Parallel()
 		got := header("Search > Results", "Momotarou", 100)
-		assert.True(t, strings.HasPrefix(got, " GOANIME  ゴーアニメ  SEARCH › RESULTS  結果"), got)
+		assert.True(t, strings.HasPrefix(got, " ANILOOM  アニルーム  SEARCH › RESULTS  結果"), got)
 		assert.True(t, strings.HasSuffix(got, "Momotarou"), got)
 		assert.Equal(t, 100, lipgloss.Width(got), "the context is pushed to the right edge")
 	})
@@ -195,17 +195,17 @@ func TestShellHeader(t *testing.T) {
 		t.Parallel()
 		got := header("Search > Results", "Momotarou", 50)
 		assert.NotContains(t, got, "Momotarou")
-		assert.Contains(t, got, "ゴーアニメ")
+		assert.Contains(t, got, "アニルーム")
 
 		got = header("Search > Results", "", 40)
-		assert.NotContains(t, got, "ゴーアニメ")
+		assert.NotContains(t, got, "アニルーム")
 		assert.Contains(t, got, "結果")
 	})
 
 	t.Run("the trail keeps its last step", func(t *testing.T) {
 		t.Parallel()
 		got := header("Search > Results > Episodes", "", 30)
-		assert.Equal(t, " GOANIME   … › EPISODES", got)
+		assert.Equal(t, " ANILOOM   … › EPISODES", got)
 	})
 
 	t.Run("a title is not a step name", func(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // lastHome is the last decision the SEARCH home screen made, with where the

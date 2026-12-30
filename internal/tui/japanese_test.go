@@ -16,9 +16,9 @@ import (
 	"testing"
 	"unicode"
 
+	"aniloom.local/aniloom/internal/favorites"
+	"aniloom.local/aniloom/internal/models"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -33,7 +33,7 @@ func TestMain(m *testing.M) {
 	SetJapanese(true)
 	SetGlyphs(true)
 	// The result screen reads and writes FAVORITES: keep tests off the real file.
-	dir, err := os.MkdirTemp("", "goanime-favs-")
+	dir, err := os.MkdirTemp("", "aniloom-favs-")
 	if err != nil {
 		panic(err)
 	}
@@ -110,11 +110,11 @@ func TestResolveJapanese(t *testing.T) {
 		{name: "no fontconfig to ask", env: desktop, machine: fakeMachine{goos: "linux", fonts: fontUnknown}, want: true, wantAsked: true},
 		{name: "freebsd desktop without a Japanese font", env: desktop, machine: fakeMachine{goos: "freebsd", fonts: fontMissing}, want: false, wantAsked: true, wantInstalled: true},
 
-		{name: "GOANIME_JAPANESE=1 wins over a missing font", env: with(desktop, "GOANIME_JAPANESE=1"), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: true},
-		{name: "GOANIME_JAPANESE=on", env: with(desktop, "GOANIME_JAPANESE= On "), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: true},
-		{name: "GOANIME_JAPANESE=0 hides and installs nothing", env: with(desktop, "GOANIME_JAPANESE=0"), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: false},
-		{name: "GOANIME_JAPANESE=off on macOS", env: []string{"GOANIME_JAPANESE=off"}, machine: fakeMachine{goos: "darwin"}, want: false},
-		{name: "GOANIME_JAPANESE=auto detects", env: with(desktop, "GOANIME_JAPANESE=auto"), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: false, wantAsked: true, wantInstalled: true},
+		{name: "ANILOOM_JAPANESE=1 wins over a missing font", env: with(desktop, "ANILOOM_JAPANESE=1"), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: true},
+		{name: "ANILOOM_JAPANESE=on", env: with(desktop, "ANILOOM_JAPANESE= On "), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: true},
+		{name: "ANILOOM_JAPANESE=0 hides and installs nothing", env: with(desktop, "ANILOOM_JAPANESE=0"), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: false},
+		{name: "ANILOOM_JAPANESE=off on macOS", env: []string{"ANILOOM_JAPANESE=off"}, machine: fakeMachine{goos: "darwin"}, want: false},
+		{name: "ANILOOM_JAPANESE=auto detects", env: with(desktop, "ANILOOM_JAPANESE=auto"), machine: fakeMachine{goos: "linux", fonts: fontMissing}, want: false, wantAsked: true, wantInstalled: true},
 
 		{name: "linux virtual console", env: []string{"TERM=linux"}, machine: fakeMachine{goos: "linux", fonts: fontPresent}, want: false},
 		{name: "linux virtual console over ssh", env: []string{"TERM=linux", "SSH_CONNECTION=10.0.0.2 5000 10.0.0.1 22"}, machine: fakeMachine{goos: "linux"}, want: false},
@@ -124,7 +124,7 @@ func TestResolveJapanese(t *testing.T) {
 
 		{name: "windows terminal", env: []string{"WT_SESSION=1"}, machine: fakeMachine{goos: "windows"}, want: true, wantAsked: true, wantInstalled: true},
 		// A Windows Sandbox or any en-US machine ships no Japanese font at
-		// all for its terminals to fall back on: the probe installs GoAnime
+		// all for its terminals to fall back on: the probe installs AniLoom
 		// Glyphs and hides the glosses until the terminal is reopened.
 		{name: "windows terminal without a Japanese font", env: []string{"WT_SESSION=1"}, machine: fakeMachine{goos: "windows", fonts: fontMissing}, want: false, wantAsked: true, wantInstalled: true},
 		{name: "windows terminal whose only Japanese font got installed now", env: []string{"WT_SESSION=1"}, machine: fakeMachine{goos: "windows", fonts: fontPending}, want: false, wantAsked: true},
@@ -209,7 +209,7 @@ func TestFontconfigState(t *testing.T) {
 
 // TestFontconfigStateRealFontconfig runs the real fc-list against a
 // configuration holding only fonts/, so the pattern is checked against
-// fontconfig's own parser and the font GoAnime installs.
+// fontconfig's own parser and the font AniLoom installs.
 func TestFontconfigStateRealFontconfig(t *testing.T) {
 	if _, err := exec.LookPath("fc-list"); err != nil {
 		t.Skip("fontconfig is not installed")
@@ -236,7 +236,7 @@ func TestFontconfigStateRealFontconfig(t *testing.T) {
 	})
 	t.Run("GoAnime Glyphs answers the probe", func(t *testing.T) {
 		useConfig(t, fontsDir)
-		assert.Equal(t, fontPresent, fontconfigState(), "a font outside GoAnime's install folder counts as present")
+		assert.Equal(t, fontPresent, fontconfigState(), "a font outside AniLoom's install folder counts as present")
 	})
 }
 

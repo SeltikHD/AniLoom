@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // IMDbSuggestionURL is the endpoint behind the search box on imdb.com. Asked

@@ -9,9 +9,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -23,11 +23,11 @@ import (
 //     per audio, a https://streambetter.lol/filme/<tmdb> page — not a file;
 //   - that page answers HTML titled "Verificando..." with a Cloudflare
 //     Turnstile, and no media until a browser passes it;
-//   - GoAnime counted any listed URL as a playable file, so it returned the
+//   - AniLoom counted any listed URL as a playable file, so it returned the
 //     challenge page as the stream and never reached the panel or the vidsrc
 //     fallback it uses when a source has no file.
 //
-// The dub itself is out of reach without a browser, which GoAnime does not
+// The dub itself is out of reach without a browser, which AniLoom does not
 // ship, so the fix is that the challenge page is never handed to the player,
 // the fallbacks run, and the user is asked — with the real reason — before the
 // original audio stands in for the dub. This cascade drives every hop above.
@@ -72,7 +72,7 @@ func useGatedPobreflixSite(t *testing.T) *gatedSite {
 			_, _ = fmt.Fprint(w, todoPoderosoPanel)
 		case host != "":
 			http.NotFound(w, r) // a dead player host
-		// The vidsrc chain, reached directly through GOANIME_VIDSRC_URL.
+		// The vidsrc chain, reached directly through ANILOOM_VIDSRC_URL.
 		case strings.HasPrefix(p, "/vs_src.php"):
 			_, _ = fmt.Fprint(w, `{"src":"`+srv.URL+`/embed/movie/`+tpIMDb+`?vs=abc"}`)
 		case strings.HasPrefix(p, "/embed/player/"):
@@ -96,9 +96,9 @@ func useGatedPobreflixSite(t *testing.T) *gatedSite {
 
 	useFakeStartFlix(t, 0, 0)
 	usePanelTransport(t, srv)
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "https://painel.test")
-	t.Setenv("GOANIME_VIDSRC_URL", srv.URL)
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "https://painel.test")
+	t.Setenv("ANILOOM_VIDSRC_URL", srv.URL)
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	sfxEnrichByIDFn = func(m *models.Media, isMovie bool) error {
 		if !isMovie || m.TMDBID != tpTMDB {
 			return fmt.Errorf("unexpected record lookup: movie=%v tmdb=%d", isMovie, m.TMDBID)
@@ -157,7 +157,7 @@ func TestPobreflixGatedMovieCascade(t *testing.T) {
 		assert.Empty(t, got, "no stream reaches mpv")
 		assert.NotContains(t, got, "streambetter")
 		assert.ErrorIs(t, err, ErrAudioUnavailable)
-		assert.Zero(t, site.gateHits.Load(), "GoAnime does not fetch the Turnstile page")
+		assert.Zero(t, site.gateHits.Load(), "AniLoom does not fetch the Turnstile page")
 		assert.Equal(t, int32(1), site.masterHits.Load(), "the fallback did resolve the original audio")
 
 		require.Len(t, *asked, 1, "the user is asked before the original audio replaces the dub")
@@ -225,7 +225,7 @@ func TestPobreflixGateLine(t *testing.T) {
 
 	_, err := pobreflixFiles(page, []pobreflix.Server{{URL: "https://streambetter.lol/filme/1"}})
 	require.ErrorIs(t, err, errPobreflixGated)
-	assert.Equal(t, "Pobreflix's own player (streambetter.lol) asks for a browser check GoAnime can't pass.", pobreflixGateLine(page))
+	assert.Equal(t, "Pobreflix's own player (streambetter.lol) asks for a browser check AniLoom can't pass.", pobreflixGateLine(page))
 
 	files, err := pobreflixFiles(page, []pobreflix.Server{{URL: "https://streambetter.lol/filme/1"}, {URL: "https://cdn.test/a.mp4"}})
 	require.NoError(t, err)

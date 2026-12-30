@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // A failed search has to be reportable without dumping the whole error chain
@@ -192,7 +192,7 @@ func describeFailure(diag *netx.SourceDiagnostic) (reason string, rateLimited bo
 	case diag.Kind == netx.DiagnosticSourceUnavailable:
 		return "is temporarily unavailable", false
 	case diag.Kind == netx.DiagnosticParserBroken:
-		return "answered, but GoAnime could not read it", false
+		return "answered, but AniLoom could not read it", false
 	}
 	return "failed", false
 }

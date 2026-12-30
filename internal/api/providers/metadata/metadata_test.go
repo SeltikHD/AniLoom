@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 )
 
 type mockHTTPClient struct {
@@ -346,7 +346,7 @@ func TestEnrichAnime_StartFlixFallback(t *testing.T) {
 	// Black Clover: AniList has 170 eps, no sequels.
 	// No TMDB_API_KEY. StartFlix's video panel provides the season data.
 	t.Setenv("TMDB_API_KEY", "") // ensure TMDB path is skipped
-	t.Setenv("GOANIME_STARTFLIX_URL", "")
+	t.Setenv("ANILOOM_STARTFLIX_URL", "")
 
 	mock := newMockClient()
 	mock.addAniListResponse(makeMedia(97986, 34572, "Black Clover", "Black Clover", 2017, 170))

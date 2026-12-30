@@ -190,7 +190,7 @@ func snapshotOsArgs(t *testing.T) {
 func TestFlagParser_PlainName(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "naruto"}
+	os.Args = []string{"aniloom", "naruto"}
 
 	name, err := FlagParser()
 	require.NoError(t, err)
@@ -200,7 +200,7 @@ func TestFlagParser_PlainName(t *testing.T) {
 func TestFlagParser_TooShortNameFails(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "abc"}
+	os.Args = []string{"aniloom", "abc"}
 
 	_, err := FlagParser()
 	require.Error(t, err)
@@ -210,7 +210,7 @@ func TestFlagParser_TooShortNameFails(t *testing.T) {
 func TestFlagParser_HelpFlagReturnsHelpRequested(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "--help"}
+	os.Args = []string{"aniloom", "--help"}
 
 	// Helper() → ShowBeautifulHelp writes ~12 KB to stdout in one shot.
 	// Without a concurrent drainer the pipe buffer fills and WriteFile
@@ -230,7 +230,7 @@ func TestFlagParser_HelpFlagReturnsHelpRequested(t *testing.T) {
 func TestFlagParser_UpdateFlagReturnsUpdateRequested(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "--update"}
+	os.Args = []string{"aniloom", "--update"}
 
 	_, err := FlagParser()
 	require.ErrorIs(t, err, ErrUpdateRequested)
@@ -239,7 +239,7 @@ func TestFlagParser_UpdateFlagReturnsUpdateRequested(t *testing.T) {
 func TestFlagParser_DownloadModeStoresRequest(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "-d", "naruto", "5"}
+	os.Args = []string{"aniloom", "-d", "naruto", "5"}
 
 	name, err := FlagParser()
 	require.ErrorIs(t, err, ErrDownloadRequested)
@@ -252,7 +252,7 @@ func TestFlagParser_DownloadModeStoresRequest(t *testing.T) {
 func TestFlagParser_DownloadModeRangeStoresRequest(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "-d", "-r", "demon slayer", "1-3"}
+	os.Args = []string{"aniloom", "-d", "-r", "demon slayer", "1-3"}
 
 	name, err := FlagParser()
 	require.ErrorIs(t, err, ErrDownloadRequested)
@@ -266,7 +266,7 @@ func TestFlagParser_DownloadModeRangeStoresRequest(t *testing.T) {
 func TestFlagParser_DownloadAllSetsAllFlag(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "-d", "-a", "one piece"}
+	os.Args = []string{"aniloom", "-d", "-a", "one piece"}
 
 	_, err := FlagParser()
 	require.ErrorIs(t, err, ErrDownloadRequested)
@@ -277,7 +277,7 @@ func TestFlagParser_DownloadAllSetsAllFlag(t *testing.T) {
 func TestFlagParser_MovieDownloadStoresRequest(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "-dm", "inception"}
+	os.Args = []string{"aniloom", "-dm", "inception"}
 
 	_, err := FlagParser()
 	require.ErrorIs(t, err, ErrMovieDownloadRequested)
@@ -291,7 +291,7 @@ func TestFlagParser_UpscaleStoresRequest(t *testing.T) {
 
 	tmp := filepath.Join(t.TempDir(), "video.mp4")
 	require.NoError(t, os.WriteFile(tmp, []byte("x"), 0o600))
-	os.Args = []string{"goanime", "--upscale", tmp}
+	os.Args = []string{"aniloom", "--upscale", tmp}
 
 	path, err := FlagParser()
 	require.ErrorIs(t, err, ErrUpscaleRequested)
@@ -303,7 +303,7 @@ func TestFlagParser_UpscaleStoresRequest(t *testing.T) {
 func TestFlagParser_DownloadMenuFlag(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "--download-menu", "naruto"}
+	os.Args = []string{"aniloom", "--download-menu", "naruto"}
 
 	name, err := FlagParser()
 	require.NoError(t, err)
@@ -314,7 +314,7 @@ func TestFlagParser_DownloadMenuFlag(t *testing.T) {
 func TestFlagParser_PerfFlagEnablesPerfAndDebug(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime", "-perf", "naruto"}
+	os.Args = []string{"aniloom", "-perf", "naruto"}
 
 	_, err := FlagParser()
 	require.NoError(t, err)
@@ -327,7 +327,7 @@ func TestFlagParser_PerfFlagEnablesPerfAndDebug(t *testing.T) {
 func TestFlagParser_NoArgsOpensHome(t *testing.T) {
 	snapshotOsArgs(t)
 	snapshotGlobalRequest(t)
-	os.Args = []string{"goanime"}
+	os.Args = []string{"aniloom"}
 
 	name, err := FlagParser()
 	require.NoError(t, err)
@@ -616,7 +616,7 @@ func TestDefaultDownloadDir_DefaultPath(t *testing.T) {
 	GlobalOutputDir = ""
 	got := DefaultDownloadDir()
 	assert.True(t, filepath.IsAbs(got) || got != "")
-	assert.Contains(t, got, filepath.Join(".local", "goanime", "downloads", "anime"))
+	assert.Contains(t, got, filepath.Join(".local", "aniloom", "downloads", "anime"))
 }
 
 func TestDefaultMovieDownloadDir_RespectsGlobalOverride(t *testing.T) {
@@ -629,7 +629,7 @@ func TestDefaultMovieDownloadDir_DefaultPath(t *testing.T) {
 	snapshotGlobalRequest(t)
 	GlobalOutputDir = ""
 	got := DefaultMovieDownloadDir()
-	assert.Contains(t, got, filepath.Join(".local", "goanime", "downloads", "movies"))
+	assert.Contains(t, got, filepath.Join(".local", "aniloom", "downloads", "movies"))
 }
 
 func TestFormatPlexMovieDir_BaseCase(t *testing.T) {
@@ -674,7 +674,7 @@ func newEmptyFlagSet(t *testing.T) *flag.FlagSet {
 
 func newFlagSetWithArgs(t *testing.T, args ...string) *flag.FlagSet {
 	t.Helper()
-	fs := flag.NewFlagSet("goanime-test", flag.ContinueOnError)
+	fs := flag.NewFlagSet("aniloom-test", flag.ContinueOnError)
 	require.NoError(t, fs.Parse(args))
 	return fs
 }

@@ -9,13 +9,13 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Pobreflix flow. The catalog is plain HTTP: the site's /api search answers
@@ -74,7 +74,7 @@ func pobreflixGateLine(titleURL string) string {
 		return ""
 	}
 	return tui.UIText("Pobreflix's own player (", "O reprodutor do Pobreflix (") + strings.Join(hosts, ", ") +
-		tui.UIText(") asks for a browser check GoAnime can't pass.", ") exige uma verificação pelo navegador.")
+		tui.UIText(") asks for a browser check AniLoom can't pass.", ") exige uma verificação pelo navegador.")
 }
 
 // errPobreflixGated means every server the page lists is a player page, not a
@@ -184,7 +184,7 @@ func describePobreflixErr(media *models.Anime, err error) error {
 	case err == nil:
 		return nil
 	case errors.Is(err, ErrPobreflixNoIMDb):
-		return &friendlyError{cause: err, msg: tui.UIText("GoAnime couldn't link this Pobreflix movie to the servers it plays from. Try searching it on StartFlix.", "O GoAnime não conseguiu localizar os servidores deste filme do Pobreflix. Tente buscar no StartFlix.")}
+		return &friendlyError{cause: err, msg: tui.UIText("AniLoom couldn't link this Pobreflix movie to the servers it plays from. Try searching it on StartFlix.", "O AniLoom não conseguiu localizar os servidores deste filme do Pobreflix. Tente buscar no StartFlix.")}
 	case errors.Is(err, pobreflix.ErrNoEpisode):
 		return &friendlyError{cause: err, msg: tui.UIText("Pobreflix has this episode listed but its playable files are missing right now. Try another episode, or come back later.", "O Pobreflix lista este episódio, mas o vídeo está indisponível. Escolha outro episódio ou tente mais tarde.")}
 	case errors.As(err, &noStream) && len(noStream.Failures) == 0 && len(noStream.Unsupported) > 0:

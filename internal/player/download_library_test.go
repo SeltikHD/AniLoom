@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
+	"aniloom.local/aniloom/internal/downloads"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/leakcheck"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/leakcheck"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

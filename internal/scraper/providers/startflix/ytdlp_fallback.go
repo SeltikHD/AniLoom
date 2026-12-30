@@ -11,16 +11,16 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // ytdlpFallbackAllowed reports whether the generic yt-dlp fallback may run.
 // Under `go test` it is off by default: fixtures use real host names
 // (vidsrcme.su) that would otherwise send yt-dlp to the network and stall
-// the suite for the per-host timeout. GOANIME_YTDLP_FALLBACK_TEST=1 opts
+// the suite for the per-host timeout. ANILOOM_YTDLP_FALLBACK_TEST=1 opts
 // the fallback back in for the dedicated fallback test.
 func ytdlpFallbackAllowed() bool {
-	if os.Getenv("GOANIME_YTDLP_FALLBACK_TEST") == "1" {
+	if os.Getenv("ANILOOM_YTDLP_FALLBACK_TEST") == "1" {
 		return true
 	}
 	return flag.Lookup("test.v") == nil && flag.Lookup("test.run") == nil
@@ -50,7 +50,7 @@ func ytdlpBinary() string {
 const ytdlpTimeout = 20 * time.Second
 
 // resolveViaYtDlp asks yt-dlp for the direct media URL behind a player page
-// GoAnime has no dedicated resolver for (dood-like file hosts, fembed
+// AniLoom has no dedicated resolver for (dood-like file hosts, fembed
 // mirrors, etc.). It returns the first http(s) URL yt-dlp prints, or "".
 //
 // Best effort by design: any failure (no binary, timeout, unsupported,

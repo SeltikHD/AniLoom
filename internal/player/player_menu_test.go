@@ -3,7 +3,7 @@ package player
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -100,6 +100,6 @@ func TestQualityPickItems(t *testing.T) {
 func TestQualityFlagPanel(t *testing.T) {
 	t.Parallel()
 	panel := qualityFlagPanel()
-	assert.Equal(t, "goanime --quality 720p", panel.Command)
+	assert.Equal(t, "aniloom --quality 720p", panel.Command)
 	assert.Nil(t, panel.Progress)
 }

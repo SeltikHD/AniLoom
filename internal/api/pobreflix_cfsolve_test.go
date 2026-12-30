@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -114,7 +114,7 @@ func playGatedPobreflixMovie(t *testing.T, listed string) {
 
 	useFakeStartFlix(t, 0, 0)
 	usePanelTransport(t, srv)
-	t.Setenv("GOANIME_POBREFLIX_PLAYER_URL", srv.URL)
+	t.Setenv("ANILOOM_POBREFLIX_PLAYER_URL", srv.URL)
 	prev := pbClientFn
 	pbClientFn = func() *pobreflix.Client {
 		return pobreflix.NewClientForTest(srv.Client(), srv.URL, filepath.Join(t.TempDir(), "cache.json"))

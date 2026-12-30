@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper"
+	"aniloom.local/aniloom/internal/scraper"
 )
 
 func TestPlutoTVKindMapsToItsScraper(t *testing.T) {

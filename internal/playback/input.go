@@ -3,8 +3,8 @@ package playback
 import (
 	"errors"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // menuItem maps a display label to the short code returned by GetUserInput,
@@ -24,7 +24,7 @@ var findMenuFunc = func(items []menuItem) (int, error) {
 	}
 	return tui.Pick(pickItems, tui.PickOptions{
 		Breadcrumb:   "Playback > Next",
-		WindowTitle:  "GoAnime - Menu",
+		WindowTitle:  "AniLoom - Menu",
 		ItemSingular: tui.UIText("option", "opção"),
 		ItemPlural:   tui.UIText("options", "opções"),
 		Action:       tui.UIText("choose", "escolher"),

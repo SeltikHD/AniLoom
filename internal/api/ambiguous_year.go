@@ -7,10 +7,10 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/movie"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/plutotv"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/movie"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Some catalogs name no release year (PlutoTV lists series with an id, a slug

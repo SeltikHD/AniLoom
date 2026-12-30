@@ -7,17 +7,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLiveTopCinePlays drives TopCine search → title page → StartFlix panel by
 // id → stream for a series and a movie, keyless, against the live sites. Opt
-// in with GOANIME_LIVE=1; never runs in CI.
+// in with ANILOOM_LIVE=1; never runs in CI.
 func TestLiveTopCinePlays(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	t.Setenv("TMDB_API_KEY", "")
 	t.Setenv("OMDB_API_KEY", "")

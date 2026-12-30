@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
+	"aniloom.local/aniloom/internal/util/jsonx"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
 )
 
 var (

@@ -18,8 +18,8 @@ func testStore(fsys FS) Store {
 	return Store{FS: fsys, ConfigDir: func() (string, error) { return cfgRoot, nil }}
 }
 
-func themePath(file string) string { return filepath.Join(cfgRoot, "goanime", "themes", file) }
-func prefPath() string             { return filepath.Join(cfgRoot, "goanime", "theme.json") }
+func themePath(file string) string { return filepath.Join(cfgRoot, "aniloom", "themes", file) }
+func prefPath() string             { return filepath.Join(cfgRoot, "aniloom", "theme.json") }
 
 func goodFile(name string) []byte {
 	pal := Builtin()[3].Dark.Resolved()
@@ -31,7 +31,7 @@ func TestStorePaths(t *testing.T) {
 	s := testStore(NewMemFS())
 	dir, err := s.Dir()
 	require.NoError(t, err)
-	assert.Equal(t, filepath.Join("cfg", "goanime", "themes"), dir)
+	assert.Equal(t, filepath.Join("cfg", "aniloom", "themes"), dir)
 	path, err := s.PreferencePath()
 	require.NoError(t, err)
 	assert.Equal(t, prefPath(), path)
@@ -154,7 +154,7 @@ func TestLoadCustom(t *testing.T) {
 func TestLoadCustomFolderUnreadable(t *testing.T) {
 	t.Parallel()
 	fsys := NewMemFS()
-	dir := filepath.Join(cfgRoot, "goanime", "themes")
+	dir := filepath.Join(cfgRoot, "aniloom", "themes")
 	boom := errors.New("permission denied")
 	fsys.ReadDirErr[dir] = boom
 	_, _, err := testStore(fsys).LoadCustom()

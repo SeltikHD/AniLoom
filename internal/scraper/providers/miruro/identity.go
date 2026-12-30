@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // Package-level regexes: compiled once, per the provider contract.
@@ -110,9 +110,9 @@ const (
 )
 
 // preferredAudio returns the audio to try first: subtitled by default;
-// GOANIME_MIRURO_AUDIO accepts "sub"/"jpn" or "dub"/"eng".
+// ANILOOM_MIRURO_AUDIO accepts "sub"/"jpn" or "dub"/"eng".
 func preferredAudio() string {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("GOANIME_MIRURO_AUDIO"))) {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("ANILOOM_MIRURO_AUDIO"))) {
 	case "dub", "dubbed", "eng":
 		return trackDub
 	default:

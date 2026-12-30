@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	debugLogPath = "/home/krone/.local/share/goanime/logs/goanime_2026-11-02_15-49-12.log"
+	debugLogPath = "/home/krone/.local/share/aniloom/logs/aniloom_2026-11-02_15-49-12.log"
 	debugFollow  = `tail -f "` + debugLogPath + `"`
 )
 
@@ -47,9 +47,9 @@ func TestDebugPanelStepsAsideRatherThanCutTheCommand(t *testing.T) {
 func TestDebugPanelCommandOnWindows(t *testing.T) {
 	t.Parallel()
 	theme := NewTheme(true)
-	cmd := `Get-Content -Wait -Tail 50 "C:\Users\k\AppData\Local\GoAnime\logs\goanime_2026-11-02_15-49-12.log"`
+	cmd := `Get-Content -Wait -Tail 50 "C:\Users\k\AppData\Local\AniLoom\logs\aniloom_2026-11-02_15-49-12.log"`
 
-	panel := debugPanel(&theme, `C:\Users\k\AppData\Local\GoAnime\logs\goanime_2026-11-02_15-49-12.log`, cmd, 120)
+	panel := debugPanel(&theme, `C:\Users\k\AppData\Local\AniLoom\logs\aniloom_2026-11-02_15-49-12.log`, cmd, 120)
 
 	require.NotEmpty(t, panel)
 	assert.Contains(t, ansi.Strip(panel), cmd)

@@ -69,7 +69,7 @@ func newFakeSources() *fakeSources {
 		{ID: "AnimeFire", Name: "AnimeFire", On: true},
 		{ID: "HiAnime", Name: "HiAnime", On: true},
 		{ID: "Goyabu", Name: "Goyabu", On: false, Note: "off by default; needs cfsolve"},
-		{ID: "TopCine", Name: "TopCine", On: false, Locked: true, Note: "locked by GOANIME_DISABLED_SOURCES"},
+		{ID: "TopCine", Name: "TopCine", On: false, Locked: true, Note: "locked by ANILOOM_DISABLED_SOURCES"},
 	}}
 }
 
@@ -161,7 +161,7 @@ func TestSourcesPanelToggleOnALockedRowSavesNothing(t *testing.T) {
 	assert.Empty(t, f.saved, "the environment holds this one")
 	assert.True(t, p.statusBad)
 	assert.Contains(t, p.status, "TopCine")
-	assert.Contains(t, p.status, "GOANIME_DISABLED_SOURCES")
+	assert.Contains(t, p.status, "ANILOOM_DISABLED_SOURCES")
 }
 
 func TestSourcesPanelToggleSaveFailureIsShownAndKeepsTheRow(t *testing.T) {
@@ -279,7 +279,7 @@ func TestSourcesPanelView(t *testing.T) {
 	assert.Contains(t, out, "[x] AnimeFire")
 	assert.Contains(t, out, "[ ] Goyabu")
 	assert.Contains(t, out, "off by default; needs cfsolve")
-	assert.Contains(t, out, "locked by GOANIME_DISABLED_SOURCES")
+	assert.Contains(t, out, "locked by ANILOOM_DISABLED_SOURCES")
 	assert.Contains(t, out, "2 of 4 on")
 	assert.NotContains(t, out, "No source is on")
 

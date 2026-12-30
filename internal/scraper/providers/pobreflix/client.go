@@ -17,16 +17,16 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 const (
 	// DefaultBase is the catalog host. The site moves between mirror domains
 	// (.sale is dead; .cv now redirects to pobreflixtvfree.cc as of 2026-11-23,
-	// and the client follows such a redirect), so GOANIME_POBREFLIX_URL can
+	// and the client follows such a redirect), so ANILOOM_POBREFLIX_URL can
 	// repoint this without waiting for a release.
 	DefaultBase = "https://pobreflixtvfree.cc"
 
@@ -72,7 +72,7 @@ type Client struct {
 // NewClient builds a client. It loads the corpus cache from disk (cheap — it
 // is the search's warm path) but performs no network I/O.
 func NewClient() *Client {
-	base := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_POBREFLIX_URL")), "/")
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_POBREFLIX_URL")), "/")
 	if base == "" {
 		base = DefaultBase
 	}

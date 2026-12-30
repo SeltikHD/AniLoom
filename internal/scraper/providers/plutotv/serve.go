@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Pluto TV's media host is several CDNs behind one name, and one of them
@@ -128,7 +128,7 @@ func (s *playlistServer) register(render func(id string) string, plan *rebasePla
 		srv := &http.Server{Handler: s, ReadHeaderTimeout: 10 * time.Second}
 		go func() { _ = srv.Serve(ln) }() // for the life of the process
 		s.base = "http://" + ln.Addr().String()
-		// The download paths refuse loopback unless it is one of GoAnime's own.
+		// The download paths refuse loopback unless it is one of AniLoom's own.
 		util.RegisterLocalProxyHost(ln.Addr().String())
 		util.Debug("Pluto TV playlist server listening", "addr", s.base)
 	}

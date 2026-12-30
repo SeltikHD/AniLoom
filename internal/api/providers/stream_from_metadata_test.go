@@ -3,7 +3,7 @@ package providers
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
+	"aniloom.local/aniloom/internal/api/source"
 	"github.com/stretchr/testify/assert"
 )
 

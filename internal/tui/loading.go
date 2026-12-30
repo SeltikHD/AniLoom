@@ -122,7 +122,7 @@ func (m *loadingModel) View() tea.View {
 	}
 	view := tea.NewView(strings.Join(loadingScreen(&m.theme, m.title, frame, max(m.width, 1), max(m.height, 1)), "\n"))
 	view.AltScreen = true
-	view.WindowTitle = "GoAnime"
+	view.WindowTitle = "AniLoom"
 	return view
 }
 

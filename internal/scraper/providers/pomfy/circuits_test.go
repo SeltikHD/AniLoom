@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/movie"
+	"aniloom.local/aniloom/internal/api/movie"
 )
 
 // Circuit-level tests: the HTTP layer's retry paths, the transport's host

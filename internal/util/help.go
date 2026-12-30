@@ -7,19 +7,19 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// Help styles, in the palette of goanime.online that the TUI shares
-// (internal/tui/theme.go): ink ground, crimson as the only accent.
+// Help styles, in the palette that the TUI shares
+// (internal/tui/theme.go): ink ground, teal as the accent.
 var (
-	helpCrimson = lipgloss.Color("#A3001F") // the title block
-	helpAccent  = lipgloss.Color("#FF5C70") // section titles, commands and options
-	helpText    = lipgloss.Color("#E6EBF0") // descriptions
-	helpMuted   = lipgloss.Color("#8E93A0") // parameters, examples, the subtitle
-	helpLine    = lipgloss.Color("#34343F") // separators
+	helpBrand  = lipgloss.Color("#075E5E") // the title block
+	helpAccent = lipgloss.Color("#67DBCC") // section titles, commands and options
+	helpText   = lipgloss.Color("#E6EBF0") // descriptions
+	helpMuted  = lipgloss.Color("#8E93A0") // parameters, examples, the subtitle
+	helpLine   = lipgloss.Color("#34343F") // separators
 
 	// Text styles
 	titleStyle = lipgloss.NewStyle().
 			Foreground(lipgloss.Color("#FFFFFF")).
-			Background(helpCrimson).
+			Background(helpBrand).
 			Bold(true).
 			Padding(0, 1).
 			MarginBottom(1).
@@ -66,9 +66,9 @@ func ShowBeautifulHelp() {
 	var helpContent strings.Builder
 
 	// Program title
-	helpContent.WriteString(titleStyle.Render("GoAnime - Beautiful Anime Streaming CLI"))
+	helpContent.WriteString(titleStyle.Render("AniLoom — Legacy Options"))
 	helpContent.WriteString("\n")
-	helpContent.WriteString(subtitleStyle.Render("Search, stream and download anime, movies and TV shows from the terminal."))
+	helpContent.WriteString(subtitleStyle.Render("Your anime. Your sources. Your terminal."))
 	helpContent.WriteString("\n\n")
 
 	// Usage section
@@ -76,23 +76,23 @@ func ShowBeautifulHelp() {
 	helpContent.WriteString("\n")
 	helpContent.WriteString(sectionTitleStyle.Render("Usage:"))
 	helpContent.WriteString("\n")
-	helpContent.WriteString(commandStyle.Render("  goanime"))
+	helpContent.WriteString(commandStyle.Render("  aniloom"))
 	helpContent.WriteString("\n")
 	helpContent.WriteString(descriptionStyle.Render("    Interactive mode - search and select anime from a beautiful menu"))
 	helpContent.WriteString("\n")
-	helpContent.WriteString(commandStyle.Render("  goanime "))
+	helpContent.WriteString(commandStyle.Render("  aniloom "))
 	helpContent.WriteString(parameterStyle.Render("[options]"))
 	helpContent.WriteString("\n")
 	helpContent.WriteString(descriptionStyle.Render("    Run with specific options"))
 	helpContent.WriteString("\n")
-	helpContent.WriteString(commandStyle.Render("  goanime "))
+	helpContent.WriteString(commandStyle.Render("  aniloom "))
 	helpContent.WriteString(parameterStyle.Render("[options] [anime name]"))
 	helpContent.WriteString("\n")
 	helpContent.WriteString(descriptionStyle.Render("    Direct search for anime (use spaces, not hyphens)"))
 	helpContent.WriteString("\n")
-	helpContent.WriteString(exampleStyle.Render("Example: goanime \"one piece\" (not \"one-piece\")"))
+	helpContent.WriteString(exampleStyle.Render("Example: aniloom \"one piece\" (not \"one-piece\")"))
 	helpContent.WriteString("\n")
-	helpContent.WriteString(commandStyle.Render("  goanime logs "))
+	helpContent.WriteString(commandStyle.Render("  aniloom logs "))
 	helpContent.WriteString(parameterStyle.Render("[-f] [-n N] [file]"))
 	helpContent.WriteString("\n")
 	helpContent.WriteString(descriptionStyle.Render("    Show the newest debug log in colour; -f follows it live and moves to the next session"))
@@ -107,7 +107,7 @@ func ShowBeautifulHelp() {
 	addOption(&helpContent, "--perf", "Enable performance profiling - shows timing metrics for all operations.")
 	addOption(&helpContent, "--help / -h", "Display this beautiful help message with detailed usage information.")
 	addOption(&helpContent, "--version", "Show version information and build details.")
-	addOption(&helpContent, "--update", "Check for updates and update automatically to the latest version.")
+	addOption(&helpContent, "--update", "Self-update is disabled.")
 	addOption(&helpContent, "-d", "Download mode - download specific episodes for offline viewing.")
 	addOption(&helpContent, "-r", "Range download mode - download multiple episodes (use with -d or -dm).")
 	addOption(&helpContent, "-a", "Download ALL episodes/seasons. Use with -d (anime) or -dm (TV/series/dorama).")
@@ -121,15 +121,15 @@ func ShowBeautifulHelp() {
 	addOption(&helpContent, "--download-menu", "Always show the episode options menu before playing (tela 6).")
 	addOption(&helpContent, "--downloads", "Browse local downloads, play a video or choose a folder. F4 opens the same screen from Search or Episodes.")
 	addOption(&helpContent, "--list-downloads", "Print downloaded videos, sizes and paths without opening the interface.")
-	addOption(&helpContent, "--set-download-dir PATH", "Save a destination under your home folder for future downloads. Existing files stay in place. GOANIME_DOWNLOAD_DIR, if set, wins over it.")
+	addOption(&helpContent, "--set-download-dir PATH", "Save a destination under your home folder for future downloads. Existing files stay in place. ANILOOM_DOWNLOAD_DIR, if set, wins over it.")
 	addOption(&helpContent, "--reset-download-dir", "Restore separate anime and movie folders without moving files.")
-	addOption(&helpContent, "-o, --download-dir", "Output directory for downloads (default: ~/.local/goanime/downloads/anime/, or ~/.local/goanime/downloads/movies/ with -dm). Must be inside your home folder. Files use Plex naming: Anime - S01E01.mp4.")
+	addOption(&helpContent, "-o, --download-dir", "Output directory for downloads (default: ~/.local/aniloom/downloads/anime/, or ~/.local/aniloom/downloads/movies/ with -dm). Must be inside your home folder. Files use Plex naming: Anime - S01E01.mp4.")
 	addOption(&helpContent, "--clear-continue", "Empty the CONTINUE list of the home screen (the watch history) and exit. Asks first; add --yes to skip the question.")
 	addOption(&helpContent, "--clear-recent", "Empty the RECENT searches of the home screen and exit. Asks first; add --yes to skip the question.")
 	addOption(&helpContent, "--clear-history", "Empty both the CONTINUE list and the RECENT searches, and exit. Asks first; add --yes to skip the question.")
 	addOption(&helpContent, "--yes / -y", "With --clear-*, do not ask before clearing (needed when there is no terminal to ask on).")
-	addOption(&helpContent, "--plain", "Plain interface: no colors, no Japanese glosses, ASCII marks (also with NO_COLOR, TERM=dumb or GOANIME_PLAIN=1).")
-	addOption(&helpContent, "--theme", "Color theme for this run: goanime (default), high-contrast, dracula, nord, gruvbox, catppuccin, tokyo-night, solarized-dark, solarized-light, evangelion, evangelion-unit01, evangelion-unit02, evangelion-classic, evangelion-01-classic, evangelion-02-classic, or one of your own. Same as GOANIME_THEME=name. The evangelion themes animate; GOANIME_NO_ANIMATION=1 keeps them still. Press F3 on the home screen to pick one while GoAnime runs.")
+	addOption(&helpContent, "--plain", "Plain interface: no colors, no Japanese glosses, ASCII marks (also with NO_COLOR, TERM=dumb or ANILOOM_PLAIN=1).")
+	addOption(&helpContent, "--theme", "Color theme for this run: aniloom (default), high-contrast, dracula, nord, gruvbox, catppuccin, tokyo-night, solarized-dark, solarized-light, evangelion, evangelion-unit01, evangelion-unit02, evangelion-classic, evangelion-01-classic, evangelion-02-classic, or one of your own. Same as ANILOOM_THEME=name. The evangelion themes animate; ANILOOM_NO_ANIMATION=1 keeps them still. Press F3 on the home screen to pick one while AniLoom runs.")
 	addOption(&helpContent, "--list-themes", "List the color themes and the folder for your own, and exit.")
 	addOption(&helpContent, "--set-theme", "Save a color theme as the default and exit.")
 	addOption(&helpContent, "--new-theme", "Create a theme file to edit and exit. It starts from --theme-base, or from the theme in use.")
@@ -174,24 +174,23 @@ func ShowBeautifulHelp() {
 	helpContent.WriteString("\n")
 	helpContent.WriteString(sectionTitleStyle.Render("Examples:"))
 	helpContent.WriteString("\n")
-	addExample(&helpContent, "goanime", "Start interactive mode")
-	addExample(&helpContent, "goanime \"attack on titan\"", "Search directly for Attack on Titan")
-	addExample(&helpContent, "goanime --debug \"naruto\"", "Search with debug information")
-	addExample(&helpContent, "goanime --update", "Check for updates and update automatically")
-	addExample(&helpContent, "goanime --version", "Show version information")
-	addExample(&helpContent, "goanime -d \"one piece\" 1", "Download episode 1 of One Piece")
-	addExample(&helpContent, "goanime -d -r \"naruto\" 1-5", "Download episodes 1-5 of Naruto")
-	addExample(&helpContent, "goanime -d --source hianime \"bleach\" 10", "Download from HiAnime specifically")
-	addExample(&helpContent, "goanime -d --quality 720p \"demon slayer\" 1", "Download in 720p quality")
-	addExample(&helpContent, "goanime -d --source animefire --quality best \"jujutsu kaisen\" 5", "Use AnimeFire with best quality")
-	addExample(&helpContent, "goanime -d -a \"one piece\"", "Download ALL episodes of One Piece")
-	addExample(&helpContent, "goanime -d -o ~/Anime \"one piece\" 1", "Download to custom directory with Plex naming")
-	addExample(&helpContent, "goanime -d -r -o ~/Videos/anime \"naruto\" 1-12", "Download range to custom directory")
-	addExample(&helpContent, "goanime -dm \"interstellar\"", "Download a movie")
-	addExample(&helpContent, "goanime -dm -r \"dark\" 1 1-5", "Download episodes 1-5 of season 1 of a TV show")
-	addExample(&helpContent, "goanime -dm --type tv \"dark\" 1 5", "Download episode 5 of season 1 of a TV show")
-	addExample(&helpContent, "goanime -dm -a \"dark\"", "Download every season of a TV show")
-	addExample(&helpContent, "GOANIME_ENABLED_SOURCES=goyabu goanime \"naruto\"", "Turn on Goyabu (off by default: it sits behind a Cloudflare challenge)")
+	addExample(&helpContent, "aniloom", "Start interactive mode")
+	addExample(&helpContent, "aniloom \"attack on titan\"", "Search directly for Attack on Titan")
+	addExample(&helpContent, "aniloom --debug \"naruto\"", "Search with debug information")
+	addExample(&helpContent, "aniloom --version", "Show version information")
+	addExample(&helpContent, "aniloom -d \"one piece\" 1", "Download episode 1 of One Piece")
+	addExample(&helpContent, "aniloom -d -r \"naruto\" 1-5", "Download episodes 1-5 of Naruto")
+	addExample(&helpContent, "aniloom -d --source hianime \"bleach\" 10", "Download from HiAnime specifically")
+	addExample(&helpContent, "aniloom -d --quality 720p \"demon slayer\" 1", "Download in 720p quality")
+	addExample(&helpContent, "aniloom -d --source animefire --quality best \"jujutsu kaisen\" 5", "Use AnimeFire with best quality")
+	addExample(&helpContent, "aniloom -d -a \"one piece\"", "Download ALL episodes of One Piece")
+	addExample(&helpContent, "aniloom -d -o ~/Anime \"one piece\" 1", "Download to custom directory with Plex naming")
+	addExample(&helpContent, "aniloom -d -r -o ~/Videos/anime \"naruto\" 1-12", "Download range to custom directory")
+	addExample(&helpContent, "aniloom -dm \"interstellar\"", "Download a movie")
+	addExample(&helpContent, "aniloom -dm -r \"dark\" 1 1-5", "Download episodes 1-5 of season 1 of a TV show")
+	addExample(&helpContent, "aniloom -dm --type tv \"dark\" 1 5", "Download episode 5 of season 1 of a TV show")
+	addExample(&helpContent, "aniloom -dm -a \"dark\"", "Download every season of a TV show")
+	addExample(&helpContent, "ANILOOM_ENABLED_SOURCES=goyabu aniloom \"naruto\"", "Turn on Goyabu (off by default: it sits behind a Cloudflare challenge)")
 	helpContent.WriteString("\n")
 
 	// Upscale Examples section
@@ -199,19 +198,19 @@ func ShowBeautifulHelp() {
 	helpContent.WriteString("\n")
 	helpContent.WriteString(sectionTitleStyle.Render("Upscale Examples (Anime4K):"))
 	helpContent.WriteString("\n")
-	addExample(&helpContent, "goanime --upscale video.mp4", "Upscale video to 2x resolution")
-	addExample(&helpContent, "goanime --upscale image.png", "Upscale image to 2x resolution")
-	addExample(&helpContent, "goanime --upscale --upscale-hq video.mp4", "High quality upscale (4 passes)")
-	addExample(&helpContent, "goanime --upscale --upscale-fast video.mp4", "Fast upscale (lower quality)")
-	addExample(&helpContent, "goanime --upscale --upscale-scale 4 video.mp4", "Upscale to 4x resolution")
-	addExample(&helpContent, "goanime --upscale --upscale-output out.mp4 video.mp4", "Specify output path")
-	addExample(&helpContent, "goanime --upscale --upscale-gpu video.mp4", "Use GPU hardware encoding")
+	addExample(&helpContent, "aniloom --upscale video.mp4", "Upscale video to 2x resolution")
+	addExample(&helpContent, "aniloom --upscale image.png", "Upscale image to 2x resolution")
+	addExample(&helpContent, "aniloom --upscale --upscale-hq video.mp4", "High quality upscale (4 passes)")
+	addExample(&helpContent, "aniloom --upscale --upscale-fast video.mp4", "Fast upscale (lower quality)")
+	addExample(&helpContent, "aniloom --upscale --upscale-scale 4 video.mp4", "Upscale to 4x resolution")
+	addExample(&helpContent, "aniloom --upscale --upscale-output out.mp4 video.mp4", "Specify output path")
+	addExample(&helpContent, "aniloom --upscale --upscale-gpu video.mp4", "Use GPU hardware encoding")
 	helpContent.WriteString("\n")
 
 	// Footer
 	helpContent.WriteString(separatorStyle.Render(strings.Repeat("─", 80)))
 	helpContent.WriteString("\n")
-	helpContent.WriteString(subtitleStyle.Render("For more information, visit: https://github.com/alvarorichard/GoAnime"))
+	helpContent.WriteString(subtitleStyle.Render("Legacy network sources require ANILOOM_LEGACY_SOURCES=1."))
 	helpContent.WriteString("\n")
 	helpContent.WriteString(subtitleStyle.Render("Made with love for anime lovers everywhere"))
 	helpContent.WriteString("\n\n")

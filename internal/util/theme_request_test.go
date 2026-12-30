@@ -7,8 +7,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/themes"
+	"aniloom.local/aniloom/internal/tui"
 )
 
 // themeCases is shared by the unit test and the metatest of themeRequestFrom.
@@ -129,7 +129,7 @@ func parseThemeArgs(t *testing.T, args ...string) (string, error) {
 	snapshotGlobalRequest(t)
 	GlobalThemeRequest = nil
 	t.Cleanup(func() { GlobalThemeRequest = nil })
-	os.Args = append([]string{"goanime"}, args...)
+	os.Args = append([]string{"aniloom"}, args...)
 	return FlagParser()
 }
 

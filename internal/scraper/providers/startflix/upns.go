@@ -12,8 +12,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // upns.go resolves the panel's upn player family — the second Dublado embed

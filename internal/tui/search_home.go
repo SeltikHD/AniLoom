@@ -146,6 +146,8 @@ type HomeRecentSearch struct {
 
 // SearchHomeOptions configure the SEARCH home screen.
 type SearchHomeOptions struct {
+	// DiscoveryOnly shows the provider-neutral search tab.
+	DiscoveryOnly bool
 	// Query prefills the search box (kept from the last search).
 	Query string
 	// ScopeIndex preselects the scope tab.
@@ -376,8 +378,12 @@ func newSearchHomeModel(opts SearchHomeOptions) *searchHomeModel { //nolint:gocr
 	}
 	input.Focus()
 
+	scopes := homeScopes
+	if opts.DiscoveryOnly {
+		scopes = homeScopes[:1]
+	}
 	scopeIdx := opts.ScopeIndex
-	if scopeIdx < 0 || scopeIdx >= len(homeScopes) {
+	if scopeIdx < 0 || scopeIdx >= len(scopes) {
 		scopeIdx = 0
 	}
 
@@ -385,7 +391,7 @@ func newSearchHomeModel(opts SearchHomeOptions) *searchHomeModel { //nolint:gocr
 		theme:       theme,
 		shell:       shell,
 		input:       input,
-		scopes:      homeScopes,
+		scopes:      scopes,
 		scopeIdx:    scopeIdx,
 		continueAll: opts.Continue,
 		recentAll:   opts.Recent,
@@ -1373,7 +1379,7 @@ func (m *searchHomeModel) View() tea.View {
 	}
 	view := tea.NewView(m.screenContent())
 	view.AltScreen = true
-	view.WindowTitle = "GoAnime"
+	view.WindowTitle = "AniLoom"
 	return view
 }
 
@@ -1919,7 +1925,7 @@ func SearchHome(opts SearchHomeOptions) (SearchHomeResult, error) { //nolint:goc
 		return SearchHomeResult{}, fmt.Errorf("no terminal: stdin is not a TTY")
 	}
 	return searchHomeWithRunner(opts, func(model tea.Model) (tea.Model, error) {
-		if welcomeSupported(isStdoutTerminal() && SupportsANSI(os.Stdout), Plain(), GlyphCovered) {
+		if !opts.DiscoveryOnly && welcomeSupported(isStdoutTerminal() && SupportsANSI(os.Stdout), Plain(), GlyphCovered) {
 			if dir, err := os.UserConfigDir(); err == nil {
 				model.(*searchHomeModel).claimWelcome = func() bool { return claimWelcome(dir) }
 			}

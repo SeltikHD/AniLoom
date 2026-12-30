@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
+	"aniloom.local/aniloom/internal/models"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -352,7 +352,7 @@ func (m *searchingModel) View() tea.View {
 	}
 	view := tea.NewView(m.shell.Render(body, m.hints()))
 	view.AltScreen = true
-	view.WindowTitle = uiText("GoAnime - Searching", "GoAnime - Buscando")
+	view.WindowTitle = uiText("AniLoom - Searching", "AniLoom - Buscando")
 	return view
 }
 

@@ -156,7 +156,7 @@ func (p *sourcesPanel) view(width int) string {
 	theme := p.theme
 	lines := []string{
 		theme.Primary.Render(uiText("SOURCES", "FONTES")),
-		theme.Muted.Render(ansi.Truncate(uiText("Choose where GoAnime searches. Changes are saved as you make them.", "Escolha onde o GoAnime busca. As mudanças são salvas na hora."), width, "…")),
+		theme.Muted.Render(ansi.Truncate(uiText("Choose where AniLoom searches. Changes are saved as you make them.", "Escolha onde o AniLoom busca. As mudanças são salvas na hora."), width, "…")),
 		"",
 	}
 	nameWidth := 0

@@ -18,11 +18,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/movie"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/api/movie"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 // Client talks to the Pomfy watch site (pomfy.my) and, through the Byse
@@ -139,7 +139,7 @@ type catalog struct {
 
 // NewClient builds a client; no network I/O happens at construction.
 func NewClient() *Client {
-	base := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_POMFY_URL")), "/")
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_POMFY_URL")), "/")
 	if base == "" {
 		base = DefaultBase
 	}

@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -31,7 +31,7 @@ func TestPlanLiveSearch_ClassifiesSources(t *testing.T) {
 	off := newSearchStub(source.TopCine, nil, nil)
 	restore := source.SwapRegistryForTesting(fire, goyabu, off)
 	t.Cleanup(restore)
-	t.Setenv("GOANIME_DISABLED_SOURCES", "topcine")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "topcine")
 
 	searchers, offList, searched := planLiveSearch(nil)
 

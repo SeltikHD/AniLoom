@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
+	"aniloom.local/aniloom/internal/downloads"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -13,7 +13,7 @@ import (
 
 func TestDownloadsExploreWithArrows(t *testing.T) {
 	m := testLibrary(t)
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	m.shell.Theme = nervTheme(t)
 	m.shell.Resize(112, 26)
 	view := func() string { return ansi.Strip(m.View().Content) }

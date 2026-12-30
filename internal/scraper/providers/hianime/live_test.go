@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLiveHiAnimeChain walks search → episodes → stream against the real site,
@@ -19,10 +19,10 @@ import (
 // enforces the Referer at both levels (it used to serve the master either
 // way), so both fetches below carry the referer the scraper handed out and
 // fail loudly if playback would.
-// Opt in with GOANIME_LIVE=1; never runs in CI.
+// Opt in with ANILOOM_LIVE=1; never runs in CI.
 func TestLiveHiAnimeChain(t *testing.T) {
-	if os.Getenv("GOANIME_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") == "" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	util.InitLogger()
 	c := NewHiAnimeClient()

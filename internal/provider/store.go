@@ -1,0 +1,253 @@
+package provider
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+)
+
+const (
+	manifestLimit = 32 << 10
+	entryLimit    = 512 << 10
+	readmeLimit   = 64 << 10
+	approvalFile  = ".approved"
+)
+
+type Store struct {
+	Dir      string
+	Reserved map[string]bool
+}
+
+type Installed struct {
+	Manifest
+	Approved bool `json:"approved"`
+}
+
+type bundle struct {
+	manifest Manifest
+	metadata []byte
+	script   []byte
+	readme   []byte
+}
+
+func readRegular(root *os.Root, name string, limit int64) ([]byte, error) {
+	stat, err := root.Lstat(name)
+	if err != nil {
+		return nil, err
+	}
+	if !stat.Mode().IsRegular() || stat.Size() > limit {
+		return nil, fmt.Errorf("%s must be a regular file of at most %d bytes", name, limit)
+	}
+	file, err := root.Open(name)
+	if err != nil {
+		return nil, err
+	}
+	defer file.Close()
+	opened, err := file.Stat()
+	if err != nil {
+		return nil, err
+	}
+	if !os.SameFile(stat, opened) {
+		return nil, fmt.Errorf("%s changed while opening", name)
+	}
+	data, err := io.ReadAll(io.LimitReader(file, limit+1))
+	if int64(len(data)) > limit {
+		return nil, fmt.Errorf("%s exceeds %d bytes", name, limit)
+	}
+	return data, err
+}
+
+func readBundle(root *os.Root) (bundle, error) {
+	var b bundle
+	var err error
+	b.metadata, err = readRegular(root, "manifest.json", manifestLimit)
+	if err != nil {
+		return b, err
+	}
+	b.manifest, err = ParseManifest(b.metadata)
+	if err != nil {
+		return b, err
+	}
+	b.script, err = readRegular(root, b.manifest.EntryPoint, entryLimit)
+	if err != nil {
+		return b, err
+	}
+	if len(strings.TrimSpace(string(b.script))) == 0 {
+		return b, errors.New("provider entry point is empty")
+	}
+	b.readme, err = readRegular(root, "README.md", readmeLimit)
+	if errors.Is(err, fs.ErrNotExist) {
+		err = nil
+	}
+	return b, err
+}
+
+func (b bundle) fingerprint() string {
+	manifest := sha256.Sum256(b.metadata)
+	script := sha256.Sum256(b.script)
+	return hex.EncodeToString(manifest[:]) + hex.EncodeToString(script[:])
+}
+
+func (s Store) Add(path string) (Manifest, error) {
+	if strings.Contains(path, "://") {
+		return Manifest{}, errors.New("remote installation is unavailable; provide a reviewed local package directory")
+	}
+	root, err := os.OpenRoot(path)
+	if err != nil {
+		return Manifest{}, err
+	}
+	defer root.Close()
+
+	b, err := readBundle(root)
+	if err != nil {
+		return Manifest{}, err
+	}
+	if s.Reserved[b.manifest.ID] {
+		return Manifest{}, fmt.Errorf("provider ID %q is reserved", b.manifest.ID)
+	}
+	if err := os.MkdirAll(s.Dir, 0o700); err != nil {
+		return Manifest{}, err
+	}
+	stage, err := os.MkdirTemp(s.Dir, ".install-")
+	if err != nil {
+		return Manifest{}, err
+	}
+	defer os.RemoveAll(stage)
+	files := map[string][]byte{"manifest.json": b.metadata, b.manifest.EntryPoint: b.script}
+	if b.readme != nil {
+		files["README.md"] = b.readme
+	}
+	for name, data := range files {
+		if err := os.WriteFile(filepath.Join(stage, name), data, 0o600); err != nil {
+			return Manifest{}, err
+		}
+	}
+	destination := filepath.Join(s.Dir, b.manifest.ID)
+	if _, err := os.Lstat(destination); err == nil {
+		return Manifest{}, fmt.Errorf("provider %q is already installed", b.manifest.ID)
+	} else if !errors.Is(err, fs.ErrNotExist) {
+		return Manifest{}, err
+	}
+	// A concurrent install publishes a nonempty directory, which cannot be replaced.
+	if err := os.Rename(stage, destination); err != nil {
+		return Manifest{}, fmt.Errorf("install provider %q: %w", b.manifest.ID, err)
+	}
+	return b.manifest, nil
+}
+
+func (s Store) IDs() ([]string, error) {
+	entries, err := os.ReadDir(s.Dir)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	var ids []string
+	for _, entry := range entries {
+		if validID(entry.Name()) {
+			ids = append(ids, entry.Name())
+		}
+	}
+	return ids, nil
+}
+
+func (s Store) open(id string) (*os.Root, error) {
+	if !validID(id) || s.Reserved[id] {
+		return nil, fmt.Errorf("invalid installed provider ID %q", id)
+	}
+	root, err := os.OpenRoot(s.Dir)
+	if err != nil {
+		return nil, err
+	}
+	defer root.Close()
+	stat, err := root.Lstat(id)
+	if err != nil {
+		return nil, err
+	}
+	if !stat.IsDir() {
+		return nil, fmt.Errorf("provider %q must be a directory", id)
+	}
+	return root.OpenRoot(id)
+}
+
+func loadInstalled(root *os.Root, id string) (bundle, error) {
+	b, err := readBundle(root)
+	if err == nil && b.manifest.ID != id {
+		err = fmt.Errorf("manifest ID %q does not match installed ID %q", b.manifest.ID, id)
+	}
+	return b, err
+}
+
+func (s Store) Info(id string) (Installed, error) {
+	root, err := s.open(id)
+	if err != nil {
+		return Installed{}, err
+	}
+	defer root.Close()
+	b, err := loadInstalled(root, id)
+	if err != nil {
+		return Installed{}, err
+	}
+	stamp, err := readRegular(root, approvalFile, 128)
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return Installed{}, err
+	}
+	return Installed{Manifest: b.manifest, Approved: string(stamp) == b.fingerprint()}, nil
+}
+
+func (s Store) Approve(id string) error {
+	root, err := s.open(id)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	b, err := loadInstalled(root, id)
+	if err != nil {
+		return err
+	}
+	// Put the digest in the filename's content to bind approval to both code and permissions.
+	if err := root.Remove(approvalFile); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		return err
+	}
+	file, err := root.OpenFile(approvalFile, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	if err != nil {
+		return err
+	}
+	_, err = file.WriteString(b.fingerprint())
+	return errors.Join(err, file.Close())
+}
+
+func (s Store) Disable(id string) error {
+	root, err := s.open(id)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	err = root.Remove(approvalFile)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	}
+	return err
+}
+
+func (s Store) Remove(id string) error {
+	if !validID(id) || s.Reserved[id] {
+		return fmt.Errorf("invalid installed provider ID %q", id)
+	}
+	root, err := os.OpenRoot(s.Dir)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	if _, err := root.Lstat(id); err != nil {
+		return err
+	}
+	return root.RemoveAll(id)
+}

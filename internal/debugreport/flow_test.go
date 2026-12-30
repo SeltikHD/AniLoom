@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/diag"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/version"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/diag"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/version"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -143,7 +143,7 @@ func TestRunReportMeta(t *testing.T) {
 // ---- Report ------------------------------------------------------------------
 
 func TestReportCarriesEverySection(t *testing.T) {
-	t.Setenv("GOANIME_CFSOLVE_BIN", "/nonexistent/challenge")
+	t.Setenv("ANILOOM_CFSOLVE_BIN", "/nonexistent/challenge")
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()
 	text := Report(ctx)
@@ -190,14 +190,14 @@ func pathsFailures(impl func(string, func(string) (uint64, bool), func() (string
 		f = append(f, "title "+all.Title)
 	}
 	check("all", rowsOf(all), []string{
-		"Logs=/logs", "Free space=2.5 GiB where the logs are written", "Config=" + j("/cfg", "goanime"), "Cache=" + j("/cache", "goanime"),
+		"Logs=/logs", "Free space=2.5 GiB where the logs are written", "Config=" + j("/cfg", "aniloom"), "Cache=" + j("/cache", "aniloom"),
 	})
 	check("no free space", rowsOf(impl("/logs", noFree, okDir("/cfg"), okDir("/cache"))),
-		[]string{"Logs=/logs", "Config=" + j("/cfg", "goanime"), "Cache=" + j("/cache", "goanime")})
+		[]string{"Logs=/logs", "Config=" + j("/cfg", "aniloom"), "Cache=" + j("/cache", "aniloom")})
 	check("no config", rowsOf(impl("/logs", noFree, badDir(), okDir("/cache"))),
-		[]string{"Logs=/logs", "Cache=" + j("/cache", "goanime")})
+		[]string{"Logs=/logs", "Cache=" + j("/cache", "aniloom")})
 	check("no cache", rowsOf(impl("/logs", noFree, okDir("/cfg"), badDir())),
-		[]string{"Logs=/logs", "Config=" + j("/cfg", "goanime")})
+		[]string{"Logs=/logs", "Config=" + j("/cfg", "aniloom")})
 	check("only logs", rowsOf(impl("/l", noFree, badDir(), badDir())), []string{"Logs=/l"})
 	check("rounding", rowsOf(impl("/l", freeGiB(0.04), badDir(), badDir())), []string{"Logs=/l", "Free space=0.0 GiB where the logs are written"})
 	return f
@@ -237,10 +237,10 @@ func TestPathsSectionFromMeta(t *testing.T) {
 		"errors still printed": func(l string, f func(string) (uint64, bool), _, _ func() (string, error)) diag.Section {
 			return pathsSectionFrom(l, f, okDir(""), okDir(""))
 		},
-		"no goanime subfolder": func(l string, f func(string) (uint64, bool), c, k func() (string, error)) diag.Section {
+		"no aniloom subfolder": func(l string, f func(string) (uint64, bool), c, k func() (string, error)) diag.Section {
 			s := pathsSectionFrom(l, f, c, k)
 			for i := range s.Rows {
-				s.Rows[i].Value = strings.ReplaceAll(s.Rows[i].Value, "goanime", "")
+				s.Rows[i].Value = strings.ReplaceAll(s.Rows[i].Value, "aniloom", "")
 			}
 			return s
 		},
@@ -296,7 +296,7 @@ func TestProviderProbes(t *testing.T) {
 	assert.Empty(t, providerProbeFailures(providerProbes))
 
 	t.Run("a kill-switched source is not probed", func(t *testing.T) {
-		t.Setenv("GOANIME_DISABLED_SOURCES", "ProbeA")
+		t.Setenv("ANILOOM_DISABLED_SOURCES", "ProbeA")
 		got := probeNames(providerProbes([]source.Descriptor{
 			{Kind: "ProbeA", ProbeURL: "https://a.test"}, {Kind: "ProbeB", ProbeURL: "https://b.test"},
 		}))
@@ -304,7 +304,7 @@ func TestProviderProbes(t *testing.T) {
 	})
 
 	t.Run("an opted-in source is probed", func(t *testing.T) {
-		t.Setenv("GOANIME_ENABLED_SOURCES", "OptIn")
+		t.Setenv("ANILOOM_ENABLED_SOURCES", "OptIn")
 		got := probeNames(providerProbes([]source.Descriptor{{Kind: "OptIn", ProbeURL: "https://optin.test", DefaultDisabled: true}}))
 		assert.Equal(t, []string{"OptIn@https://optin.test"}, got)
 	})

@@ -29,7 +29,7 @@ type Section struct {
 // Report is everything collected, ready to print.
 type Report struct{ Sections []Section }
 
-// Tool is an external program GoAnime depends on.
+// Tool is an external program AniLoom depends on.
 type Tool struct {
 	Name        string
 	VersionArgs []string // e.g. {"--version"}
@@ -175,7 +175,7 @@ func environment(o Options) Section {
 	s := Section{Title: "Environment"}
 	for _, kv := range o.Environ() {
 		k, v, ok := strings.Cut(kv, "=")
-		if ok && strings.HasPrefix(k, "GOANIME_") {
+		if ok && strings.HasPrefix(k, "ANILOOM_") {
 			s.Rows = append(s.Rows, Row{k, Redact(v)})
 		}
 	}
@@ -186,7 +186,7 @@ func environment(o Options) Section {
 		}
 	}
 	if len(s.Rows) == 0 {
-		s.Rows = append(s.Rows, Row{"GOANIME_*", "none set"})
+		s.Rows = append(s.Rows, Row{"ANILOOM_*", "none set"})
 	}
 	return s
 }

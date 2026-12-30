@@ -21,7 +21,7 @@ var downloadMutations = []downloadMutation{
 	{"forget-picker-position", "internal/tui/download_folders.go", "m.locations, m.rows, m.cursor = false, m.folderList, m.folderCursor", "m.locations, m.rows, m.cursor = false, m.folderList, 0", "TestDownloadsExploreWithArrows"},
 	{"unmounted-drive", "internal/util/downloads.go", "if DownloadLibrary != nil {", "if false {", "TestLibraryDisconnectedVolume"},
 	{"wrong-volume", "internal/player/player.go", "lib.MediaDir(filepath.Dir(cleaned))", "lib.Resolve(filepath.Dir(cleaned))", "TestLibrarySelectedDriveBoundary"},
-	{"cli-ignores-save-error", "cmd/goanime/main.go", "fail(commandErr)", "_ = commandErr", "TestLibraryStartupCascade"},
+	{"cli-ignores-save-error", "cmd/aniloom/main.go", "fail(commandErr)", "_ = commandErr", "TestLibraryStartupCascade"},
 	{"batch-loses-base", "internal/downloader/downloader.go", "filepath.Join(baseDir, safeAnimeName)", "filepath.Join(filepath.Dir(baseDir), safeAnimeName)", "TestLibraryFallbackDestination"},
 	{"override-loses", "internal/downloads/library.go", "return l.Override", "return l.Standard", "TestSavedAndTemporaryDestinations"},
 	{"forget-setting", "internal/downloads/library.go", "Encode(path)", "Encode(\"\")", "TestSavedAndTemporaryDestinations"},

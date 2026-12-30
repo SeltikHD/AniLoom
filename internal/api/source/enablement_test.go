@@ -3,15 +3,15 @@ package source
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 // Env var names honored by util.SourceDisabled / util.SourceForceEnabled.
 const (
-	disabledSourcesEnvForTest = "GOANIME_DISABLED_SOURCES"
-	enabledSourcesEnvForTest  = "GOANIME_ENABLED_SOURCES"
+	disabledSourcesEnvForTest = "ANILOOM_DISABLED_SOURCES"
+	enabledSourcesEnvForTest  = "ANILOOM_ENABLED_SOURCES"
 )
 
 func TestIsEnabled(t *testing.T) {
@@ -66,7 +66,7 @@ func TestIsSearchEnabled(t *testing.T) {
 		assert.False(t, IsSearchEnabled(d), "it must not cost a search nobody asked for")
 
 		t.Setenv(enabledSourcesEnvForTest, "Experimental")
-		assert.True(t, IsSearchEnabled(d), "opting in via GOANIME_ENABLED_SOURCES brings it back")
+		assert.True(t, IsSearchEnabled(d), "opting in via ANILOOM_ENABLED_SOURCES brings it back")
 	})
 
 	t.Run("the kill-switch beats the opt-in", func(t *testing.T) {

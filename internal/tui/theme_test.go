@@ -20,7 +20,7 @@ func TestNewTheme(t *testing.T) {
 	require.NotNil(t, light.Primary.GetForeground())
 	assert.NotEqual(t, dark.Primary.GetForeground(), light.Primary.GetForeground())
 	assert.True(t, dark.Header.GetBold())
-	assert.Contains(t, dark.Header.Render("GOANIME"), "GOANIME")
+	assert.Contains(t, dark.Header.Render("ANILOOM"), "ANILOOM")
 	assert.True(t, dark.Selected.GetBold())
 	assert.True(t, dark.FilterMatch.GetUnderline())
 	assert.True(t, dark.PanelValue.GetBold())
@@ -39,7 +39,7 @@ func TestNewTheme(t *testing.T) {
 	} {
 		assert.Equal(t, dark.Panel.GetBackground(), style.GetBackground(), name)
 	}
-	// The same for the crimson cursor row.
+	// The same for the filled cursor row.
 	for name, style := range map[string]lipgloss.Style{
 		"SelectedMuted": dark.SelectedMuted, "SelectedFaint": dark.SelectedFaint,
 	} {

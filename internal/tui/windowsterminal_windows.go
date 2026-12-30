@@ -22,7 +22,7 @@ var procGetConsoleProcessList = modkernel32.NewProc("GetConsoleProcessList")
 
 // RelaunchInWindowsTerminal hands a standalone launch to Windows Terminal.
 //
-// A double-click, a Start menu shortcut or the installer's "Launch GoAnime"
+// A double-click, a Start menu shortcut or the installer's "Launch AniLoom"
 // checkbox starts the executable in conhost, which has no font fallback and
 // limited VT support; the TUI then degrades to ASCII. When that is the only
 // process on the console, this starts `wt.exe` with the same executable,
@@ -31,7 +31,7 @@ var procGetConsoleProcessList = modkernel32.NewProc("GetConsoleProcessList")
 //
 // The relaunch never happens from a shell or another ConPTY host: the user
 // already picked a terminal there. It also never happens without a terminal
-// (pipes, CI, scripts), and GOANIME_TERMINAL=conhost opts out.
+// (pipes, CI, scripts), and ANILOOM_TERMINAL=conhost opts out.
 func RelaunchInWindowsTerminal() bool {
 	if !windowsTerminalLaunch(runtime.GOOS, os.Environ(), interactiveTerminal(), classicConsole(), soleConsoleProcess()) {
 		return false
@@ -71,7 +71,7 @@ func startWindowsTerminal(wt, exe, cwd string, args []string) bool {
 	// the app's own install directory, and the executable and arguments are
 	// the ones this process already received.
 	cmd := exec.Command(wt, windowsTerminalArgs(exe, cwd, args)...)
-	cmd.Env = append(os.Environ(), "GOANIME_WT_RELAUNCH=1")
+	cmd.Env = append(os.Environ(), "ANILOOM_WT_RELAUNCH=1")
 	if err := cmd.Start(); err != nil {
 		return false
 	}
@@ -89,8 +89,8 @@ func interactiveTerminal() bool {
 	return fd <= math.MaxInt && term.IsTerminal(int(fd))
 }
 
-// soleConsoleProcess reports whether GoAnime is the only process attached to
-// this console. A shell keeps the console alive, so a `goanime` typed in cmd
+// soleConsoleProcess reports whether AniLoom is the only process attached to
+// this console. A shell keeps the console alive, so a `aniloom` typed in cmd
 // or PowerShell is not standalone and must stay exactly where it was typed.
 func soleConsoleProcess() bool {
 	var pids [2]uint32
@@ -162,7 +162,7 @@ func waitForWindowsTerminal(timeout time.Duration) (string, bool) {
 // download does not look like a frozen console. Any failure returns false and
 // the caller falls back to a portable copy.
 func installWindowsTerminal(winget string) bool {
-	fmt.Fprintln(os.Stderr, "GoAnime: installing Windows Terminal with winget...")
+	fmt.Fprintln(os.Stderr, "AniLoom: installing Windows Terminal with winget...")
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Minute)
 	defer cancel()
 	// #nosec G204 -- winget is resolved from PATH or the fixed WindowsApps
@@ -179,7 +179,7 @@ func installWindowsTerminal(winget string) bool {
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
-		fmt.Fprintf(os.Stderr, "GoAnime: winget could not install Windows Terminal: %v\n", err)
+		fmt.Fprintf(os.Stderr, "AniLoom: winget could not install Windows Terminal: %v\n", err)
 		return false
 	}
 	return true

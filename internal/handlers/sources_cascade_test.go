@@ -4,10 +4,10 @@ import (
 	"os"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -34,7 +34,7 @@ func rowFor(t *testing.T, rows []tui.SourceRow, id string) tui.SourceRow {
 	return tui.SourceRow{}
 }
 
-// restart is what quitting and launching GoAnime does to the saved choices:
+// restart is what quitting and launching AniLoom does to the saved choices:
 // memory is wiped and the file is read again.
 func restart(t *testing.T, file string) {
 	t.Helper()
@@ -95,7 +95,7 @@ func TestSourcesChoiceCascade(t *testing.T) {
 			assert.Equal(t, []source.SourceKind{source.AnimeFire, source.Goyabu}, searching())
 		}},
 		{"8 the environment outranks the saved choices", func(t *testing.T) {
-			t.Setenv("GOANIME_DISABLED_SOURCES", "Goyabu")
+			t.Setenv("ANILOOM_DISABLED_SOURCES", "Goyabu")
 			assert.Equal(t, []source.SourceKind{source.AnimeFire}, searching())
 			assert.True(t, rowFor(t, opts.Sources(), "Goyabu").Locked, "the screen says it is not the user's to flip")
 		}},

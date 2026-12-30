@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
+	"aniloom.local/aniloom/internal/tui"
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
 )
 
 // Update handles updates to the Bubble Tea model.
@@ -114,7 +114,7 @@ func (m *model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	}
 }
 
-// View renders the download in the GoAnime theme (tui.RenderTransfer): the
+// View renders the download in the AniLoom theme (tui.RenderTransfer): the
 // show and episode, the bar, how much is in and how fast, one row per
 // episode of a batch, and the latest status.
 //

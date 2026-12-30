@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Issue #247: GOANIME_DOWNLOAD_DIR is the default folder, over the saved one
+// Issue #247: ANILOOM_DOWNLOAD_DIR is the default folder, over the saved one
 // and under -o.
 func TestEnvDir(t *testing.T) {
 	home := t.TempDir()

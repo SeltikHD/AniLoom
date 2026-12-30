@@ -9,18 +9,18 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/cfsolver"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/scraper/cfsolver"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestLivePobreflixPlayerThroughCfsolve clears the real player gate for Todo
 // Poderoso (TMDB 310) with cfsolve and resolves the dubbed proxy URL. It skips
-// when cfsolve is not installed (GOANIME_CFSOLVE_BIN / PATH).
+// when cfsolve is not installed (ANILOOM_CFSOLVE_BIN / PATH).
 func TestLivePobreflixPlayerThroughCfsolve(t *testing.T) {
 	if !cfsolver.Register() {
-		t.Skip("cfsolve is not installed; set GOANIME_CFSOLVE_BIN")
+		t.Skip("cfsolve is not installed; set ANILOOM_CFSOLVE_BIN")
 	}
 	t.Cleanup(func() { netx.RegisterChallengeSolver(nil) })
 	util.InitLogger()

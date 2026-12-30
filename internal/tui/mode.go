@@ -8,18 +8,18 @@ import (
 	"charm.land/lipgloss/v2"
 	"golang.org/x/term"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
-// Display mode and theme resolution for GoAnime's TUI.
+// Display mode and theme resolution for AniLoom's TUI.
 //
 // The design (telas 8 e 9) requires two behaviors:
 //
-//  1. Light terminals: GoAnime asks the terminal for its background color once,
+//  1. Light terminals: AniLoom asks the terminal for its background color once,
 //     before the first RunClean, and keeps the answer for the whole process.
-//     GOANIME_THEME=light|dark wins when the terminal does not answer.
+//     ANILOOM_THEME=light|dark wins when the terminal does not answer.
 //  2. Plain mode: NO_COLOR, TERM=dumb, a locale without UTF-8, or --plain /
-//     GOANIME_PLAIN turn the TUI into plain text: the cursor is ">" with
+//     ANILOOM_PLAIN turn the TUI into plain text: the cursor is ">" with
 //     reverse video instead of color, Japanese glosses are hidden (they render
 //     as boxes without a CJK font and confuse screen readers), the braille
 //     halftone is dropped, and status marks become x ~ *.
@@ -44,7 +44,7 @@ func SetPlain(plain bool) {
 }
 
 // ResolvePlain reports whether env asks for the plain interface: NO_COLOR,
-// TERM=dumb, a non-UTF-8 locale, or GOANIME_PLAIN=1/true.
+// TERM=dumb, a non-UTF-8 locale, or ANILOOM_PLAIN=1/true.
 func ResolvePlain(env []string) bool {
 	get := func(key string) (string, bool) {
 		prefix := key + "="
@@ -61,7 +61,7 @@ func ResolvePlain(env []string) bool {
 	if termVal, ok := get("TERM"); ok && strings.EqualFold(strings.TrimSpace(termVal), "dumb") {
 		return true
 	}
-	if value, ok := get("GOANIME_PLAIN"); ok && parseBool(value) {
+	if value, ok := get("ANILOOM_PLAIN"); ok && parseBool(value) {
 		return true
 	}
 	return resolveNonUTF8Locale(env)
@@ -123,7 +123,7 @@ func Plain() bool {
 }
 
 // themeOverride forces the dark (true) or light (false) theme, set by
-// GOANIME_THEME=dark|light. Empty/nil means "ask the terminal".
+// ANILOOM_THEME=dark|light. Empty/nil means "ask the terminal".
 var (
 	themeOverride *bool
 	themeMu       sync.RWMutex
@@ -140,14 +140,14 @@ func SetThemeIsDark(isDark bool) {
 	themeOverride = &isDark
 }
 
-// ResolveIsDark maps GOANIME_THEME to a theme. It returns explicit=false when
+// ResolveIsDark maps ANILOOM_THEME to a theme. It returns explicit=false when
 // the terminal should be asked (empty or "auto").
 func ResolveIsDark(env []string) (isDark, explicit bool) {
 	for _, item := range env {
-		if !strings.HasPrefix(item, "GOANIME_THEME=") {
+		if !strings.HasPrefix(item, "ANILOOM_THEME=") {
 			continue
 		}
-		switch strings.ToLower(strings.TrimSpace(strings.TrimPrefix(item, "GOANIME_THEME="))) {
+		switch strings.ToLower(strings.TrimSpace(strings.TrimPrefix(item, "ANILOOM_THEME="))) {
 		case "light":
 			return false, true
 		case "dark":

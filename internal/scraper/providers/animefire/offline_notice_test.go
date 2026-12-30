@@ -5,13 +5,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 // Issue #229: Wind Breaker is listed with 25 episodes and not one has a file.
-// GoAnime knew (the first and middle episodes are both offline) and said so,
+// AniLoom knew (the first and middle episodes are both offline) and said so,
 // but the warning was printed before the episode list opened and the list
 // covered it. The warning now travels to the list as a notice.
 

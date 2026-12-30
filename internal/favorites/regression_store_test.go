@@ -284,7 +284,7 @@ func TestRegressionStoreErrorTexts(t *testing.T) {
 	t.Parallel()
 
 	assert.Equal(t, "favorites: no data directory", errNoPath.Error())
-	assert.Equal(t, "favorites: favorites.json was written by a newer GoAnime; update to change it", ErrNewerFile.Error())
+	assert.Equal(t, "favorites: favorites.json was written by a newer AniLoom; update to change it", ErrNewerFile.Error())
 
 	t.Run("no data directory on every call", func(t *testing.T) {
 		t.Parallel()
@@ -320,7 +320,7 @@ func TestRegressionStoreErrorTexts(t *testing.T) {
 		s, path := regStore(t)
 		newer := `{"version":2,"entries":[{"key":"future","title":"Future","added_at":"2024-01-01T00:00:00Z","new_field":1}]}`
 		regWrite(t, path, newer)
-		want := "favorites: favorites.json was written by a newer GoAnime; update to change it"
+		want := "favorites: favorites.json was written by a newer AniLoom; update to change it"
 
 		_, err := s.List()
 		assert.ErrorIs(t, err, ErrNewerFile)

@@ -8,15 +8,15 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/plutotv"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Pluto TV is a movie/TV catalog read through its own JSON services (see the
-// plutotv package). What the api layer adds is the shape the rest of GoAnime
+// plutotv package). What the api layer adds is the shape the rest of AniLoom
 // expects: a movie is one episode, and a series lists its seasons and asks
 // which to open (the shared season picker).
 

@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
 // atFrame draws with the clock at n and puts it back.
@@ -304,7 +304,7 @@ func bootViolations(draw func(*Theme, int, int, int) []string, theme *Theme) []s
 	if strings.Contains(early, magiNames[0]) || !strings.Contains(late, magiNames[2]) {
 		out = append(out, "the MAGI do not come on line in turn")
 	}
-	if !strings.Contains(late, "GOANIME") || !strings.ContainsRune(late, '│') {
+	if !strings.Contains(late, "ANILOOM") || !strings.ContainsRune(late, '│') {
 		out = append(out, "no title or no field")
 	}
 	return out
@@ -377,7 +377,7 @@ func openingViolations(build func(tea.Model, func() bool) tea.Model) []string {
 func TestOtherThemesOpenWithAWipeAndThenStop(t *testing.T) {
 	useThemeFS(t, themes.NewMemFS())
 	SetThemeIsDark(true)
-	for _, name := range []string{"goanime", "nord", "dracula"} {
+	for _, name := range []string{"aniloom", "nord", "dracula"} {
 		require.NoError(t, SetActiveTheme(name))
 		assert.Empty(t, openingViolations(func(in tea.Model, motion func() bool) tea.Model { return newAnimated(in, motion) }), name)
 	}

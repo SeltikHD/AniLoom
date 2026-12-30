@@ -12,7 +12,7 @@ import (
 )
 
 func TestPortugueseSearchHomeUsesTheSameShortcutsAndScope(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	for _, plain := range []bool{false, true} {
 		regPin(t, plain)
 		m := homeWithSources(newFakeSources())
@@ -27,7 +27,7 @@ func TestPortugueseSearchHomeUsesTheSameShortcutsAndScope(t *testing.T) {
 		assert.Contains(t, view(), "NESTA TELA")
 		assert.Contains(t, view(), "escolher fontes")
 		regPress(m, "esc", "ctrl+s")
-		assert.Contains(t, view(), "Escolha onde o GoAnime busca")
+		assert.Contains(t, view(), "Escolha onde o AniLoom busca")
 		regPress(m, "esc", "tab", "type:a")
 		assert.Equal(t, "buscar", hintsByKey(m)["enter"].Desc)
 		require.True(t, regPress(m, "enter"))
@@ -36,17 +36,17 @@ func TestPortugueseSearchHomeUsesTheSameShortcutsAndScope(t *testing.T) {
 }
 
 func TestUnsupportedInterfaceLanguageUsesEnglish(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "fr-FR")
+	t.Setenv("ANILOOM_LANG", "fr-FR")
 	m := newSearchHomeModel(SearchHomeOptions{})
 	assert.Contains(t, m.input.Placeholder, "Type at least 2 characters")
 }
 
 func TestLanguageMenuAppliesAndSavesWithoutChangingTheQuery(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "en")
+	t.Setenv("ANILOOM_LANG", "en")
 	previous := selectedLanguage.Swap(0)
 	t.Cleanup(func() { selectedLanguage.Store(previous) })
 	regPin(t, true)
-	path := filepath.Join(t.TempDir(), "goanime", "tui-language")
+	path := filepath.Join(t.TempDir(), "aniloom", "tui-language")
 	m := newSearchHomeModel(SearchHomeOptions{})
 	m.saveLanguage = func(lang interfaceLanguage) error { return writeInterfaceLanguage(path, lang) }
 	_, _ = m.Update(tea.WindowSizeMsg{Width: 52, Height: 16})
@@ -77,7 +77,7 @@ func TestLanguageMenuAppliesAndSavesWithoutChangingTheQuery(t *testing.T) {
 }
 
 func TestLanguageMenuReportsSaveFailure(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "en")
+	t.Setenv("ANILOOM_LANG", "en")
 	previous := selectedLanguage.Swap(0)
 	t.Cleanup(func() { selectedLanguage.Store(previous) })
 	m := newSearchHomeModel(SearchHomeOptions{})
@@ -88,10 +88,10 @@ func TestLanguageMenuReportsSaveFailure(t *testing.T) {
 }
 
 func TestPortugueseResultsKeepTitlesAndSourcesIntact(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	regPin(t, false)
 	m, favs := (regResScene{query: "Frieren"}).build(t, regSize{140, 40})
-	assert.Equal(t, "GoAnime - Resultados", m.View().WindowTitle)
+	assert.Equal(t, "AniLoom - Resultados", m.View().WindowTitle)
 	assert.Contains(t, regRenderRes(m), "RESULTADOS")
 	assert.Contains(t, regRenderRes(m), "6 versões")
 	assert.Contains(t, regRenderRes(m), "Frieren")
@@ -113,7 +113,7 @@ func TestPortugueseResultsKeepTitlesAndSourcesIntact(t *testing.T) {
 }
 
 func TestPortugueseResultListPickerPreservesCustomNames(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	regPin(t, true)
 	m := pkOpen(t, pkNewLists())
 	view := func() string { return pkScreen(m) }
@@ -127,7 +127,7 @@ func TestPortugueseResultListPickerPreservesCustomNames(t *testing.T) {
 }
 
 func TestPortuguesePickerFilterAndSubtitleScreen(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	regPin(t, true)
 	m := newPickerModel([]PickItem{{Label: "Akira"}, {Label: "Paprika"}}, PickOptions{Breadcrumb: "Playback > Next"})
 	m.entries.SetFilterText("zzzz")
@@ -149,7 +149,7 @@ func TestPortuguesePickerFilterAndSubtitleScreen(t *testing.T) {
 }
 
 func TestPortugueseSourceReasonsTransferAndForms(t *testing.T) {
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	assert.Equal(t, "temporariamente indisponível (HTTP 503)", SourceReasonText("is temporarily unavailable (HTTP 503)"))
 	assert.Equal(t, "desativada por padrão; indisponível: bloqueada pelo Cloudflare (docs/CFSOLVE.md)", SourceReasonText("off by default; unavailable: blocked by Cloudflare (docs/CFSOLVE.md)"))
 	assert.Contains(t, ansi.Strip(RenderTransfer(&Transfer{State: TransferDone}, 80)), "Concluído")

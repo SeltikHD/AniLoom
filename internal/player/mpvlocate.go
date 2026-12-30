@@ -100,33 +100,33 @@ func mpvCandidatesUnix(goos, home string) []string {
 }
 
 // mpvCandidatesWindows lists the places mpv is installed on Windows when it
-// is not on PATH (for instance right after the GoAnime installer, before the
-// PATH change reaches the session). execPath is goanime.exe's own path;
+// is not on PATH (for instance right after the AniLoom installer, before the
+// PATH change reaches the session). execPath is aniloom.exe's own path;
 // getenv reads the environment. Empty variables add nothing.
 func mpvCandidatesWindows(execPath string, getenv func(string) string) []string {
 	var paths []string
 	if execPath != "" {
 		dir := filepath.Dir(execPath)
 		paths = append(paths,
-			filepath.Join(dir, "bin", "mpv.exe"), // installed via the GoAnime installer
+			filepath.Join(dir, "bin", "mpv.exe"), // installed via the AniLoom installer
 			filepath.Join(dir, "mpv.exe"),        // portable installation
 		)
 	}
 	if pf := getenv("ProgramFiles"); pf != "" {
 		paths = append(paths,
-			filepath.Join(pf, "GoAnime", "bin", "mpv.exe"),
+			filepath.Join(pf, "AniLoom", "bin", "mpv.exe"),
 			filepath.Join(pf, "mpv", "mpv.exe"),
 			filepath.Join(pf, "mpv.net", "mpv.exe"),
 		)
 	}
 	if pf86 := getenv("ProgramFiles(x86)"); pf86 != "" {
 		paths = append(paths,
-			filepath.Join(pf86, "GoAnime", "bin", "mpv.exe"),
+			filepath.Join(pf86, "AniLoom", "bin", "mpv.exe"),
 			filepath.Join(pf86, "mpv", "mpv.exe"),
 		)
 	}
 	if la := getenv("LOCALAPPDATA"); la != "" {
-		paths = append(paths, filepath.Join(la, "Programs", "GoAnime", "bin", "mpv.exe"))
+		paths = append(paths, filepath.Join(la, "Programs", "AniLoom", "bin", "mpv.exe"))
 	}
 	if up := getenv("USERPROFILE"); up != "" {
 		paths = append(paths,

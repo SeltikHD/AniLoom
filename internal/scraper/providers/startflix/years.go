@@ -7,8 +7,8 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 // The search page names a release year only for some titles. StartFlix lists

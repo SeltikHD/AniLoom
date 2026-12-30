@@ -7,8 +7,8 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -42,15 +42,15 @@ func TestMovieFailureCascade(t *testing.T) {
 			name: "the panel carries it only on a browser-checked server",
 			err: fmt.Errorf("failed to get TopCine stream URL: %w",
 				api.Friendly(errors.New("1take.top floods the check"),
-					"TopCine plays this title only on 1take.top, 2take.top, which asks for a browser check GoAnime can't pass. Try searching it on another source.")),
+					"TopCine plays this title only on 1take.top, 2take.top, which asks for a browser check AniLoom can't pass. Try searching it on another source.")),
 			wantLead: "TopCine plays this title only on 1take.top, 2take.top",
 		},
 		{
 			name: "the other audio is refused before it plays",
 			err: fmt.Errorf("audio unavailable: %w",
 				api.Friendly(errors.New("swap refused"),
-					"No server GoAnime can play has this title Dublado right now, so the Legendado was not played in its place.")),
-			wantLead: "No server GoAnime can play has this title Dublado",
+					"No server AniLoom can play has this title Dublado right now, so the Legendado was not played in its place.")),
+			wantLead: "No server AniLoom can play has this title Dublado",
 		},
 		{
 			name:     "a raw error past all the rephrasing survives whole",

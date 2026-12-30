@@ -3,7 +3,7 @@ package source
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -98,7 +98,7 @@ func TestStateOf(t *testing.T) {
 		st := stateOf(plain)
 		assert.False(t, st.On)
 		assert.True(t, st.Locked)
-		assert.Contains(t, st.Note, "GOANIME_DISABLED_SOURCES")
+		assert.Contains(t, st.Note, "ANILOOM_DISABLED_SOURCES")
 	})
 
 	t.Run("an env opt-in over a saved off is explained", func(t *testing.T) {
@@ -107,7 +107,7 @@ func TestStateOf(t *testing.T) {
 		t.Setenv(enabledSourcesEnvForTest, "HiAnime")
 		st := stateOf(plain)
 		assert.True(t, st.On)
-		assert.Contains(t, st.Note, "GOANIME_ENABLED_SOURCES")
+		assert.Contains(t, st.Note, "ANILOOM_ENABLED_SOURCES")
 	})
 }
 

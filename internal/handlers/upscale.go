@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/upscaler"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/upscaler"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // HandleUpscaleRequest processes upscale requests

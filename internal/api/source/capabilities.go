@@ -3,8 +3,8 @@ package source
 import (
 	"context"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Optional capabilities (Model C, ARCHITECTURE.md §2).
@@ -67,7 +67,7 @@ func ActiveSources() []Source {
 			out = append(out, s)
 			continue
 		}
-		util.Debug("source not searched (off by default; opt in with GOANIME_ENABLED_SOURCES)",
+		util.Debug("source not searched (off by default; opt in with ANILOOM_ENABLED_SOURCES)",
 			"kind", s.Describe().Kind)
 	}
 	return out

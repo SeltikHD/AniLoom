@@ -20,11 +20,11 @@ import (
 	"strings"
 	"time"
 
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
 	"golang.org/x/net/publicsuffix"
 )
 
@@ -655,7 +655,7 @@ func (c *GoyabuClient) dumpEpisodePageDiagnostic(episodeURL string, body []byte,
 	util.Debug("Goyabu stream extraction failed — markers", keyvals...)
 
 	hash := sha256.Sum256([]byte(episodeURL))
-	dumpName := fmt.Sprintf("goanime_goyabu_%s_%d.html", hex.EncodeToString(hash[:6]), time.Now().Unix())
+	dumpName := fmt.Sprintf("aniloom_goyabu_%s_%d.html", hex.EncodeToString(hash[:6]), time.Now().Unix())
 	dumpPath := filepath.Join(os.TempDir(), dumpName)
 	if err := os.WriteFile(dumpPath, body, 0o600); err != nil {
 		util.Debug("Goyabu diagnostic dump failed", "error", err)

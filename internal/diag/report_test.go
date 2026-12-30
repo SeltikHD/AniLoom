@@ -37,7 +37,7 @@ func TestCollectCoversTheMachineTheTerminalAndTheEnvironment(t *testing.T) {
 	env := map[string]string{
 		"TERM": "xterm-256color", "COLORTERM": "truecolor", "TERM_PROGRAM": "WezTerm", "TERM_PROGRAM_VERSION": "2026",
 		"LANG": "pt_BR.UTF-8", "SHELL": "/bin/zsh", "HTTPS_PROXY": "http://alice:s3cret@10.0.0.1:8080",
-		"GOANIME_PLAIN": "1", "GOANIME_COOKIE_TOKEN": "https://x/?token=abc",
+		"ANILOOM_PLAIN": "1", "ANILOOM_COOKIE_TOKEN": "https://x/?token=abc",
 	}
 	r := Collect(t.Context(), Options{
 		Version: "2.0.0",
@@ -66,15 +66,15 @@ func TestCollectCoversTheMachineTheTerminalAndTheEnvironment(t *testing.T) {
 	assert.Equal(t, "/bin/zsh", value(tm, "Shell"))
 
 	en := section(t, r, "Environment")
-	assert.Equal(t, "1", value(en, "GOANIME_PLAIN"))
-	assert.Equal(t, "https://x/?token=[redacted]", value(en, "GOANIME_COOKIE_TOKEN"))
+	assert.Equal(t, "1", value(en, "ANILOOM_PLAIN"))
+	assert.Equal(t, "https://x/?token=[redacted]", value(en, "ANILOOM_COOKIE_TOKEN"))
 	assert.Equal(t, "http://[redacted]@10.0.0.1:8080", value(en, "HTTPS_PROXY"), "a proxy is shown, its password is not")
 }
 
 func TestReportTextNeverCarriesSecretsOrTheHomeDirectory(t *testing.T) {
 	home, _ := os.UserHomeDir()
 	r := Report{Sections: []Section{{Title: "Paths", Rows: []Row{
-		{"Logs", filepath.Join(home, ".local", "share", "goanime", "logs")},
+		{"Logs", filepath.Join(home, ".local", "share", "aniloom", "logs")},
 		{"Proxy", "http://bob:hunter2@proxy:3128"},
 	}}}}
 

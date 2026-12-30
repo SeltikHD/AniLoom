@@ -1,4 +1,4 @@
-module github.com/alvarorichard/Goanime/v2
+module aniloom.local/aniloom
 
 go 1.27.5
 

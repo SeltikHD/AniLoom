@@ -17,23 +17,23 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/updater"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/version"
+	"aniloom.local/aniloom/internal/updater"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/version"
 )
 
-// GoAnime does not make anyone build cfsolve. When no binary is installed it
+// AniLoom does not make anyone build cfsolve. When no binary is installed it
 // fetches the one built with its own release (the release workflow compiles
 // cfsolve's latest commit, embeds that commit's profile and attaches the
-// binary), so the binary and the profile embedded in this GoAnime always come
+// binary), so the binary and the profile embedded in this AniLoom always come
 // from the same commit. The download is
 // checked against the release's checksums-sha256.txt, whose minisign signature
-// must verify against the key embedded in GoAnime, the same trust the updater
+// must verify against the key embedded in AniLoom, the same trust the updater
 // applies. Every failure is silent to the user: Goyabu simply stays out of the
 // search, as it does without the tool.
 
 const (
-	envAutoDownload = "GOANIME_CFSOLVE_AUTODOWNLOAD" // "0" turns the download off
+	envAutoDownload = "ANILOOM_CFSOLVE_AUTODOWNLOAD" // "0" turns the download off
 	releasesBase    = "https://github.com/alvarorichard/GoAnime/releases/download"
 	sumsName        = "checksums-sha256.txt" // the signed manifest every release publishes
 	sigSuffix       = ".minisig"
@@ -48,7 +48,7 @@ const (
 // ("dev", a commit hash, "") has no release to download from.
 var releaseVersion = regexp.MustCompile(`^\d+\.\d+(\.\d+)?(-[0-9A-Za-z.]+)?$`)
 
-// releaseTag names the GoAnime release for ver, or false for a build that
+// releaseTag names the AniLoom release for ver, or false for a build that
 // is not a release.
 func releaseTag(ver string) (string, bool) {
 	v := strings.TrimPrefix(ver, "v")
@@ -112,7 +112,7 @@ func DefaultInstaller() (*Installer, bool) {
 		BaseURL: releasesBase,
 		Tag:     tag,
 		Asset:   asset,
-		Dir:     filepath.Join(cfg, "goanime", "cfsolve"),
+		Dir:     filepath.Join(cfg, "aniloom", "cfsolve"),
 		Client:  &http.Client{Timeout: 10 * time.Minute},
 		Now:     time.Now,
 		Verify:  updater.VerifyTrusted,
@@ -249,7 +249,7 @@ func (in *Installer) fetch(ctx context.Context) (string, error) {
 	return final, nil
 }
 
-// AutoDownloadEnabled reports whether GoAnime may fetch cfsolve by itself.
+// AutoDownloadEnabled reports whether AniLoom may fetch cfsolve by itself.
 func AutoDownloadEnabled() bool { return os.Getenv(envAutoDownload) != "0" }
 
 // InstallInBackground installs the pinned cfsolve when none is present and

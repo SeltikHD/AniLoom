@@ -16,15 +16,15 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 )
 
 const (
 	// DefaultBase is the catalog host. The site also answers on mirrors
 	// (startflix.live and startflix.vip are linked from every page), so
-	// GOANIME_STARTFLIX_URL can repoint it without waiting for a release.
+	// ANILOOM_STARTFLIX_URL can repoint it without waiting for a release.
 	DefaultBase = "https://www.startflix.biz"
 
 	// userAgent describes a current Chrome, matching the TLS fingerprint
@@ -52,7 +52,7 @@ type Client struct {
 
 // NewClient builds a client. It performs no network I/O.
 func NewClient() *Client {
-	base := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_STARTFLIX_URL")), "/")
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_STARTFLIX_URL")), "/")
 	if base == "" {
 		base = DefaultBase
 	}
@@ -225,11 +225,11 @@ func (c *Client) Panel(ctx context.Context, pageURL string) (Panel, error) {
 }
 
 // DefaultPanelBase is the video panel StartFlix's title pages embed (checked
-// 2026-10-09). GOANIME_STARTFLIX_PANEL_URL repoints it.
+// 2026-10-09). ANILOOM_STARTFLIX_PANEL_URL repoints it.
 const DefaultPanelBase = "https://www.painel-aso.sbs"
 
 func panelBase() string {
-	if base := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_STARTFLIX_PANEL_URL")), "/"); base != "" {
+	if base := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_STARTFLIX_PANEL_URL")), "/"); base != "" {
 		return base
 	}
 	return DefaultPanelBase
@@ -466,7 +466,7 @@ func (c *Client) resolveStreamFor(ctx context.Context, players []Player, want Au
 		return nil, err
 	}
 	// Generic fallback: yt-dlp extracts direct media URLs from file hosts
-	// GoAnime has no dedicated resolver for. It only runs when the dedicated
+	// AniLoom has no dedicated resolver for. It only runs when the dedicated
 	// resolvers found nothing — a title offered solely on such hosts
 	// otherwise fails unconditionally. Dead hosts (DNS fail) just miss and
 	// the original error below still names them.

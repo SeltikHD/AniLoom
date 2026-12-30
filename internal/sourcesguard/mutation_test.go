@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/util/jsonx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -74,7 +74,7 @@ var sourcesMutants = []mutant{
 		kills: map[string][]string{utilPkg: {"TestPersistSourcePrefRollsBackOnFailure"}},
 	},
 	{
-		name:  "a file from a newer GoAnime is read anyway",
+		name:  "a file from a newer AniLoom is read anyway",
 		edits: []codeEdit{{prefsFile, "if doc.Version > sourcePrefsVersion {", "if false && doc.Version > sourcePrefsVersion {"}},
 		kills: map[string][]string{utilPkg: {"TestLoadSourcePrefsRejectsBadFilesWithoutTouchingChoices"}},
 	},
@@ -200,7 +200,7 @@ var sourcesMutants = []mutant{
 	},
 	{
 		name:  "the instruction line overflows a narrow terminal",
-		edits: []codeEdit{{screenFile, "theme.Muted.Render(ansi.Truncate(uiText(\"Choose where GoAnime searches. Changes are saved as you make them.\", \"Escolha onde o GoAnime busca. As mudanças são salvas na hora.\"), width, \"…\")),", "theme.Muted.Render(uiText(\"Choose where GoAnime searches. Changes are saved as you make them.\", \"Escolha onde o GoAnime busca. As mudanças são salvas na hora.\")),"}},
+		edits: []codeEdit{{screenFile, "theme.Muted.Render(ansi.Truncate(uiText(\"Choose where AniLoom searches. Changes are saved as you make them.\", \"Escolha onde o AniLoom busca. As mudanças são salvas na hora.\"), width, \"…\")),", "theme.Muted.Render(uiText(\"Choose where AniLoom searches. Changes are saved as you make them.\", \"Escolha onde o AniLoom busca. As mudanças são salvas na hora.\")),"}},
 		kills: map[string][]string{tuiPkg: {"TestSourcesPanelViewFitsNarrowTerminals", "TestSearchHomeSourcesSurviveResize"}},
 	},
 	{

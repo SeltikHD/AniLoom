@@ -15,14 +15,14 @@ import (
 // SSH, in a Windows console or in a multiplexer. Every colored theme opens its
 // screens with a wipe and has the loading screen; the Evangelion themes also
 // keep the clock running for the countdown, the bar's glint and the boot
-// sequence. Plain mode and GOANIME_NO_ANIMATION keep everything still.
+// sequence. Plain mode and ANILOOM_NO_ANIMATION keep everything still.
 
 // animInterval is one frame. About eight a second reads as motion and costs a
 // slow link very little: only the cells that changed are sent.
 const animInterval = time.Second / 8
 
 // NoAnimationEnv turns the motion off when set to anything but "" or "0".
-const NoAnimationEnv = "GOANIME_NO_ANIMATION"
+const NoAnimationEnv = "ANILOOM_NO_ANIMATION"
 
 var (
 	// animFrame is the frame being drawn. Zero is the still picture, which is
@@ -35,7 +35,7 @@ var (
 func frameNo() int { return int(animFrame.Load()) }
 
 // animationsOn reports whether the interface moves: any colored theme does,
-// unless GOANIME_NO_ANIMATION is set.
+// unless ANILOOM_NO_ANIMATION is set.
 func animationsOn() bool {
 	if v := os.Getenv(NoAnimationEnv); v != "" && v != "0" {
 		return false

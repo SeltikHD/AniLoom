@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/player"
+	"aniloom.local/aniloom/internal/player"
 	"github.com/stretchr/testify/assert"
 )
 

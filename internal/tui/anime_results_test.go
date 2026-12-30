@@ -6,10 +6,10 @@ import (
 	"testing"
 	"unicode"
 
+	"aniloom.local/aniloom/internal/models"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -400,9 +400,9 @@ func TestAnimeResultsModelView(t *testing.T) {
 			view := model.View()
 
 			assert.True(t, view.AltScreen)
-			assert.Equal(t, "GoAnime - Results", view.WindowTitle)
+			assert.Equal(t, "AniLoom - Results", view.WindowTitle)
 			if tt.width >= 9 {
-				assert.Contains(t, view.Content, "GOANIME")
+				assert.Contains(t, view.Content, "ANILOOM")
 			}
 			assert.Equal(t, tt.wantDetails, strings.Contains(ansi.Strip(view.Content), "DETAILS"))
 			assert.LessOrEqual(t, lipgloss.Width(view.Content), tt.width)

@@ -142,7 +142,7 @@ func TestDownloadFunctionsAreFullyCovered(t *testing.T) {
 		t.Skip("runs the package suites under coverage in the mutation job")
 	}
 	root := moduleRoot(t)
-	scope := downloadCoverageScope(t, root, os.Getenv("GOANIME_COVER_BASE"))
+	scope := downloadCoverageScope(t, root, os.Getenv("ANILOOM_COVER_BASE"))
 	pkgs := map[string]bool{}
 	for file := range scope {
 		pkgs["./"+path.Dir(file)] = true

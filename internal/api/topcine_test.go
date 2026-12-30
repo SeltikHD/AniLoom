@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/movie"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/movie"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -48,7 +48,7 @@ const fakeTopCineMoviePage = `<html><body><iframe src="https://azullog.test/film
 func useFakeTopCine(t *testing.T, seasonIdx, audioIdx int) {
 	t.Helper()
 	useFakeStartFlix(t, seasonIdx, audioIdx)
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "https://painel.test")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "https://painel.test")
 
 	tc := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
@@ -427,7 +427,7 @@ func TestDescribePanelErr(t *testing.T) {
 		err  error
 		want string
 	}{
-		{"unsupported hosts", &startflix.NoStreamError{Unsupported: []string{"vidsrcme.su"}}, "TopCine only offers this on servers GoAnime can't play yet (vidsrcme.su)"},
+		{"unsupported hosts", &startflix.NoStreamError{Unsupported: []string{"vidsrcme.su"}}, "TopCine only offers this on servers AniLoom can't play yet (vidsrcme.su)"},
 		{"failing servers", &startflix.NoStreamError{Failures: []error{errors.New("x")}}, "None of TopCine's servers worked"},
 		{"no players", startflix.ErrNoPlayers, "No video sources for this on TopCine"},
 		{"not on panel", startflix.ErrNotOnPanel, "TopCine lists this title but has no video for it"},

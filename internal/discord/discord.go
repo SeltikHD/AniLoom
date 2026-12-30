@@ -2,28 +2,45 @@ package discord
 
 import (
 	"fmt"
+	"os"
 	"strings"
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/tr1xem/go-discordrpc/client"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // DiscordClientID is the Discord application client ID
-const DiscordClientID = "1302721937717334128"
+var DiscordClientID = os.Getenv("ANILOOM_DISCORD_APP_ID")
 
 // rpcClient abstracts the discord RPC client used by this package so tests can
 // substitute a stub via newRPCClient.
 type rpcClient interface {
 	Login() error
 	Logout() error
-	SetActivity(client.Activity) error
+	SetActivity(activity) error
 }
 
 // newRPCClient builds a Discord RPC client. Tests overwrite this var.
-var newRPCClient = func(id string) rpcClient { return client.NewClient(id) }
+var newRPCClient = buildRPCClient
+
+type activity struct {
+	Type                  int
+	Name, Details, State  string
+	LargeImage, LargeText string
+	SmallImage, SmallText string
+	Timestamps            *activityTimes
+	Buttons               []*activityButton
+}
+
+type activityTimes struct {
+	Start, End *time.Time
+}
+
+type activityButton struct {
+	Label, Url string
+}
 
 // Global state for smart updates
 var (
@@ -91,6 +108,9 @@ func LoginClient() error {
 	}
 
 	discordClient = newRPCClient(DiscordClientID)
+	if discordClient == nil {
+		return fmt.Errorf("Discord RPC is unavailable in this build or has no application ID")
+	}
 
 	// Direct login - the library has its own 2 second timeout
 	if err := discordClient.Login(); err != nil {
@@ -357,7 +377,7 @@ func (rpu *RichPresenceUpdater) updateDiscordPresence(forceUpdate bool) {
 	buttons := rpu.buildButtons(isMovieOrTV)
 
 	// Create and set activity with precise timing
-	activity := client.Activity{
+	presence := activity{
 		Type:       3, // Watching
 		Name:       title,
 		Details:    title,
@@ -372,7 +392,7 @@ func (rpu *RichPresenceUpdater) updateDiscordPresence(forceUpdate bool) {
 
 	clientMutex.Lock()
 	if discordClient != nil && isLoggedIn {
-		_ = discordClient.SetActivity(activity)
+		_ = discordClient.SetActivity(presence)
 	}
 	clientMutex.Unlock()
 
@@ -443,7 +463,7 @@ func (rpu *RichPresenceUpdater) getPrecisePlaybackState() *playbackState {
 }
 
 // buildPreciseTimestamps creates exact timestamps for Discord
-func (rpu *RichPresenceUpdater) buildPreciseTimestamps(state *playbackState, now time.Time) *client.Timestamps {
+func (rpu *RichPresenceUpdater) buildPreciseTimestamps(state *playbackState, now time.Time) *activityTimes {
 	// Calculate the exact start time based on current position
 	// This ensures the progress bar in Discord is perfectly synced
 	startTime := now.Add(-time.Duration(state.positionSec) * time.Second)
@@ -451,7 +471,7 @@ func (rpu *RichPresenceUpdater) buildPreciseTimestamps(state *playbackState, now
 	if state.isPaused {
 		// When paused, only show start time (elapsed), no end time
 		// This freezes the progress bar at the current position
-		return &client.Timestamps{
+		return &activityTimes{
 			Start: &startTime,
 			End:   nil,
 		}
@@ -463,14 +483,14 @@ func (rpu *RichPresenceUpdater) buildPreciseTimestamps(state *playbackState, now
 		remainingSec := float64(state.durationSec-state.positionSec) / state.speed
 		endTime := now.Add(time.Duration(remainingSec) * time.Second)
 
-		return &client.Timestamps{
+		return &activityTimes{
 			Start: &startTime,
 			End:   &endTime,
 		}
 	}
 
 	// Duration unknown, just show elapsed time
-	return &client.Timestamps{
+	return &activityTimes{
 		Start: &startTime,
 		End:   nil,
 	}
@@ -513,12 +533,12 @@ func cleanMediaTags(name string) string {
 }
 
 // buildButtons creates the appropriate buttons based on content type
-func (rpu *RichPresenceUpdater) buildButtons(isMovieOrTV bool) []*client.Button {
-	var buttons []*client.Button
+func (rpu *RichPresenceUpdater) buildButtons(isMovieOrTV bool) []*activityButton {
+	var buttons []*activityButton
 
 	if isMovieOrTV {
 		if rpu.anime.IMDBID != "" {
-			buttons = append(buttons, &client.Button{
+			buttons = append(buttons, &activityButton{
 				Label: "View on IMDB",
 				Url:   fmt.Sprintf("https://www.imdb.com/title/%s", rpu.anime.IMDBID),
 			})
@@ -528,20 +548,20 @@ func (rpu *RichPresenceUpdater) buildButtons(isMovieOrTV bool) []*client.Button 
 			if rpu.anime.IsTV() || rpu.anime.MediaType == "tv" {
 				mediaType = "tv"
 			}
-			buttons = append(buttons, &client.Button{
+			buttons = append(buttons, &activityButton{
 				Label: "View on TMDB",
 				Url:   fmt.Sprintf("https://www.themoviedb.org/%s/%d", mediaType, rpu.anime.TMDBID),
 			})
 		}
 	} else {
 		if rpu.anime.AnilistID > 0 {
-			buttons = append(buttons, &client.Button{
+			buttons = append(buttons, &activityButton{
 				Label: "View on AniList",
 				Url:   fmt.Sprintf("https://anilist.co/anime/%d", rpu.anime.AnilistID),
 			})
 		}
 		if rpu.anime.MalID > 0 {
-			buttons = append(buttons, &client.Button{
+			buttons = append(buttons, &activityButton{
 				Label: "View on MAL",
 				Url:   fmt.Sprintf("https://myanimelist.net/anime/%d", rpu.anime.MalID),
 			})

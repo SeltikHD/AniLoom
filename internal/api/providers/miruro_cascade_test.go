@@ -10,10 +10,10 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -191,7 +191,7 @@ func (s *miruroStub) provider(t *testing.T) *miruroProvider {
 }
 
 func TestMiruroCascade_SearchToStream(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	stub := newMiruroStub(t)
 	p := stub.provider(t)
 	ctx := context.Background()
@@ -228,7 +228,7 @@ func TestMiruroCascade_SearchToStream(t *testing.T) {
 }
 
 func TestMiruroCascade_QualityReachesTheClient(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	stub := newMiruroStub(t)
 	p := stub.provider(t)
 	anime := &models.Anime{Source: "Miruro", URL: stub.srv.URL + "/info/" + miruroTestID}
@@ -241,7 +241,7 @@ func TestMiruroCascade_QualityReachesTheClient(t *testing.T) {
 }
 
 func TestMiruroCascade_FailurePropagation(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	anime := func(s *miruroStub) *models.Anime {
 		return &models.Anime{Source: "Miruro", URL: s.srv.URL + "/info/" + miruroTestID}
 	}
@@ -280,7 +280,7 @@ func TestMiruroCascade_FailurePropagation(t *testing.T) {
 // episode's own subtitles replacing the previous episode's, Arabic left out.
 func TestMiruroCascade_StreamCarriesPlaybackState(t *testing.T) {
 	// Not parallel: mutates process-wide playback globals.
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	stub := newMiruroStub(t)
 	p := stub.provider(t)
 

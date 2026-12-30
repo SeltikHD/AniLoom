@@ -10,7 +10,7 @@ import (
 	"path/filepath"
 )
 
-// The browser profile cfsolve impersonates ships inside GoAnime (cfsolve is MIT
+// The browser profile cfsolve impersonates ships inside AniLoom (cfsolve is MIT
 // licensed; its notice sits beside the files), so nobody has to download or
 // point at one. cfsolve reads profiles from disk, so the first use unpacks them.
 //
@@ -21,7 +21,7 @@ const profileEntry = "safari-26-ios.json"
 
 // defaultProfilePath unpacks the embedded profile into the user cache and
 // returns the path of its entry file. The folder name carries a digest of the
-// contents, so a GoAnime that embeds a newer profile never reuses a stale one.
+// contents, so a AniLoom that embeds a newer profile never reuses a stale one.
 func defaultProfilePath() (string, error) {
 	base, err := os.UserCacheDir()
 	if err != nil {
@@ -43,7 +43,7 @@ func defaultProfilePath() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(base, "goanime", "cfsolve-profile-"+hex.EncodeToString(sum.Sum(nil))[:12])
+	dir := filepath.Join(base, "aniloom", "cfsolve-profile-"+hex.EncodeToString(sum.Sum(nil))[:12])
 	entry := filepath.Join(dir, profileEntry)
 	if _, err := os.Stat(entry); err == nil {
 		return entry, nil
@@ -82,7 +82,7 @@ func defaultProfilePath() (string, error) {
 	}
 	if err := os.Rename(tmp, dir); err != nil {
 		if _, serr := os.Stat(entry); serr == nil {
-			return entry, nil // another GoAnime unpacked it first
+			return entry, nil // another AniLoom unpacked it first
 		}
 		return "", err
 	}

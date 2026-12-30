@@ -50,7 +50,7 @@ type HelpRow struct {
 }
 
 // Help for every screen, from the design's KEYS overlay (tela 10): esc takes
-// one step back and never quits; ctrl+c always quits GoAnime.
+// one step back and never quits; ctrl+c always quits AniLoom.
 func everyScreenHelp() []HelpRow {
 	move := "↑↓ j k"
 	if Plain() {
@@ -60,7 +60,7 @@ func everyScreenHelp() []HelpRow {
 		{Key: move, Desc: uiText("move", "mover")},
 		{Key: "enter", Desc: uiText("open, play, resume", "abrir, reproduzir, retomar")},
 		{Key: "esc", Desc: uiText("one step back", "voltar")},
-		{Key: "ctrl+c", Desc: uiText("quit GoAnime", "sair do GoAnime")},
+		{Key: "ctrl+c", Desc: uiText("quit AniLoom", "sair do AniLoom")},
 		{Key: helpKey, Desc: uiText("this help", "abrir ajuda")},
 	}
 }
@@ -150,7 +150,7 @@ func RenderHelp(theme *Theme, screen string, this []HelpRow, extra map[string][]
 		}
 		rows = append(rows, rstrip(l+"    "+r))
 	}
-	rows = append(rows, "", theme.PanelMuted.Render(uiText("esc never quits. ctrl+c always does.", "Esc volta. Ctrl+C sai do GoAnime.")))
+	rows = append(rows, "", theme.PanelMuted.Render(uiText("esc never quits. ctrl+c always does.", "Esc volta. Ctrl+C sai do AniLoom.")))
 
 	content := &panelContent{label: uiText("Keys", "Atalhos"), gloss: "キー", lines: rows}
 	if Plain() {

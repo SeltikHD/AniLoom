@@ -4,8 +4,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/metadata"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/providers/metadata"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // TestRaceOnGlobalMediaVars verifies that the mutex-protected media state is

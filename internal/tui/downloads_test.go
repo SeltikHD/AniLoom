@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"aniloom.local/aniloom/internal/downloads"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -71,7 +71,7 @@ func TestDownloadsChooseCancelAndReset(t *testing.T) {
 
 func TestDownloadsNewDefaultPersistsAcrossSessions(t *testing.T) {
 	m := testLibrary(t)
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	m.lib.Override = filepath.Join(m.lib.Home, "Sessao")
 	view := func() string { return ansi.Strip(m.View().Content) }
 	assert.Contains(t, view(), "PASTA PADRÃO")
@@ -130,7 +130,7 @@ func TestDownloadsSelectHighlightedFolderAndReturn(t *testing.T) {
 
 func TestDownloadsAccessibleLayouts(t *testing.T) {
 	m := testLibrary(t)
-	t.Setenv("GOANIME_LANG", "pt-BR")
+	t.Setenv("ANILOOM_LANG", "pt-BR")
 	for _, plain := range []bool{false, true} {
 		regPin(t, plain)
 		for _, size := range []regSize{{110, 24}, {80, 20}, {42, 12}, {24, 8}} {
@@ -195,7 +195,7 @@ func TestDownloadsFitsAndPreservesCaller(t *testing.T) {
 	assert.Equal(t, 2, picker.selectedIndex)
 }
 
-// Issue #247: a folder saved while GOANIME_DOWNLOAD_DIR is set does not take
+// Issue #247: a folder saved while ANILOOM_DOWNLOAD_DIR is set does not take
 // its place, and the screen says so.
 func TestDownloadsSaysTheVariableWins(t *testing.T) {
 	m := testLibrary(t)
@@ -203,11 +203,11 @@ func TestDownloadsSaysTheVariableWins(t *testing.T) {
 	view := func() string { return ansi.Strip(m.View().Content) }
 	assert.Contains(t, view(), filepath.Join("~", "Env"))
 	regPress(m, "n", "type:Mine", "enter")
-	assert.Contains(t, view(), "GOANIME_DOWNLOAD_DIR is set")
+	assert.Contains(t, view(), "ANILOOM_DOWNLOAD_DIR is set")
 	_, scan := m.Update(regKey("enter"))
 	require.NotNil(t, scan)
 	_, _ = m.Update(scan())
-	assert.Contains(t, view(), "GOANIME_DOWNLOAD_DIR still wins")
+	assert.Contains(t, view(), "ANILOOM_DOWNLOAD_DIR still wins")
 	assert.Contains(t, m.places(80, 20), "Saved folder")
 	assert.Equal(t, m.lib.Env, m.lib.Destination())
 }

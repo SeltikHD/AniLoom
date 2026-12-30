@@ -60,7 +60,7 @@ func probeOne(ctx context.Context, client *http.Client, p Probe, timeout time.Du
 		res.Outcome, res.Detail = "error", err.Error()
 		return res
 	}
-	req.Header.Set("User-Agent", "GoAnime-diagnostics")
+	req.Header.Set("User-Agent", "AniLoom-diagnostics")
 	start := time.Now()
 	resp, err := client.Do(req)
 	res.Elapsed = time.Since(start).Round(time.Millisecond)

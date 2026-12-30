@@ -12,13 +12,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/discord"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tracking"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/upscaler"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/discord"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tracking"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/upscaler"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // ErrUserQuit is returned when the user chooses to quit the application
@@ -845,9 +845,9 @@ func getCurrentEpisode(episodes []models.Episode, num int) (*models.Episode, err
 
 // 	var dbPath string
 // 	if runtime.GOOS == "windows" {
-// 		dbPath = filepath.Join(os.Getenv("LOCALAPPDATA"), "GoAnime", "tracking", "progress.db")
+// 		dbPath = filepath.Join(os.Getenv("LOCALAPPDATA"), "AniLoom", "tracking", "progress.db")
 // 	} else {
-// 		dbPath = filepath.Join(currentUser.HomeDir, ".local", "goanime", "tracking", "progress.db")
+// 		dbPath = filepath.Join(currentUser.HomeDir, ".local", "aniloom", "tracking", "progress.db")
 // 	}
 
 // 	tracker := tracking.NewLocalTracker(dbPath)
@@ -875,7 +875,7 @@ var cachedDBPath string
 // getTrackerDBPath returns the progress database path.
 //
 // The home directory comes from os.UserHomeDir, as it does for the log and
-// download directories, so every file GoAnime writes follows HOME
+// download directories, so every file AniLoom writes follows HOME
 // (USERPROFILE on Windows). It used to come from user.Current, which reads
 // the account database and ignores HOME: a run with HOME pointed elsewhere
 // kept writing watch history into the real home directory.
@@ -1448,7 +1448,7 @@ func showPlayerMenu(socketPath, animeName string, currentEpisodeNum int) (string
 	}
 	idx, err := tui.Pick(items, tui.PickOptions{
 		Breadcrumb:   "Player",
-		WindowTitle:  tui.UIText("GoAnime - Player", "GoAnime - Reprodução"),
+		WindowTitle:  tui.UIText("AniLoom - Player", "AniLoom - Reprodução"),
 		ItemSingular: tui.UIText("option", "opção"),
 		ItemPlural:   tui.UIText("options", "opções"),
 		Action:       tui.UIText("choose", "escolher"),
@@ -1798,7 +1798,7 @@ func selectAudioTrack(socketPath string) {
 	}
 	idx, err := tui.Pick(items, tui.PickOptions{
 		Breadcrumb:   "Player > Audio",
-		WindowTitle:  tui.UIText("GoAnime - Audio Track", "GoAnime - Faixa de áudio"),
+		WindowTitle:  tui.UIText("AniLoom - Audio Track", "AniLoom - Faixa de áudio"),
 		ItemSingular: tui.UIText("track", "faixa"),
 		ItemPlural:   tui.UIText("tracks", "faixas"),
 	})
@@ -1888,7 +1888,7 @@ func selectSubtitleTrack(socketPath string) {
 	}
 	idx, err := tui.Pick(items, tui.PickOptions{
 		Breadcrumb:   "Player > Subtitles",
-		WindowTitle:  tui.UIText("GoAnime - Subtitle Track", "GoAnime - Faixa de legenda"),
+		WindowTitle:  tui.UIText("AniLoom - Subtitle Track", "AniLoom - Faixa de legenda"),
 		ItemSingular: tui.UIText("track", "faixa"),
 		ItemPlural:   tui.UIText("tracks", "faixas"),
 	})

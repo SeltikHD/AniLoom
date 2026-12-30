@@ -1,5 +1,5 @@
-// Package logview shows GoAnime's debug logs in the terminal: the newest one,
-// or a followed one (goanime logs -f), in the colours of the interface.
+// Package logview shows AniLoom's debug logs in the terminal: the newest one,
+// or a followed one (aniloom logs -f), in the colours of the interface.
 //
 // The log file itself holds plain text so that editors, less and bug reports
 // read it as it is. The colour is added here, at display, the way docker logs
@@ -11,8 +11,8 @@ import (
 	"regexp"
 	"strings"
 
+	"aniloom.local/aniloom/internal/tui"
 	"charm.land/lipgloss/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
 )
 
 // problemResults are the outcomes of a provider check that mean something is

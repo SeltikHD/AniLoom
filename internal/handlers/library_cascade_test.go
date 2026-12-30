@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/downloads"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -43,7 +43,7 @@ func TestLibraryHandlerCascade(t *testing.T) {
 	util.GlobalOutputDir = "~/session"
 	dir, err := os.UserConfigDir()
 	require.NoError(t, err)
-	config := filepath.Join(dir, "goanime", "download-dir.json")
+	config := filepath.Join(dir, "aniloom", "download-dir.json")
 	require.NoError(t, os.MkdirAll(filepath.Dir(config), 0o700))
 	require.NoError(t, os.WriteFile(config, []byte("{"), 0o600))
 	require.NoError(t, ConfigureDownloads())

@@ -13,7 +13,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // lockedBuffer is mpv's stderr: os/exec copies into it from its own goroutine

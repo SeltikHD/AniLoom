@@ -7,12 +7,12 @@ import (
 	"fmt"
 	"strings"
 
+	"aniloom.local/aniloom/internal/api/providers"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"charm.land/huh/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 	"github.com/ktr0731/go-fuzzyfinder"
 )
 

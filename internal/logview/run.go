@@ -13,18 +13,18 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/charmbracelet/colorprofile"
 )
 
-const usage = `Usage: goanime logs [-f] [-n N] [file]
+const usage = `Usage: aniloom logs [-f] [-n N] [file]
 
-Shows the newest debug log (written by goanime --debug), in colour when the
+Shows the newest debug log (written by aniloom --debug), in colour when the
 terminal has it.
 
   -f        keep following the log as it grows, and move to the new session
-            when goanime --debug is started again
+            when aniloom --debug is started again
   -n N      show only the last N lines first (with -f the default is 20)
   file      a log file name from the logs folder, or a path; default: the newest
 `
@@ -67,7 +67,7 @@ type options struct {
 }
 
 func parseArgs(args []string, errw io.Writer) (options, bool) {
-	fs := flag.NewFlagSet("goanime logs", flag.ContinueOnError)
+	fs := flag.NewFlagSet("aniloom logs", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 	opt := options{lines: -1}
 	fs.BoolVar(&opt.follow, "f", false, "")
@@ -82,21 +82,21 @@ func parseArgs(args []string, errw io.Writer) (options, bool) {
 				_, _ = fmt.Fprint(errw, usage)
 				return opt, false
 			}
-			_, _ = fmt.Fprintf(errw, "goanime logs: %v\n\n%s", err, usage)
+			_, _ = fmt.Fprintf(errw, "aniloom logs: %v\n\n%s", err, usage)
 			return opt, false
 		}
 		if fs.NArg() == 0 {
 			break
 		}
 		if opt.file != "" {
-			_, _ = fmt.Fprintf(errw, "goanime logs: more than one file given\n\n%s", usage)
+			_, _ = fmt.Fprintf(errw, "aniloom logs: more than one file given\n\n%s", usage)
 			return opt, false
 		}
 		opt.file = fs.Arg(0)
 		rest = fs.Args()[1:]
 	}
 	if opt.lines < -1 {
-		_, _ = fmt.Fprintf(errw, "goanime logs: -n must not be negative\n\n%s", usage)
+		_, _ = fmt.Fprintf(errw, "aniloom logs: -n must not be negative\n\n%s", usage)
 		return opt, false
 	}
 	return opt, true
@@ -117,9 +117,9 @@ func Run(ctx context.Context, args []string, out, errw io.Writer, color bool) in
 	case err == nil:
 	case errors.Is(err, errNoLogs) && opt.follow && opt.file == "":
 		// Following before the first debug session: wait for it.
-		_, _ = fmt.Fprintln(errw, "No debug log yet. Waiting for one: run goanime --debug in another terminal.")
+		_, _ = fmt.Fprintln(errw, "No debug log yet. Waiting for one: run aniloom --debug in another terminal.")
 	default:
-		_, _ = fmt.Fprintf(errw, "goanime logs: %v\n", err)
+		_, _ = fmt.Fprintf(errw, "aniloom logs: %v\n", err)
 		return 1
 	}
 
@@ -131,7 +131,7 @@ func Run(ctx context.Context, args []string, out, errw io.Writer, color bool) in
 	if path != "" {
 		offset, err = v.showTail(path, lines)
 		if err != nil {
-			_, _ = fmt.Fprintf(errw, "goanime logs: %v\n", err)
+			_, _ = fmt.Fprintf(errw, "aniloom logs: %v\n", err)
 			return 1
 		}
 	}
@@ -240,7 +240,7 @@ func consumed(data []byte) int {
 
 // follow prints what is appended to path. With auto it also moves to a newer
 // session log when one appears, which is the usual way to use it: leave
-// "goanime logs -f" open in one terminal and run "goanime --debug" in another.
+// "aniloom logs -f" open in one terminal and run "aniloom --debug" in another.
 func (v *viewer) follow(ctx context.Context, path string, offset int64, auto bool) {
 	var partial []byte
 	for {
@@ -299,7 +299,7 @@ func (v *viewer) drain(path string, offset *int64, partial []byte) []byte {
 	return append([]byte(nil), data[consumed(data):]...)
 }
 
-var errNoLogs = errors.New("no debug log yet: run goanime --debug first")
+var errNoLogs = errors.New("no debug log yet: run aniloom --debug first")
 
 // resolve finds the log to show: the named one, or the newest session log.
 func resolve(name string) (string, error) {
@@ -324,7 +324,7 @@ func newest(dir string) (string, error) {
 	}
 	var names []string
 	for _, e := range entries {
-		if !e.IsDir() && strings.HasPrefix(e.Name(), "goanime_") && strings.HasSuffix(e.Name(), ".log") {
+		if !e.IsDir() && strings.HasPrefix(e.Name(), "aniloom_") && strings.HasSuffix(e.Name(), ".log") {
 			names = append(names, e.Name())
 		}
 	}

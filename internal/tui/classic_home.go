@@ -40,7 +40,7 @@ func bigWord(word string) [3]string {
 const classicNervHeroRows = 4
 
 func classicNervHero(theme *Theme, width, frame int) []string {
-	title := bigWord("GOANIME")
+	title := bigWord("ANILOOM")
 	side := []string{uiText("SPECIAL AGENCY NERV", "AGÊNCIA ESPECIAL NERV"), uiText("TOKYO-3 // CENTRAL DOGMA", "TÓQUIO-3 // DOGMA CENTRAL"), nervMotto}
 	if ShowJapanese() {
 		side[0] = nervGloss + "ネルフ  " + side[0]

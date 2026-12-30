@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -205,7 +205,7 @@ func TestSelectEpisodeWithPicker_OptionsContract(t *testing.T) {
 	eps := []models.Episode{{Number: "7", URL: "u7", Title: models.TitleDetails{Romaji: "Seven"}}}
 	url, num, err := selectEpisodeWithPicker(func(items []tui.PickItem, opts tui.PickOptions) (int, string, error) {
 		assert.Equal(t, "Search > Episodes", opts.Breadcrumb)
-		assert.Equal(t, "GoAnime - Episodes", opts.WindowTitle)
+		assert.Equal(t, "AniLoom - Episodes", opts.WindowTitle)
 		assert.Equal(t, "episode", opts.ItemSingular)
 		assert.Equal(t, "episodes · 0 watched", opts.ItemPlural)
 		assert.Equal(t, "7 · Seven", items[0].Label)

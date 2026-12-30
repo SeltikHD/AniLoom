@@ -17,19 +17,19 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
 
 	// Blank import: the providers package self-registers every live Source in
 	// its init(). Without it the registry is empty and dispatch resolves
 	// nothing. Consolidated into a single wiring file in a later phase (S3).
-	_ "github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/rangedl"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	_ "aniloom.local/aniloom/internal/api/providers"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/rangedl"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 	g "github.com/alvarorichard/enetx-g"
 	"github.com/alvarorichard/enetx-surf"
 )
@@ -323,7 +323,7 @@ func episodePickOptions(episodes []models.Episode, watched map[int]episodeWatch)
 	return tui.PickOptions{
 		Episodes:          &tui.EpisodeList{Title: listCtx.title, Watched: done},
 		Breadcrumb:        breadcrumb,
-		WindowTitle:       tui.UIText("GoAnime - Episodes", "GoAnime - Episódios"),
+		WindowTitle:       tui.UIText("AniLoom - Episodes", "AniLoom - Episódios"),
 		ItemSingular:      tui.UIText("episode", "episódio"),
 		ItemPlural:        fmt.Sprintf(tui.UIText("episodes · %d watched", "episódios · %d vistos"), done),
 		Action:            tui.UIText("resume", "retomar"),
@@ -1519,7 +1519,7 @@ func qualityFlagPanel() *tui.PickPanel {
 		Lines: []string{
 			tui.UIText("Start with a quality and this menu opens only when an episode does not have it. The default, best, always asks.", "Informe uma resolução ao iniciar. Este menu só abre se ela não estiver disponível. O padrão, best, sempre abre o menu."),
 		},
-		Command: "goanime --quality 720p",
+		Command: "aniloom --quality 720p",
 	}
 }
 
@@ -1629,7 +1629,7 @@ type qualityPicker func(labels []string, resolutions []int) (int, error)
 func pickQualityWithTUI(labels []string, resolutions []int) (int, error) {
 	return tui.Pick(qualityPickItems(labels, resolutions), tui.PickOptions{
 		Breadcrumb:   "Playback > Quality",
-		WindowTitle:  tui.UIText("GoAnime - Quality", "GoAnime - Qualidade"),
+		WindowTitle:  tui.UIText("AniLoom - Quality", "AniLoom - Qualidade"),
 		ItemSingular: tui.UIText("quality", "qualidade"),
 		ItemPlural:   tui.UIText("qualities", "qualidades"),
 		Panel:        qualityFlagPanel(),

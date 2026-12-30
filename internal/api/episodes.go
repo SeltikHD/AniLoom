@@ -5,9 +5,9 @@ import (
 	"sort"
 	"strconv"
 
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 	"github.com/pkg/errors"
 )
 

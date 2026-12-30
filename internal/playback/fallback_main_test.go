@@ -8,8 +8,8 @@ import (
 	"os"
 	"testing"
 
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
 )
 
 // TestMain keeps every test off the network: the fallback finds nothing unless

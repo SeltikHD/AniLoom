@@ -197,7 +197,7 @@ func TestRequestHeaders(t *testing.T) {
 	_, err := k.Suggest(t.Context(), "naruto", 5)
 	require.NoError(t, err)
 	assert.Equal(t, "application/vnd.api+json", accept)
-	assert.True(t, strings.HasPrefix(agent, "GoAnime/"), "an honest API client UA, not a browser one: %q", agent)
+	assert.True(t, strings.HasPrefix(agent, "AniLoom/"), "an honest API client UA, not a browser one: %q", agent)
 }
 
 func TestYearOf(t *testing.T) {

@@ -1,13 +1,13 @@
 package source
 
-import "github.com/alvarorichard/Goanime/v2/internal/util"
+import "aniloom.local/aniloom/internal/util"
 
 // State is one source as the SOURCES screen shows it.
 type State struct {
 	Kind SourceKind
 	// On is whether the source joins the search right now.
 	On bool
-	// Locked means GOANIME_DISABLED_SOURCES switches it off: the screen cannot
+	// Locked means ANILOOM_DISABLED_SOURCES switches it off: the screen cannot
 	// change that, only the environment can.
 	Locked bool
 	// Note says why the source is in its state, or a caveat about it.
@@ -35,9 +35,9 @@ func stateOf(d Descriptor) State {
 	switch {
 	case !IsEnabled(d):
 		st.Locked = true
-		st.Note = "locked by GOANIME_DISABLED_SOURCES"
+		st.Note = "locked by ANILOOM_DISABLED_SOURCES"
 	case st.On && util.SourceForceEnabled(name) && hasPref && !pref:
-		st.Note = "kept on by GOANIME_ENABLED_SOURCES"
+		st.Note = "kept on by ANILOOM_ENABLED_SOURCES"
 	case st.On:
 		st.Note = d.Note
 	case hasPref:

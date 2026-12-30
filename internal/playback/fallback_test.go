@@ -7,9 +7,9 @@ import (
 	"sync"
 	"testing"
 
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -61,8 +61,8 @@ func numbered(labels ...string) []models.Episode {
 }
 
 func TestFallbackKindsLeaveOutTheSourceThatFailedAndTheOnesTurnedOff(t *testing.T) {
-	t.Setenv("GOANIME_ENABLED_SOURCES", "goyabu")
-	t.Setenv("GOANIME_DISABLED_SOURCES", "animesdigital")
+	t.Setenv("ANILOOM_ENABLED_SOURCES", "goyabu")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "animesdigital")
 
 	kinds := fallbackKinds("Animefire.io")
 

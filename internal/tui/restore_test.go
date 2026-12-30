@@ -9,7 +9,7 @@ import (
 )
 
 // TestTerminalResetSequenceCompleteness locks in the exact set of resets the exit
-// cleanup must emit. A broken shell prompt after GoAnime exits is caused by one
+// cleanup must emit. A broken shell prompt after AniLoom exits is caused by one
 // of these private terminal modes being left enabled; if a future change drops
 // one of these sequences, this test fails before the regression can ship.
 func TestTerminalResetSequenceCompleteness(t *testing.T) {
@@ -79,7 +79,7 @@ func TestRestoreTerminalStateEndsAtColumnZero(t *testing.T) {
 
 // Resetting the scroll region moves the cursor to the top-left corner. Unless
 // the cursor is saved before and restored after, the shell's prompt is written
-// over the top of the screen, on top of what GoAnime printed last.
+// over the top of the screen, on top of what AniLoom printed last.
 func TestRestoreTerminalStateLeavesTheCursorWhereItWas(t *testing.T) {
 	seq := TerminalResetSequence
 	save, region, restore := strings.Index(seq, "\x1b7"), strings.Index(seq, "\x1b[r"), strings.Index(seq, "\x1b8")
@@ -105,13 +105,13 @@ func TestRestoreTerminalStateLeavesTheCursorWhereItWas(t *testing.T) {
 // The exit must never take away what the run printed last: no erase of the
 // screen, and nothing that scrolls it out of view.
 func TestTheExitClearsNothing(t *testing.T) {
-	src, err := os.ReadFile(filepath.Join("..", "..", "cmd", "goanime", "main.go"))
+	src, err := os.ReadFile(filepath.Join("..", "..", "cmd", "aniloom", "main.go"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, clear := range []string{"ClearViewport", "ClearScreen", `\x1b[2J`, `\033[2J`, `\x1bc`} {
 		if strings.Contains(string(src), clear) {
-			t.Errorf("cmd/goanime/main.go clears the screen (%s): --version, --help and the last error would be pushed out of sight", clear)
+			t.Errorf("cmd/aniloom/main.go clears the screen (%s): --version, --help and the last error would be pushed out of sight", clear)
 		}
 	}
 }

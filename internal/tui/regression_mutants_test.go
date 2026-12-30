@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"aniloom.local/aniloom/internal/models"
 	"charm.land/bubbles/v2/list"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"

@@ -106,7 +106,7 @@ func TestWelcomeTitleStaysReadable(t *testing.T) {
 }
 
 func TestWelcomeSupported(t *testing.T) {
-	t.Setenv("GOANIME_SKIP_INTRO", "")
+	t.Setenv("ANILOOM_SKIP_INTRO", "")
 	for _, tc := range []struct {
 		name            string
 		terminal, plain bool
@@ -205,7 +205,7 @@ func TestClaimWelcomeStorageFailure(t *testing.T) {
 }
 
 func TestWelcomeSkippedByPreference(t *testing.T) {
-	t.Setenv("GOANIME_SKIP_INTRO", "1")
+	t.Setenv("ANILOOM_SKIP_INTRO", "1")
 	if welcomeSupported(true, false, func(rune) bool {
 		t.Fatal("font probe called with the intro disabled")
 		return true

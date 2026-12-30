@@ -10,10 +10,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -24,15 +24,15 @@ import (
 //   - topcine3.site/filme/todo-poderoso iframes azullog.top/filme/310, whose
 //     language check answers Dublado and Legendado — both on 1take.top, which
 //     serves a Cloudflare Turnstile ("Verificando acesso") before any video.
-//   - GoAnime plays TopCine titles through the StartFlix panel by id. The
+//   - AniLoom plays TopCine titles through the StartFlix panel by id. The
 //     panel's /filme/tt0315327 lists five "HD #N Dublado" players on hosts
 //     whose DNS is gone (actelecup, letsupload, fembed, streamango, 4toshare).
 //   - The vidsrc fallback then resolves the movie: one master, one muxed
 //     audio track, English.
-//   - GoAnime told mpv to prefer Portuguese and said nothing; mpv played the
+//   - AniLoom told mpv to prefer Portuguese and said nothing; mpv played the
 //     only track there was.
 //
-// The dub is out of reach without a browser, so the fix is that GoAnime never
+// The dub is out of reach without a browser, so the fix is that AniLoom never
 // passes the original audio off as the dub: it asks, says why, and tells mpv
 // the truth. This cascade drives every hop above against one stub server —
 // the real TopCine client, the real panel client and the real vidsrc chain —
@@ -61,8 +61,8 @@ type todoPoderosoSite struct {
 
 // useTodoPoderosoSite serves every hop of the report from one server and
 // points the app at it: TopCine and its player by the host the client asked
-// for (routeAll), the panel by GOANIME_STARTFLIX_PANEL_URL, and the vidsrc
-// chain by GOANIME_VIDSRC_URL. Only the official-record lookup is a stub.
+// for (routeAll), the panel by ANILOOM_STARTFLIX_PANEL_URL, and the vidsrc
+// chain by ANILOOM_VIDSRC_URL. Only the official-record lookup is a stub.
 func useTodoPoderosoSite(t *testing.T) *todoPoderosoSite {
 	t.Helper()
 	site := &todoPoderosoSite{}
@@ -85,7 +85,7 @@ func useTodoPoderosoSite(t *testing.T) *todoPoderosoSite {
 			_, _ = fmt.Fprint(w, todoPoderosoPanel)
 		case host != "":
 			http.NotFound(w, r) // a dead player host, or a hop nobody expects
-		// The vidsrc chain, reached directly through GOANIME_VIDSRC_URL.
+		// The vidsrc chain, reached directly through ANILOOM_VIDSRC_URL.
 		case strings.HasPrefix(p, "/vs_src.php"):
 			_, _ = fmt.Fprint(w, `{"src":"`+srv.URL+`/embed/movie/`+tpIMDb+`?vs=abc"}`)
 		case strings.HasPrefix(p, "/embed/player/"):
@@ -110,9 +110,9 @@ func useTodoPoderosoSite(t *testing.T) *todoPoderosoSite {
 
 	useFakeStartFlix(t, 0, 0)
 	usePanelTransport(t, srv)
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", "https://painel.test")
-	t.Setenv("GOANIME_VIDSRC_URL", srv.URL)
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", "https://painel.test")
+	t.Setenv("ANILOOM_VIDSRC_URL", srv.URL)
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	sfxEnrichByIDFn = func(m *models.Media, isMovie bool) error {
 		if !isMovie || m.TMDBID != tpTMDB {
 			return fmt.Errorf("unexpected record lookup: movie=%v tmdb=%d", isMovie, m.TMDBID)

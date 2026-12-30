@@ -95,7 +95,7 @@ func TestResolveStreamForPrefersWantedAudio(t *testing.T) {
 // TestResolveStreamForYtDlpTriesWantedAudioFirst: yt-dlp's first answer wins,
 // so a quick Legendado host must not outrun a slower Dublado one.
 func TestResolveStreamForYtDlpTriesWantedAudioFirst(t *testing.T) {
-	t.Setenv("GOANIME_YTDLP_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_YTDLP_FALLBACK_TEST", "1")
 	old := ytdlpResolveFn
 	t.Cleanup(func() { ytdlpResolveFn = old })
 

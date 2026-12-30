@@ -3,17 +3,17 @@ package providers
 import (
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func cleanChoices(t *testing.T) {
 	t.Helper()
-	t.Setenv("GOANIME_DISABLED_SOURCES", "")
-	t.Setenv("GOANIME_ENABLED_SOURCES", "")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "")
+	t.Setenv("ANILOOM_ENABLED_SOURCES", "")
 	util.ResetSourcePrefs()
 	t.Cleanup(util.ResetSourcePrefs)
 }

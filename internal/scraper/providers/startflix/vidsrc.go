@@ -18,12 +18,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
-// This file implements GoAnime's id-keyed fallback video source: when the
+// This file implements AniLoom's id-keyed fallback video source: when the
 // StartFlix panel cannot serve a title's players (stale records pointing at
 // dead file hosts — "Todo Poderoso (2003)" kept five such for months), the
 // same title is resolved by IMDb/TMDB id on an embed API, reached headlessly.
@@ -82,15 +82,15 @@ const (
 var errVIDSRCDisabled = fmt.Errorf("vidsrc fallback disabled")
 
 // vidsrcFallbackAllowed reports whether the id-keyed fallback may run. Under
-// `go test` it is off unless GOANIME_VIDSRC_FALLBACK_TEST=1: regression tests
+// `go test` it is off unless ANILOOM_VIDSRC_FALLBACK_TEST=1: regression tests
 // exercise panel failures and would otherwise pull the real vidsrc.io. The
 // dedicated vidsrc tests opt in with that env, same dispatch shape as the
 // yt-dlp fallback's gate.
 func vidsrcFallbackAllowed() bool {
-	if os.Getenv("GOANIME_VIDSRC_FALLBACK_TEST") == "1" {
+	if os.Getenv("ANILOOM_VIDSRC_FALLBACK_TEST") == "1" {
 		return true
 	}
-	if os.Getenv("GOANIME_VIDSRC_FALLBACK_TEST") == "" {
+	if os.Getenv("ANILOOM_VIDSRC_FALLBACK_TEST") == "" {
 		return flag.Lookup("test.v") == nil && flag.Lookup("test.run") == nil
 	}
 	return false
@@ -113,14 +113,14 @@ var vidsrcHTTPDefault = func() *http.Client {
 var vidsrcHTTPFn = vidsrcHTTPDefault
 
 // vidsrcBasesFn names the embed APIs the fallback walks in order. The env
-// override GOANIME_VIDSRC_URL repoints the whole list at one base (mirroring
-// GOANIME_STARTFLIX_URL / GOANIME_STARTFLIX_PANEL_URL); the default walks the
+// override ANILOOM_VIDSRC_URL repoints the whole list at one base (mirroring
+// ANILOOM_STARTFLIX_URL / ANILOOM_STARTFLIX_PANEL_URL); the default walks the
 // two live fronts (vidsrc.sh, the one the StartFlix panel embeds as a player —
 // vidsrcsh.go — and the vsembed.ru mirror). vidsrc.io, the original front, is
 // not walked: its origin has answered Cloudflare 522 after ~20s on every
 // request since 2026-11-10. A seam, also, so tests can stage fake bases and prove the walk.
 var vidsrcBasesFn = func() []string {
-	if b := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_VIDSRC_URL")), "/"); b != "" {
+	if b := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_VIDSRC_URL")), "/"); b != "" {
 		return []string{b}
 	}
 	return []string{DefaultVIDSRCShBase, DefaultVIDSRCMirrorBase}
@@ -153,7 +153,7 @@ func MovieFallback(ctx context.Context, imdbID string, tmdbID int) (*Stream, err
 	}
 	// 2Embed's own player rides behind the vidsrc family (vidsrcbuzz.go): a
 	// wholly different engine on the same id keys, off unless
-	// GOANIME_2EMBED_URL names a base. Its misses stay internal — the vidsrc
+	// ANILOOM_2EMBED_URL names a base. Its misses stay internal — the vidsrc
 	// error is what explains a panel situation to the caller — so only a
 	// 2Embed success replaces the vidsrc result.
 	if buzzStream, buzzErr := resolve2Embed(ctx, KindMovie, imdbID, tmdbID, 0, 0); buzzErr == nil {
@@ -176,7 +176,7 @@ func EpisodeFallback(ctx context.Context, tmdbID, season, episode int) (*Stream,
 		return nameThePlaylist(stream, nil), nil
 	}
 	// Same shape as MovieFallback: 2Embed's chain rides behind the vidsrc
-	// family, only when GOANIME_2EMBED_URL names a base, and only its
+	// family, only when ANILOOM_2EMBED_URL names a base, and only its
 	// success replaces the vidsrc outcome.
 	if buzzStream, buzzErr := resolve2Embed(ctx, KindSeries, "", tmdbID, season, episode); buzzErr == nil {
 		return nameThePlaylist(buzzStream, nil), nil
@@ -185,7 +185,7 @@ func EpisodeFallback(ctx context.Context, tmdbID, season, episode int) (*Stream,
 }
 
 // vidsrcTypeWord names a MediaKind the way the vs_src endpoint keys it: movie
-// stays movie, a series is "tv". Sending GoAnime's own "series" word looks
+// stays movie, a series is "tv". Sending AniLoom's own "series" word looks
 // like a harmless synonym but is not: the endpoint answers it with the MOVIE
 // page for that TMDB id (live 2026-11-10: type=series&id=1396 landed on
 // /embed/player/movie/1396 — a different title than Breaking Bad, which is

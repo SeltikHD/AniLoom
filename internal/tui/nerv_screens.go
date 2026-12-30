@@ -135,7 +135,7 @@ func renderNERVTransfer(theme *Theme, t *Transfer, width, frame int) string {
 	if theme.Classic {
 		return classicRenderNERVTransfer(theme, t, width, frame)
 	}
-	head := theme.Header.Render("GOANIME") + "  " + theme.Primary.Render(strings.ToUpper(singleLine(t.Label)))
+	head := theme.Header.Render("ANILOOM") + "  " + theme.Primary.Render(strings.ToUpper(singleLine(t.Label)))
 	rule := min(width, 76)
 	lines := []string{"", head, nervLabelRule(theme, rule, "", frame)}
 	if title := singleLine(t.Title); title != "" {

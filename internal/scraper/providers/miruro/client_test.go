@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -610,8 +610,8 @@ func TestPreferredAudio(t *testing.T) {
 		{"dub", trackDub}, {" DUB ", trackDub}, {"dubbed", trackDub}, {"eng", trackDub},
 	}
 	for _, tt := range tests {
-		t.Setenv("GOANIME_MIRURO_AUDIO", tt.env)
-		assert.Equal(t, tt.want, preferredAudio(), "GOANIME_MIRURO_AUDIO=%q", tt.env)
+		t.Setenv("ANILOOM_MIRURO_AUDIO", tt.env)
+		assert.Equal(t, tt.want, preferredAudio(), "ANILOOM_MIRURO_AUDIO=%q", tt.env)
 	}
 }
 
@@ -868,7 +868,7 @@ func subtitleURLs(t *testing.T, raw string) []string {
 }
 
 func TestGetEpisodeStreamURLPicksTheFirstSoftSubbedProviderTheSiteRanks(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	s := newStub(t, nil)
 	got, meta, err := NewClientForTest(s.srv.URL).GetEpisodeStreamURL(context.Background(), episodeURL(s, "1"), "best")
 	require.NoError(t, err)
@@ -883,7 +883,7 @@ func TestGetEpisodeStreamURLPicksTheFirstSoftSubbedProviderTheSiteRanks(t *testi
 }
 
 func TestGetEpisodeStreamURLFallsBackWhenAMirrorRefuses(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	s := newStub(t, func(_ string, fx *fixture) {
 		c := fx.cdn["sun"]
 		c.refuse = true
@@ -899,7 +899,7 @@ func TestGetEpisodeStreamURLFallsBackWhenAMirrorRefuses(t *testing.T) {
 }
 
 func TestGetEpisodeStreamURLSendsTheHeadersEachCDNWants(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	// Drop the Origin from sun's server: the CDN refuses, and the next
 	// provider plays. This is the one rule a parser test alone cannot see.
 	s := newStub(t, func(base string, fx *fixture) {
@@ -914,7 +914,7 @@ func TestGetEpisodeStreamURLSendsTheHeadersEachCDNWants(t *testing.T) {
 }
 
 func TestGetEpisodeStreamURLHonoursTheAudioPreference(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "dub")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "dub")
 	s := newStub(t, nil)
 	got, meta, err := NewClientForTest(s.srv.URL).GetEpisodeStreamURL(context.Background(), episodeURL(s, "1"), "best")
 	require.NoError(t, err)
@@ -935,7 +935,7 @@ func TestGetEpisodeStreamURLHonoursTheAudioPreference(t *testing.T) {
 }
 
 func TestGetEpisodeStreamURLSelectsTheRequestedQuality(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	s := newStub(t, nil)
 	c := NewClientForTest(s.srv.URL)
 	tests := map[string]string{
@@ -955,7 +955,7 @@ func TestGetEpisodeStreamURLSelectsTheRequestedQuality(t *testing.T) {
 }
 
 func TestGetEpisodeStreamURLFailures(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	_, _, err := NewClientForTest("http://unused.example").GetEpisodeStreamURL(context.Background(), "https://miruro.cx/watch/"+bebopID+"/x", "best")
 	assert.ErrorContains(t, err, "no ?ep=")
 
@@ -989,7 +989,7 @@ func TestGetEpisodeStreamURLFailures(t *testing.T) {
 }
 
 func TestGetEpisodeStreamURLStopsAfterMaxCandidates(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	var probes atomic.Int32
 	s := newStub(t, func(base string, fx *fixture) {
 		var servers []any
@@ -1012,7 +1012,7 @@ func TestGetEpisodeStreamURLStopsAfterMaxCandidates(t *testing.T) {
 }
 
 func TestGetEpisodeStreamURLHonoursCancellation(t *testing.T) {
-	t.Setenv("GOANIME_MIRURO_AUDIO", "")
+	t.Setenv("ANILOOM_MIRURO_AUDIO", "")
 	s := newStub(t, nil)
 	c := NewClientForTest(s.srv.URL)
 	ctx, cancel := context.WithCancel(context.Background())

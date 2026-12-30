@@ -1036,7 +1036,7 @@ func TestRegressionHomeViewMetadata(t *testing.T) {
 	m := regHome{continues: true}.build()
 	v := m.View()
 	assert.True(t, v.AltScreen)
-	assert.Equal(t, "GoAnime", v.WindowTitle)
+	assert.Equal(t, "AniLoom", v.WindowTitle)
 }
 
 func TestRegressionSearchHomeWithRunnerAnswers(t *testing.T) {

@@ -1,7 +1,7 @@
 //go:build ignore
 
 // Command server stands in for the AnimeFire API while the README demo is
-// recorded (see demo.tape). It is not part of GoAnime.
+// recorded (see demo.tape). It is not part of AniLoom.
 //
 // The catalog lists only works in the public domain, and every title plays
 // the same locally generated test pattern, which has no audio track. The
@@ -42,7 +42,7 @@ type work struct {
 
 // Japanese animated shorts published before 1931, which are in the public
 // domain in Japan and in the United States. They are listed on AniList, so
-// GoAnime's metadata lookup finds them as it would a real result.
+// AniLoom's metadata lookup finds them as it would a real result.
 var catalog = []work{
 	{id: "namakura-gatana", title: "Namakura Gatana", credit: "Jun'ichi Kouchi", year: "1917"},
 	{id: "saru-to-kani-no-gassen", title: "Saru to Kani no Gassen", credit: "Seitaro Kitayama", year: "1917"},
@@ -75,7 +75,7 @@ type stream struct {
 
 // anime describes a work the way the API does. The films are silent, with
 // intertitles, so they are listed as subtitled ("Legendado"). Only the year of
-// release is known for certain, and the year is all GoAnime reads from
+// release is known for certain, and the year is all AniLoom reads from
 // published_at.
 func (w work) anime() anime {
 	return anime{

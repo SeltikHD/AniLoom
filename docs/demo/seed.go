@@ -2,7 +2,7 @@
 
 // Command seed fills the throwaway HOME's watch history with CONTINUE and
 // RECENT examples so the README demo opens on a lived-in SEARCH home screen
-// (see demo.tape). It is not part of GoAnime.
+// (see demo.tape). It is not part of AniLoom.
 //
 // Every row points at the public-domain shorts server.go serves, and every
 // title plays the same silent test pattern, so the recording neither shows
@@ -17,7 +17,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tracking"
+	"aniloom.local/aniloom/internal/tracking"
 )
 
 func main() {

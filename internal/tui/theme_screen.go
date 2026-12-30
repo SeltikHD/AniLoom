@@ -9,7 +9,7 @@ import (
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
 // themeKey opens the THEMES screen from the home screen; ctrl+t does the same
@@ -216,7 +216,7 @@ func (p *themePanel) reread() bool {
 	bad := len(p.host.Problems())
 	switch {
 	case bad > 0 && p.status == "":
-		p.status, p.statusBad = fmt.Sprintf(uiText("Reloaded. %d theme file(s) have problems: run goanime -list-themes.", "Recarregado. %d arquivo(s) de tema com problemas: rode goanime -list-themes."), bad), true
+		p.status, p.statusBad = fmt.Sprintf(uiText("Reloaded. %d theme file(s) have problems: run aniloom -list-themes.", "Recarregado. %d arquivo(s) de tema com problemas: rode aniloom -list-themes."), bad), true
 	case p.status == "":
 		p.status, p.statusBad = uiText("Theme files reloaded", "Arquivos de tema recarregados"), false
 	}

@@ -10,18 +10,18 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/metadata"
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers/metadata"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // alternateSources lists the sources that could still carry a title, excluding
 // the one that just failed and any source the search does not reach — turned
-// off via GOANIME_DISABLED_SOURCES, or shipped off by default (Goyabu) and not
+// off via ANILOOM_DISABLED_SOURCES, or shipped off by default (Goyabu) and not
 // opted back in. Suggesting a source the user cannot find in
 // the results would only send them looking for it.
 //
@@ -145,7 +145,7 @@ var noticeOnNextPicker = tui.NoticeOnNextPicker
 //
 // TopCine is never offered and folds into StartFlix: it plays through the
 // same panel, so suggesting both reads as two places when there is one.
-// Sources turned off by GOANIME_DISABLED_SOURCES are dropped, the same way
+// Sources turned off by ANILOOM_DISABLED_SOURCES are dropped, the same way
 // alternateSources drops them.
 func alternateMovieSources(current string) []string {
 	if strings.EqualFold(current, string(apisource.TopCine)) {

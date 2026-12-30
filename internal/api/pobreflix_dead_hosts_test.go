@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/startflix"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/startflix"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -71,7 +71,7 @@ func TestPobreflixDeadHostsKeepsTitleAndExplains(t *testing.T) {
 	pbClientFn = func() *pobreflix.Client { return pbTitleClient(t, srv) }
 	t.Cleanup(func() { pbClientFn = prevPB })
 	// The panel base is where MoviePanel points Pobreflix movies by IMDb id.
-	t.Setenv("GOANIME_STARTFLIX_PANEL_URL", srv.URL)
+	t.Setenv("ANILOOM_STARTFLIX_PANEL_URL", srv.URL)
 
 	anime := &models.Anime{
 		Name:      "Todo Poderoso",

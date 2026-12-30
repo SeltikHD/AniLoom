@@ -23,7 +23,7 @@ func TestFriendlyWordsFileProblemsForABeginner(t *testing.T) {
 		{"favorites: rename: read-only file system", "Check that the folder is not read-only"},
 		{"favorites: write: no space left on device", "the disk is full"},
 		{"favorites: favorites.json is damaged and could not be set aside: rename: permission denied", "damaged and could not be moved aside"},
-		{"favorites: favorites.json was written by a newer GoAnime; update to change it", "Update GoAnime to change them"},
+		{"favorites: favorites.json was written by a newer AniLoom; update to change it", "Update AniLoom to change them"},
 		{"favorites: something odd", "could not save your lists (something odd)"},
 	} {
 		got := friendly(errors.New(tc.err))

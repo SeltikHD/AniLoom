@@ -11,10 +11,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // AnimeFire is read through its JSON API, not by scraping pages.
@@ -51,7 +51,7 @@ const defaultAPIBase = "https://api.animefire.one"
 // when it moves again an env var repairs an installed binary without waiting
 // for a release. It also lets a test drive the whole client against an httptest
 // server instead of the live API.
-const apiBaseEnvOverride = "GOANIME_ANIMEFIRE_API"
+const apiBaseEnvOverride = "ANILOOM_ANIMEFIRE_API"
 
 // resolveAPIBase returns the API origin to talk to.
 func resolveAPIBase() string {
@@ -68,7 +68,7 @@ const apiVersion = "3"
 // siteBase is the human-facing site, used to build the URLs carried in
 // models.Anime.URL / models.Episode.URL.
 //
-// Those fields are the only channel this scraper has to the rest of GoAnime,
+// Those fields are the only channel this scraper has to the rest of AniLoom,
 // which passes them back to it later (GetAnimeEpisodes, GetEpisodeStreamURL).
 // They could hold a bare id, but a real page URL costs nothing and stays
 // meaningful for anyone reading a log or a bookmark.
@@ -408,7 +408,7 @@ func (c *AnimefireClient) streamAPI(episodeURL string) (string, error) {
 
 // orderStreams lists the tracks worth trying, in the order to try them.
 //
-// The API returns one entry per audio track, and GoAnime's audience is
+// The API returns one entry per audio track, and AniLoom's audience is
 // Brazilian, so a dubbed track comes first when both exist — the same
 // preference the language tags elsewhere in the app encode. Offline entries
 // are dropped: the API still lists them, but they have nothing behind them.

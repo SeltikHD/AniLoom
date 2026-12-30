@@ -249,21 +249,21 @@ func winCandFailures(fn winCandFn) []string {
 	env := map[string]string{
 		"ProgramFiles": "PF", "ProgramFiles(x86)": "PF86", "LOCALAPPDATA": "LA", "USERPROFILE": "UP",
 	}
-	eq("everything set", fn(j("X", "goanime.exe"), env), []string{
+	eq("everything set", fn(j("X", "aniloom.exe"), env), []string{
 		j("X", "bin", "mpv.exe"), j("X", "mpv.exe"),
-		j("PF", "GoAnime", "bin", "mpv.exe"), j("PF", "mpv", "mpv.exe"), j("PF", "mpv.net", "mpv.exe"),
-		j("PF86", "GoAnime", "bin", "mpv.exe"), j("PF86", "mpv", "mpv.exe"),
-		j("LA", "Programs", "GoAnime", "bin", "mpv.exe"),
+		j("PF", "AniLoom", "bin", "mpv.exe"), j("PF", "mpv", "mpv.exe"), j("PF", "mpv.net", "mpv.exe"),
+		j("PF86", "AniLoom", "bin", "mpv.exe"), j("PF86", "mpv", "mpv.exe"),
+		j("LA", "Programs", "AniLoom", "bin", "mpv.exe"),
 		j("UP", "scoop", "apps", "mpv", "current", "mpv.exe"), j("UP", "scoop", "shims", "mpv.exe"),
 	})
 	eq("nothing known", fn("", map[string]string{}), nil)
-	eq("only the executable", fn(j("X", "goanime.exe"), nil), []string{j("X", "bin", "mpv.exe"), j("X", "mpv.exe")})
+	eq("only the executable", fn(j("X", "aniloom.exe"), nil), []string{j("X", "bin", "mpv.exe"), j("X", "mpv.exe")})
 	eq("only scoop", fn("", map[string]string{"USERPROFILE": "UP"}), []string{
 		j("UP", "scoop", "apps", "mpv", "current", "mpv.exe"), j("UP", "scoop", "shims", "mpv.exe")})
 	eq("only program files x86", fn("", map[string]string{"ProgramFiles(x86)": "PF86"}), []string{
-		j("PF86", "GoAnime", "bin", "mpv.exe"), j("PF86", "mpv", "mpv.exe")})
+		j("PF86", "AniLoom", "bin", "mpv.exe"), j("PF86", "mpv", "mpv.exe")})
 	eq("only local app data", fn("", map[string]string{"LOCALAPPDATA": "LA"}), []string{
-		j("LA", "Programs", "GoAnime", "bin", "mpv.exe")})
+		j("LA", "Programs", "AniLoom", "bin", "mpv.exe")})
 	return bad
 }
 
@@ -368,9 +368,9 @@ func locateAllCases() []locateAllCase {
 		{name: "directories are skipped", files: map[string]modeInfo{"/a/mpv": {dir: true, mode: 0o755}, "/b/mpv": exec755}, candidates: abc, execBit: true, want: []string{"/b/mpv"}},
 		{name: "unix needs the exec bit", files: map[string]modeInfo{"/a/mpv": {mode: 0o644}, "/b/mpv": exec755}, candidates: abc, execBit: true, want: []string{"/b/mpv"}},
 		{name: "windows ignores the exec bit", files: map[string]modeInfo{"/a/mpv": {mode: 0o644}}, candidates: abc, execBit: false, want: []string{"/a/mpv"}},
-		{name: "windows paths differing in case are one mpv", onPath: `C:\GoAnime\bin\mpv.exe`, files: map[string]modeInfo{`c:\goanime\bin\mpv.exe`: exec755}, candidates: []string{`c:\goanime\bin\mpv.exe`}, foldCase: true, want: []string{`C:\GoAnime\bin\mpv.exe`}},
+		{name: "windows paths differing in case are one mpv", onPath: `C:\AniLoom\bin\mpv.exe`, files: map[string]modeInfo{`c:\aniloom\bin\mpv.exe`: exec755}, candidates: []string{`c:\aniloom\bin\mpv.exe`}, foldCase: true, want: []string{`C:\AniLoom\bin\mpv.exe`}},
 		{name: "case matters where the file system cares", onPath: "/A/mpv", files: map[string]modeInfo{"/a/mpv": exec755}, candidates: []string{"/a/mpv"}, execBit: true, want: []string{"/A/mpv", "/a/mpv"}},
-		{name: "a PATH stub does not hide the installer's mpv", onPath: `C:\Users\n\AppData\Local\Microsoft\WindowsApps\mpv.exe`, files: map[string]modeInfo{`C:\Program Files\GoAnime\bin\mpv.exe`: exec755}, candidates: []string{`C:\Program Files\GoAnime\bin\mpv.exe`}, want: []string{`C:\Users\n\AppData\Local\Microsoft\WindowsApps\mpv.exe`, `C:\Program Files\GoAnime\bin\mpv.exe`}},
+		{name: "a PATH stub does not hide the installer's mpv", onPath: `C:\Users\n\AppData\Local\Microsoft\WindowsApps\mpv.exe`, files: map[string]modeInfo{`C:\Program Files\AniLoom\bin\mpv.exe`: exec755}, candidates: []string{`C:\Program Files\AniLoom\bin\mpv.exe`}, want: []string{`C:\Users\n\AppData\Local\Microsoft\WindowsApps\mpv.exe`, `C:\Program Files\AniLoom\bin\mpv.exe`}},
 	}
 }
 

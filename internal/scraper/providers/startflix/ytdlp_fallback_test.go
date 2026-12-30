@@ -5,10 +5,10 @@ import (
 	"testing"
 )
 
-// The generic yt-dlp fallback rescues titles offered only on hosts GoAnime
+// The generic yt-dlp fallback rescues titles offered only on hosts AniLoom
 // has no dedicated resolver for: the first extracted direct URL wins.
 func TestResolveStreamYtDlpFallback(t *testing.T) {
-	t.Setenv("GOANIME_YTDLP_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_YTDLP_FALLBACK_TEST", "1")
 	old := ytdlpResolveFn
 	t.Cleanup(func() { ytdlpResolveFn = old })
 	ytdlpResolveFn = func(_ context.Context, playerURL, _ string) string {

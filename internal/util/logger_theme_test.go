@@ -28,7 +28,7 @@ func TestConsoleLogLevelsUseTheSiteColors(t *testing.T) {
 	assert.Contains(t, out, "48;2;163;0;31", "ERROR is the crimson notice block")
 	assert.Contains(t, out, "ERROR", "the level is still spelled out")
 	for _, line := range strings.Split(strings.TrimSpace(out), "\n") {
-		assert.Contains(t, line, "GoAnime", "every line keeps the GoAnime block")
+		assert.Contains(t, line, "AniLoom", "every line keeps the AniLoom block")
 	}
 }
 

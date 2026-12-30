@@ -299,7 +299,7 @@ func TestSearchHomeView(t *testing.T) {
 	_, _ = model.Update(tea.WindowSizeMsg{Width: 120, Height: 31})
 	view := ansi.Strip(model.View().Content)
 
-	assert.Contains(t, view, "GOANIME")
+	assert.Contains(t, view, "ANILOOM")
 	assert.Contains(t, view, "SEARCH")
 	assert.Contains(t, view, "6 sources on")
 	assert.Contains(t, view, "ALL")
@@ -331,7 +331,7 @@ func TestSearchHomeViewPlain(t *testing.T) {
 
 	assert.Contains(t, view, "CONTINUE")
 	assert.NotContains(t, view, "再開", "plain hides Japanese glosses")
-	assert.NotContains(t, view, "ゴーアニメ")
+	assert.NotContains(t, view, "アニルーム")
 	assert.Contains(t, view, ">", "plain cursor is ASCII")
 }
 
@@ -343,7 +343,7 @@ func TestSearchHomeEmpty(t *testing.T) {
 	assert.True(t, model.focusInput)
 	_, _ = model.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
 	view := ansi.Strip(model.View().Content)
-	assert.Contains(t, view, "GOANIME")
+	assert.Contains(t, view, "ANILOOM")
 	assert.NotContains(t, view, "CONTINUE")
 	assert.NotContains(t, view, "RECENT")
 }

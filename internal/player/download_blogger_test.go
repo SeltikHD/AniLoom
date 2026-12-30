@@ -1,10 +1,10 @@
 package player
 
 import (
+	"aniloom.local/aniloom/internal/rangedl"
 	"bytes"
 	"errors"
 	"fmt"
-	"github.com/alvarorichard/Goanime/v2/internal/rangedl"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
+	"aniloom.local/aniloom/internal/util"
 	charmlog "charm.land/log/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )

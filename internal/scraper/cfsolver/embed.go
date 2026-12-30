@@ -10,21 +10,21 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // A release build carries the cfsolve binary for its own platform inside the
-// GoAnime executable, so the tool needs no download and works offline. The
+// AniLoom executable, so the tool needs no download and works offline. The
 // release and CI workflows build cfsolve's latest commit, take that commit's
 // profile and copy the binary into embedded/ under its release asset name
 // before "go build"; a development build finds the folder empty and keeps
 // looking for an installed binary or downloading one.
-// The binary is unpacked on first use into GoAnime's config folder.
+// The binary is unpacked on first use into AniLoom's config folder.
 
 //go:embed all:embedded
 var embeddedFS embed.FS
 
-// EnsureEmbedded unpacks the bundled cfsolve into GoAnime's config folder and
+// EnsureEmbedded unpacks the bundled cfsolve into AniLoom's config folder and
 // returns its path. It reports false when this build carries none or the
 // folder cannot be written; callers then fall back to the other ways of
 // finding the tool.
@@ -33,7 +33,7 @@ func EnsureEmbedded() (string, bool) {
 	if err != nil {
 		return "", false
 	}
-	path, err := unpackEmbedded(embeddedFS, "embedded", runtime.GOOS, runtime.GOARCH, filepath.Join(cfg, "goanime", "cfsolve"))
+	path, err := unpackEmbedded(embeddedFS, "embedded", runtime.GOOS, runtime.GOARCH, filepath.Join(cfg, "aniloom", "cfsolve"))
 	if err != nil {
 		util.Debug("cfsolve: bundled binary not unpacked", "err", err)
 		return "", false
@@ -44,8 +44,8 @@ func EnsureEmbedded() (string, bool) {
 // unpackEmbedded writes the platform's binary from fsys into dir, unless the
 // file already there holds exactly those bytes (it is only ever written whole,
 // by a rename). A file of the same size is not enough: two cfsolve builds can
-// have the same size, and a stale one (an older GoAnime's bundle, a download,
-// a local build) is refused by this GoAnime's profile. It returns "" with no
+// have the same size, and a stale one (an older AniLoom's bundle, a download,
+// a local build) is refused by this AniLoom's profile. It returns "" with no
 // error when fsys holds no binary for the platform.
 func unpackEmbedded(fsys fs.FS, root, goos, goarch, dir string) (string, error) {
 	asset, ok := assetName(goos, goarch)
@@ -102,7 +102,7 @@ const compareChunk = 256 << 10
 // size is not read at all. On an SSD the whole comparison of a 20 MB binary
 // takes a few milliseconds.
 func sameFileContent(path string, data []byte) bool {
-	f, err := os.Open(path) // #nosec G304 -- GoAnime's own config folder
+	f, err := os.Open(path) // #nosec G304 -- AniLoom's own config folder
 	if err != nil {
 		return false
 	}

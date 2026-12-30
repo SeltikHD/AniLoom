@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
+	apisource "aniloom.local/aniloom/internal/api/source"
 )
 
 func TestRegistryKindsForSource(t *testing.T) {

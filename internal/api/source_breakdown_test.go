@@ -3,7 +3,7 @@ package api
 // Regression suite for the "Source breakdown" diagnostic bug.
 //
 // Discovered:  2026-04-26 — user-supplied debug log
-//              ("===== GoAnime Debug Session — 2026-04-26 18:19:11 =====")
+//              ("===== AniLoom Debug Session — 2026-04-26 18:19:11 =====")
 //              showed `Source breakdown AnimeFire=0` while the same session
 //              logged `Search results received source=Animefire.io count=10`.
 // Fixed:       2026-04-28 — commit 39f17db
@@ -29,7 +29,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 )
 

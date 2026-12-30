@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
 var evangelionThemes = []string{"evangelion", "evangelion-unit01", "evangelion-unit02"}
@@ -22,7 +22,7 @@ func TestEvangelionThemesDrawHazardStripes(t *testing.T) {
 		assert.True(t, CurrentTheme().NERV, name)
 		assert.True(t, ThemeIsDark(), name)
 	}
-	for _, name := range []string{"goanime", "dracula", "high-contrast"} {
+	for _, name := range []string{"aniloom", "dracula", "high-contrast"} {
 		require.NoError(t, SetActiveTheme(name))
 		assert.False(t, CurrentTheme().NERV, name)
 	}

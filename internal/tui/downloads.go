@@ -9,9 +9,9 @@ import (
 	"slices"
 	"strings"
 
+	"aniloom.local/aniloom/internal/downloads"
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
 )
 
 // Wired once by main. The library works without network providers or a tracker.
@@ -285,7 +285,7 @@ func (m *downloadBrowser) confirmKey(key string) tea.Cmd {
 		if m.lib.Override != "" {
 			m.status = uiText("Saved for next run. -o is active.", "Salva para a próxima execução. -o está ativo.")
 		} else if m.lib.Env != "" {
-			m.status = uiText("Saved. GOANIME_DOWNLOAD_DIR still wins.", "Salva. GOANIME_DOWNLOAD_DIR tem prioridade.")
+			m.status = uiText("Saved. ANILOOM_DOWNLOAD_DIR still wins.", "Salva. ANILOOM_DOWNLOAD_DIR tem prioridade.")
 		}
 		return m.Init()
 	}

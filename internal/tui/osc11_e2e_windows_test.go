@@ -21,7 +21,7 @@ import (
 // It injects events with WriteConsoleInputW the way the OS delivers keystrokes,
 // runs queryBackgroundWindows against the live queue, and prints verdicts.
 // The parent re-executes this same test binary with
-// -test.run=TestOsc11E2EChildProcess and GOANIME_OSC11_E2E=<scenario>
+// -test.run=TestOsc11E2EChildProcess and ANILOOM_OSC11_E2E=<scenario>
 // and grades the child's stdout.
 //
 // Scenario timing is tuned so events land DURING the probe: the crash-then-freeze
@@ -111,11 +111,11 @@ func e2eQueueChars(t *testing.T, h windows.Handle) string {
 
 // TestOsc11E2EChildProcess is the child payload; never selected in the parent.
 func TestOsc11E2EChildProcess(t *testing.T) {
-	scenario := os.Getenv("GOANIME_OSC11_E2E")
+	scenario := os.Getenv("ANILOOM_OSC11_E2E")
 	if scenario == "" {
 		return // parent: not our run
 	}
-	os.Unsetenv("GOANIME_OSC11_E2E")
+	os.Unsetenv("ANILOOM_OSC11_E2E")
 
 	if r1, _, err := procAllocConsole.Call(); r1 == 0 {
 		t.Fatalf("AllocConsole: %v", err)
@@ -211,7 +211,7 @@ func TestOsc11E2EChildProcess(t *testing.T) {
 func runE2EChild(t *testing.T, scenario, expect string) {
 	t.Helper()
 	cmd := exec.Command(os.Args[0], "-test.run=TestOsc11E2EChildProcess", "-test.timeout=60s")
-	cmd.Env = append(os.Environ(), "GOANIME_OSC11_E2E="+scenario)
+	cmd.Env = append(os.Environ(), "ANILOOM_OSC11_E2E="+scenario)
 	// DETACHED_PROCESS: the child starts with NO console, so its
 	// AllocConsole call creates a fresh conhost of its own. Stdout/stderr
 	// stay piped so the parent can read the verdict markers.

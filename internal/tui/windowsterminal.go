@@ -5,11 +5,11 @@ import (
 	"strings"
 )
 
-// windowsTerminalLaunch reports whether GoAnime should hand this process to a
+// windowsTerminalLaunch reports whether AniLoom should hand this process to a
 // Windows Terminal window.
 //
 // Only a standalone launch qualifies: a classic conhost window (not a ConPTY
-// host such as Windows Terminal, VS Code or WezTerm), with GoAnime as the only
+// host such as Windows Terminal, VS Code or WezTerm), with AniLoom as the only
 // process attached to that console (no shell holding it open), and an
 // interactive stdin/stdout. A shell in the same console means the user already
 // chose a terminal, and pipes or CI runs have nobody to show a window to.
@@ -19,22 +19,22 @@ func windowsTerminalLaunch(goos string, env []string, interactive, classic, sole
 	}
 	// The child carries WT_SESSION from Windows Terminal. The extra marker
 	// protects the relaunch if a host ever fails to set it.
-	if envValue(env, "WT_SESSION") != "" || envValue(env, "GOANIME_WT_RELAUNCH") != "" {
+	if envValue(env, "WT_SESSION") != "" || envValue(env, "ANILOOM_WT_RELAUNCH") != "" {
 		return false
 	}
 	return !windowsTerminalDisabled(env)
 }
 
-// windowsTerminalOptOuts are the GOANIME_TERMINAL values that keep the classic
+// windowsTerminalOptOuts are the ANILOOM_TERMINAL values that keep the classic
 // console. The launch table and its meta-tests iterate this list, so a new
 // alias cannot be added without a scenario.
 var windowsTerminalOptOuts = []string{"conhost", "classic", "off", "0", "false", "no"}
 
-// windowsTerminalDisabled reports whether GOANIME_TERMINAL opts out of the
+// windowsTerminalDisabled reports whether ANILOOM_TERMINAL opts out of the
 // Windows Terminal relaunch, for users who prefer the classic console (or run
 // a host whose ConPTY detection is wrong).
 func windowsTerminalDisabled(env []string) bool {
-	return slices.Contains(windowsTerminalOptOuts, strings.ToLower(envValue(env, "GOANIME_TERMINAL")))
+	return slices.Contains(windowsTerminalOptOuts, strings.ToLower(envValue(env, "ANILOOM_TERMINAL")))
 }
 
 // windowsTerminalNotice identifies a handoff message. Tests use the codes to
@@ -52,15 +52,15 @@ const (
 func windowsTerminalNoticeMessage(notice windowsTerminalNotice) string {
 	switch notice {
 	case terminalNoticeMissing:
-		return "GoAnime: Windows Terminal is missing; installing it for this user..."
+		return "AniLoom: Windows Terminal is missing; installing it for this user..."
 	case terminalNoticeAliasDisabled:
-		return "GoAnime: Windows Terminal is installed but its wt.exe alias is disabled; using a private copy."
+		return "AniLoom: Windows Terminal is installed but its wt.exe alias is disabled; using a private copy."
 	case terminalNoticeInstallFailed:
-		return "GoAnime: Windows Terminal could not be installed; continuing in the classic console. Set GOANIME_TERMINAL=conhost to skip this check."
+		return "AniLoom: Windows Terminal could not be installed; continuing in the classic console. Set ANILOOM_TERMINAL=conhost to skip this check."
 	case terminalNoticeStartFailed:
-		return "GoAnime: could not start Windows Terminal; continuing in the classic console."
+		return "AniLoom: could not start Windows Terminal; continuing in the classic console."
 	default:
-		return "GoAnime: continuing in the classic console."
+		return "AniLoom: continuing in the classic console."
 	}
 }
 
@@ -139,7 +139,7 @@ func windowsTerminalHandoff(steps windowsTerminalHandoffSteps) bool {
 //	wt -w -1 new-tab -d <cwd> -- <exe> <args...>
 //
 // `-w -1` forces a new window even when the user configured Windows Terminal
-// to reuse the last one, and `--` keeps option-like GoAnime arguments
+// to reuse the last one, and `--` keeps option-like AniLoom arguments
 // (--debug, -h, --update) out of wt's own parser. Semicolons separate wt
 // commands and are escaped, since `--` does not protect them.
 func windowsTerminalArgs(exe, cwd string, args []string) []string {

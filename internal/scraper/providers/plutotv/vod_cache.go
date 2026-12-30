@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // Each registered VOD has immutable segment URLs. Keep recently read segments

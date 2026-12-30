@@ -73,7 +73,7 @@ func TestJapaneseFontCascadeAcrossSessions(t *testing.T) {
 
 		// Whatever the probes said, the env override draws — how a user who
 		// insists pushes through a probe that cannot answer.
-		got = resolveJapanese([]string{"GOANIME_JAPANESE=1"}, machine.probes())
+		got = resolveJapanese([]string{"ANILOOM_JAPANESE=1"}, machine.probes())
 		assert.True(t, got, "the override wins over the cascade without asking again")
 	})
 }

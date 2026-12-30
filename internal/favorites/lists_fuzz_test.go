@@ -14,7 +14,7 @@ import (
 )
 
 // weirdDocuments are the structured seeds of FuzzListsFile: JSON that parses
-// but is not what GoAnime writes. They are also run as a plain test.
+// but is not what AniLoom writes. They are also run as a plain test.
 func weirdDocuments() map[string]string {
 	var many strings.Builder
 	many.WriteString(`{"version":1,"lists":[`)

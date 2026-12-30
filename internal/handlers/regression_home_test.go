@@ -23,12 +23,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
-	"github.com/alvarorichard/Goanime/v2/internal/suggest"
-	"github.com/alvarorichard/Goanime/v2/internal/tracking"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/favorites"
+	"aniloom.local/aniloom/internal/suggest"
+	"aniloom.local/aniloom/internal/tracking"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -225,7 +225,7 @@ func TestRegressionHomeFavoritesUnavailableIsSilent(t *testing.T) {
 
 		got := regCapture(t, "")
 
-		// frozen: a favorites file from a newer GoAnime shows an empty list
+		// frozen: a favorites file from a newer AniLoom shows an empty list
 		// and says nothing about it; removing then fails with the newer-file error.
 		assert.Nil(t, got.Favorites)
 		assert.Equal(t, "", got.Notice)

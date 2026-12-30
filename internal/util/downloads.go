@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/downloads"
+	"aniloom.local/aniloom/internal/downloads"
 )
 
 // DownloadLibrary is shared by the CLI, the picker and all path builders.

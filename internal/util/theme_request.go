@@ -2,7 +2,7 @@ package util
 
 import "errors"
 
-// ThemeAction is what a theme flag asks GoAnime to do before it exits.
+// ThemeAction is what a theme flag asks AniLoom to do before it exits.
 type ThemeAction int
 
 const (

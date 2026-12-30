@@ -13,15 +13,15 @@ import (
 	"sync"
 	"time"
 
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/util/jsonx"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
 )
 
 const (
 	// DefaultBase is the catalog host. The number in the name is a mirror
-	// generation (topcine3), so GOANIME_TOPCINE_URL can repoint it without
+	// generation (topcine3), so ANILOOM_TOPCINE_URL can repoint it without
 	// waiting for a release.
 	DefaultBase = "https://topcine3.site"
 
@@ -46,7 +46,7 @@ type Client struct {
 
 // NewClient builds a client. It performs no network I/O.
 func NewClient() *Client {
-	base := strings.TrimRight(strings.TrimSpace(os.Getenv("GOANIME_TOPCINE_URL")), "/")
+	base := strings.TrimRight(strings.TrimSpace(os.Getenv("ANILOOM_TOPCINE_URL")), "/")
 	if base == "" {
 		base = DefaultBase
 	}

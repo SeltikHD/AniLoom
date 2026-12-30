@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/cfsolver"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/scraper/cfsolver"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // Goyabu now sits behind a Cloudflare managed challenge.
@@ -88,7 +88,7 @@ const (
 
 	// clearanceStateFile remembers a solved challenge across runs.
 	//
-	// Without it every `goanime` pays for a solve, because the clearance lived
+	// Without it every `aniloom` pays for a solve, because the clearance lived
 	// only in memory. That cost more than the seconds it took: the search
 	// fan-out returns once the first source answers plus a short straggler
 	// grace, and a ~6s solve never fit inside it — so Goyabu was searched,
@@ -164,7 +164,7 @@ func clearanceStatePath() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(dir, "goanime", clearanceStateFile)
+	return filepath.Join(dir, "aniloom", clearanceStateFile)
 }
 
 // clearanceMaxAge discards state we kept too long. cf_clearance has its own

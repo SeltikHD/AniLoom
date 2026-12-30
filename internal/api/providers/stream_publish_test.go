@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -613,14 +613,14 @@ func TestFetchStreamRejectsANilAnime(t *testing.T) {
 
 func TestFetchStreamRefusesAnUnrecognizedSourceWhenStrict(t *testing.T) {
 	cleanPlayback(t)
-	t.Setenv("GOANIME_STRICT_SOURCE", "1")
+	t.Setenv("ANILOOM_STRICT_SOURCE", "1")
 	stub := &fetchStub{desc: goyabuDesc(), stream: richStream()}
 	t.Cleanup(source.SwapRegistryForTesting(stub))
 
 	_, err := FetchStream(context.Background(), &models.Episode{}, &models.Anime{Name: "Mystery", URL: "https://unknown.example/x"}, "")
 
 	require.Error(t, err)
-	assert.ErrorContains(t, err, "GOANIME_STRICT_SOURCE", "the strict mode is what refused it, not a missing source")
+	assert.ErrorContains(t, err, "ANILOOM_STRICT_SOURCE", "the strict mode is what refused it, not a missing source")
 	assert.Zero(t, stub.calls, "nothing is guessed")
 }
 

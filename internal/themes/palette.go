@@ -1,4 +1,4 @@
-// Package themes holds GoAnime's color themes: the palette every screen is
+// Package themes holds AniLoom's color themes: the palette every screen is
 // drawn from, the built-in themes, the format of a theme file the user writes,
 // and where the choice is saved. It knows nothing about lipgloss or bubbletea,
 // so the TUI turns a Palette into styles and every rule here is testable with

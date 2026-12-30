@@ -9,11 +9,11 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util/jsonx"
+	"aniloom.local/aniloom/internal/util/jsonx"
 )
 
 const (
-	// preferenceFile holds the theme the user picked, inside the goanime config
+	// preferenceFile holds the theme the user picked, inside the aniloom config
 	// folder.
 	preferenceFile    = "theme.json"
 	preferenceVersion = 1
@@ -56,10 +56,10 @@ func (s Store) root() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("themes: no config folder: %w", err)
 	}
-	return filepath.Join(dir, "goanime"), nil
+	return filepath.Join(dir, "aniloom"), nil
 }
 
-// Dir is the folder of the user's theme files: <user config dir>/goanime/themes.
+// Dir is the folder of the user's theme files: <user config dir>/aniloom/themes.
 func (s Store) Dir() (string, error) {
 	root, err := s.root()
 	if err != nil {
@@ -101,7 +101,7 @@ func (s Store) LoadPreference() (string, error) {
 		return "", fmt.Errorf("theme preference: %s is not valid: %w", path, err)
 	}
 	if doc.Version > preferenceVersion {
-		return "", fmt.Errorf("theme preference: %s is version %d, this GoAnime reads up to %d", path, doc.Version, preferenceVersion)
+		return "", fmt.Errorf("theme preference: %s is version %d, this AniLoom reads up to %d", path, doc.Version, preferenceVersion)
 	}
 	return CanonicalName(doc.Theme), nil
 }

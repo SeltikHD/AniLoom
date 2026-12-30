@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // AnimeID extracts the numeric anime id from a permalink, or accepts a bare id.
@@ -65,9 +65,9 @@ const (
 )
 
 // preferredAudio returns the audio track to try first. Subtitled by default;
-// GOANIME_HIANIME_AUDIO accepts "sub"/"jpn" or "dub"/"eng".
+// ANILOOM_HIANIME_AUDIO accepts "sub"/"jpn" or "dub"/"eng".
 func preferredAudio() string {
-	switch strings.ToLower(strings.TrimSpace(os.Getenv("GOANIME_HIANIME_AUDIO"))) {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("ANILOOM_HIANIME_AUDIO"))) {
 	case "dub", "dubbed", "eng":
 		return audioDub
 	default:

@@ -15,7 +15,7 @@ import (
 // hidden per rune, so one missing face never stocks a whole screen with
 // boxes.
 
-// flavorRunes are the single runes GoAnime draws outside the Japanese
+// flavorRunes are the single runes AniLoom draws outside the Japanese
 // glosses. A glyph newly used in a screen string must be added here, or the
 // probes cannot ask about it and TestGlyphFontCoversEveryDecorativeGlyph
 // rejects the change.
@@ -75,7 +75,7 @@ func EnsureGlyphsDetected() {
 	glyphOnce.Do(func() { glyphCoverage = decorativeCoverage() })
 }
 
-// GlyphCovered reports whether the console drawing GoAnime has a font for
+// GlyphCovered reports whether the console drawing AniLoom has a font for
 // the glyph r. A probe that cannot answer keeps the glyph on, like every
 // probe that cannot answer — except classic consoles, which never fall back
 // for a missing glyph and so degrade to ASCII.
@@ -93,7 +93,7 @@ func GlyphCovered(r rune) bool {
 
 // drawGlyph returns fancy when the console has a font for its first rune and
 // plain otherwise — exactly the fallback plain mode draws, so no console
-// shows a box for a glyph GoAnime prints.
+// shows a box for a glyph AniLoom prints.
 func drawGlyph(fancy, plain string) string {
 	if Plain() {
 		return plain

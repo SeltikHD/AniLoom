@@ -6,10 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/tr1xem/go-discordrpc/client"
 )
 
 // stubRPC implements rpcClient for tests.
@@ -20,7 +19,7 @@ type stubRPC struct {
 	loginCount      int
 	logoutCount     int
 	setActivityHits int
-	lastActivity    client.Activity
+	lastActivity    activity
 	mu              sync.Mutex
 }
 
@@ -36,7 +35,7 @@ func (s *stubRPC) Logout() error {
 	s.logoutCount++
 	return s.logoutErr
 }
-func (s *stubRPC) SetActivity(a client.Activity) error {
+func (s *stubRPC) SetActivity(a activity) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.setActivityHits++

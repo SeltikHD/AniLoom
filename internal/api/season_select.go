@@ -17,9 +17,9 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // seasonDisplayName renders a season key for humans: "0" is the TVDB/TMDB
@@ -86,7 +86,7 @@ func selectSeasonWith(pick seasonPickFunc, media *models.Anime, seasonNums []str
 	}
 	idx, err := pick(items(), tui.PickOptions{
 		Breadcrumb:   fmt.Sprintf("Search > %s > Seasons", name),
-		WindowTitle:  tui.UIText("GoAnime - Seasons", "GoAnime - Temporadas"),
+		WindowTitle:  tui.UIText("AniLoom - Seasons", "AniLoom - Temporadas"),
 		ItemSingular: tui.UIText("season", "temporada"),
 		ItemPlural:   tui.UIText("seasons", "temporadas"),
 		InitialIndex: currentSeasonIndex(media, seasonNums),

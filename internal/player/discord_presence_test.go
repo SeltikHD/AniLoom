@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/discord"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
+	"aniloom.local/aniloom/internal/discord"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -38,7 +38,7 @@ func TestInitDiscordPresence_StartsUpdaterAndReturns(t *testing.T) {
 
 	// Use a socket path that doesn't exist so waitForPlaybackStart fails fast.
 	// On Linux/macOS unix sockets, connect fails immediately for missing paths.
-	fakeSock := "/tmp/goanime_p17_test_nonexistent_socket"
+	fakeSock := "/tmp/aniloom_p17_test_nonexistent_socket"
 
 	ep := &models.Episode{Number: "1", Num: 1}
 

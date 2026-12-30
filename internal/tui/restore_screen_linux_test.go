@@ -29,7 +29,7 @@ func TestTheResetLeavesThePromptBelowWhatWasPrinted(t *testing.T) {
 	for _, tc := range []struct {
 		name, run string
 	}{
-		{"only printed", "GoAnime v2\n"},
+		{"only printed", "AniLoom v2\n"},
 		{"printed after a full-screen view closed", view + "Search cancelled.\nError: no episodes\n"},
 		{"two views, then printed", view + "Going back\n" + view + "Search cancelled.\n"},
 		{"a view closed, nothing printed", view},
@@ -65,7 +65,7 @@ func playToTmux(t *testing.T, out string) string {
 	if err := os.WriteFile(data, []byte(out), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	socket := fmt.Sprintf("goanime-reset-%d-%d", os.Getpid(), time.Now().UnixNano())
+	socket := fmt.Sprintf("aniloom-reset-%d-%d", os.Getpid(), time.Now().UnixNano())
 	tmux := func(a ...string) (string, error) {
 		b, err := exec.Command("tmux", append([]string{"-L", socket, "-f", "/dev/null"}, a...)...).CombinedOutput()
 		return string(b), err

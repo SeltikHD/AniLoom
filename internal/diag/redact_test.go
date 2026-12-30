@@ -25,7 +25,7 @@ func TestRedactRemovesSecretsAndKeepsTheRest(t *testing.T) {
 		{"bearer in prose", "sent bearer abcdefghijklmnop to the api", "sent Bearer [redacted] to the api"},
 		{"credentials in a proxy url", "proxy http://alice:s3cret@10.0.0.1:8080/", "proxy http://[redacted]@10.0.0.1:8080/"},
 		{"jwt", "id eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N", "id [redacted]"},
-		{"a secret in prose, not in a URL", "GoAnime crashed: index out of range with token=LEAKY and sig=abc", "GoAnime crashed: index out of range with token=[redacted] and sig=[redacted]"},
+		{"a secret in prose, not in a URL", "AniLoom crashed: index out of range with token=LEAKY and sig=abc", "AniLoom crashed: index out of range with token=[redacted] and sig=[redacted]"},
 		{"a secret as a log field", `msg="resolving" ticket=v1.AAAAAAAA.BBBBBBBB.CCCCCCCC err=boom`, `msg="resolving" ticket=[redacted] err=boom`},
 		{"json members", `{"launchTicket":"v1.x","token":"abc","title":"Todo Poderoso","password": "p"}`, `{"launchTicket":"[redacted]","token":"[redacted]","title":"Todo Poderoso","password": "[redacted]"}`},
 		{"ordinary fields are not touched", "source=Pobreflix status=200 elapsed=412ms title=Todo", "source=Pobreflix status=200 elapsed=412ms title=Todo"},
@@ -49,8 +49,8 @@ func TestRedactIsIdempotent(t *testing.T) {
 
 func TestRedactHome(t *testing.T) {
 	t.Parallel()
-	assert.Equal(t, "~/.local/share/goanime/logs/x.log", RedactHome("/home/krone/.local/share/goanime/logs/x.log", "/home/krone"))
-	assert.Equal(t, `~\AppData\Local\GoAnime`, RedactHome(`C:\Users\krone\AppData\Local\GoAnime`, `C:\Users\krone`))
+	assert.Equal(t, "~/.local/share/aniloom/logs/x.log", RedactHome("/home/krone/.local/share/aniloom/logs/x.log", "/home/krone"))
+	assert.Equal(t, `~\AppData\Local\AniLoom`, RedactHome(`C:\Users\krone\AppData\Local\AniLoom`, `C:\Users\krone`))
 	assert.Equal(t, `~\AppData`, RedactHome(`c:\users\KRONE\AppData`, `C:\Users\krone`), "Windows paths differ in case")
 	assert.Equal(t, "/etc/hosts", RedactHome("/etc/hosts", "/"), "a root home would mangle every path")
 	assert.Equal(t, "/usr/bin/mpv", RedactHome("/usr/bin/mpv", ""))
@@ -89,7 +89,7 @@ func TestRedactCatchesTheFirstQueryParameter(t *testing.T) {
 }
 
 func BenchmarkRedactTypicalLogLine(b *testing.B) {
-	line := `17:21:39 DEBUG <api/enhanced.go:340> GoAnime: Provider check source=Goyabu result=challenge ms=1218 status=403 detail="cloudflare challenge (challenge)" url=https://goyabu.io/anime/black-clover?page=2` + "\n"
+	line := `17:21:39 DEBUG <api/enhanced.go:340> AniLoom: Provider check source=Goyabu result=challenge ms=1218 status=403 detail="cloudflare challenge (challenge)" url=https://goyabu.io/anime/black-clover?page=2` + "\n"
 	b.ReportAllocs()
 	for b.Loop() {
 		_ = Redact(line)
@@ -130,5 +130,5 @@ func TestEveryRuleWordIsATrigger(t *testing.T) {
 	for _, w := range []string{"Authorization: x", "Cookie: x", "X-Api-Key: x", "Bearer abcdefghij", "v1.abcdefgh.ijklmnop", "eyJabcdefgh.abcdefgh.abcd", "cf_clearance=x", "u:p@h"} {
 		assert.True(t, mayHoldASecret(w), w)
 	}
-	assert.False(t, mayHoldASecret(`17:21:39 DEBUG GoAnime: Provider check source=Goyabu result=ok ms=12 status=200`))
+	assert.False(t, mayHoldASecret(`17:21:39 DEBUG AniLoom: Provider check source=Goyabu result=ok ms=12 status=200`))
 }

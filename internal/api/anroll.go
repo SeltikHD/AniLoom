@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/anroll"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/anroll"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 var (
@@ -18,7 +18,7 @@ var (
 	anrollPickFn   = func(labels []string) (int, error) {
 		return tui.PickLabels(labels, tui.PickOptions{
 			Breadcrumb:   "AnimesROLL > Você quer assistir legendado ou dublado?",
-			WindowTitle:  "GoAnime - AnimesROLL",
+			WindowTitle:  "AniLoom - AnimesROLL",
 			ItemSingular: tui.UIText("option", "opção"),
 			ItemPlural:   tui.UIText("options", "opções"),
 		})

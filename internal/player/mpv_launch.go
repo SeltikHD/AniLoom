@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // mpvEarlyExitError is an mpv that died before its IPC socket appeared. code is
@@ -37,7 +37,7 @@ func failedToLaunch(err error) bool {
 	return errors.As(err, &early) || errors.As(err, &start)
 }
 
-// tuningMPVArgs are the options GoAnime passes to make playback smoother:
+// tuningMPVArgs are the options AniLoom passes to make playback smoother:
 // cache sizes, the video output and hardware decoding, the upscaling shaders.
 // None is needed to play; an mpv build that rejects one still plays without it.
 var tuningMPVArgs = []string{
@@ -166,7 +166,7 @@ type mpvAttempt struct {
 // startVideoAcross opens link in the first mpv of paths that comes up.
 //
 // The mpv on PATH is not always one that can run: a Windows Store app alias
-// (WindowsApps\mpv.exe) is on PATH ahead of the mpv the GoAnime installer
+// (WindowsApps\mpv.exe) is on PATH ahead of the mpv the AniLoom installer
 // ships, and exits at once. Every installation is tried in turn, and the one
 // that works is remembered. An mpv that comes up and then does not answer in
 // time ends the search: another would not be quicker.
@@ -220,15 +220,15 @@ func startMinimal(failed []mpvAttempt, safeLink string, args []string) (string, 
 			continue
 		}
 		path := failed[i].path
-		util.Debugf("mpv %s exited with code 1; retrying without GoAnime's tuning options %q", path, dropped)
+		util.Debugf("mpv %s exited with code 1; retrying without AniLoom's tuning options %q", path, dropped)
 		socket, err := launchMPV(path, safeLink, kept)
 		if err == nil {
 			rememberMinimalMPV(path)
 			rememberWorkingMPV(path)
-			util.Warnf("mpv would not start with GoAnime's video options, so it was started with its own defaults (left out: %s).", strings.Join(dropped, " "))
+			util.Warnf("mpv would not start with AniLoom's video options, so it was started with its own defaults (left out: %s).", strings.Join(dropped, " "))
 			return socket, true
 		}
-		failed[i].err = fmt.Errorf("%w\n\nTrying again without GoAnime's video options (%s) did not help: %v",
+		failed[i].err = fmt.Errorf("%w\n\nTrying again without AniLoom's video options (%s) did not help: %v",
 			failed[i].err, strings.Join(dropped, " "), firstLine(err.Error()))
 	}
 	return "", false
@@ -244,7 +244,7 @@ func describeMPVFailures(failed []mpvAttempt) error {
 		fmt.Fprintf(&extra, "\nAlso tried %s: %s", a.path, firstLine(a.err.Error()))
 	}
 	if isStoreAlias(first.path) {
-		fmt.Fprintf(&extra, "\nHint: %s is a Microsoft Store app alias. If that is the one failing, turn it off under Settings > Apps > Advanced app settings > App execution aliases, or install mpv from https://mpv.io/installation/ (the GoAnime installer includes one).", first.path)
+		fmt.Fprintf(&extra, "\nHint: %s is a Microsoft Store app alias. If that is the one failing, turn it off under Settings > Apps > Advanced app settings > App execution aliases, or install mpv from https://mpv.io/installation/ (the AniLoom installer includes one).", first.path)
 	}
 	if extra.Len() == 0 {
 		return first.err

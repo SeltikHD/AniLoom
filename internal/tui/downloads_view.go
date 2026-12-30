@@ -77,7 +77,7 @@ func (m *downloadBrowser) View() tea.View {
 	}
 	view := tea.NewView(shell.Render(body, hints))
 	view.AltScreen = true
-	view.WindowTitle = "GoAnime - Downloads"
+	view.WindowTitle = "AniLoom - Downloads"
 	return view
 }
 

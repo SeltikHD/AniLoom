@@ -6,9 +6,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/animesfhd"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/animesfhd"
+	"aniloom.local/aniloom/internal/tui"
 )
 
 // GetAnimesFHDEpisodes selects an exact season/audio version before listing it.
@@ -19,7 +19,7 @@ func GetAnimesFHDEpisodes(ctx context.Context, anime *models.Anime) ([]models.Ep
 	}
 	pick := func(labels []string) (int, error) {
 		return tui.PickLabels(labels, tui.PickOptions{
-			Breadcrumb: "AnimesFHD > Temporada e áudio", WindowTitle: "GoAnime - AnimesFHD",
+			Breadcrumb: "AnimesFHD > Temporada e áudio", WindowTitle: "AniLoom - AnimesFHD",
 			ItemSingular: tui.UIText("version", "versão"), ItemPlural: tui.UIText("versions", "versões"),
 		})
 	}

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
+	"aniloom.local/aniloom/internal/themes"
 )
 
 // The theme the process draws with. Every screen builds its styles from
@@ -108,12 +108,12 @@ func ThemeIsDark() bool {
 	return dark
 }
 
-// ResolveThemeName reads GOANIME_THEME as a theme name. "light", "dark",
+// ResolveThemeName reads ANILOOM_THEME as a theme name. "light", "dark",
 // "auto" and an empty value are not names: they choose the terminal's
 // brightness (see ResolveIsDark).
 func ResolveThemeName(env []string) string {
 	for _, item := range env {
-		value, ok := strings.CutPrefix(item, "GOANIME_THEME=")
+		value, ok := strings.CutPrefix(item, "ANILOOM_THEME=")
 		if !ok {
 			continue
 		}
@@ -132,7 +132,7 @@ func ResolveThemeName(env []string) string {
 // name that is not is skipped and reported in notes, so a typo or a deleted
 // file never leaves the user without a theme.
 func ChooseTheme(envName, saved string, exists func(string) bool) (name string, notes []string) {
-	for _, c := range []struct{ from, name string }{{"GOANIME_THEME", envName}, {"the saved theme", saved}} {
+	for _, c := range []struct{ from, name string }{{"ANILOOM_THEME", envName}, {"the saved theme", saved}} {
 		if c.name == "" {
 			continue
 		}
@@ -144,8 +144,8 @@ func ChooseTheme(envName, saved string, exists func(string) bool) (name string, 
 	return themes.DefaultName, notes
 }
 
-// LoadTheme sets the theme at startup from GOANIME_THEME and the saved choice.
-// It returns warnings to show once; none of them stops GoAnime from starting.
+// LoadTheme sets the theme at startup from ANILOOM_THEME and the saved choice.
+// It returns warnings to show once; none of them stops AniLoom from starting.
 func LoadTheme() []string {
 	return loadThemeWith(os.Environ(), ThemeCatalog())
 }

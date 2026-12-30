@@ -20,10 +20,10 @@ import (
 	"strings"
 	"testing"
 
+	"aniloom.local/aniloom/internal/favorites"
+	"aniloom.local/aniloom/internal/models"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -593,7 +593,7 @@ func TestRegressionResultsHeaderAndTitles(t *testing.T) {
 	m, _ := regResScene{query: "  fri\x1b[31mer\nen  "}.build(t, regSize{100, 30})
 	assert.Equal(t, `"frier en"`, m.shell.Context, "frozen: the query is cleaned to one line and quoted")
 	assert.Equal(t, "Search > Results", m.shell.Breadcrumb)
-	assert.Equal(t, "GoAnime - Results", m.View().WindowTitle)
+	assert.Equal(t, "AniLoom - Results", m.View().WindowTitle)
 	assert.True(t, m.View().AltScreen)
 	m, _ = regResScene{query: "   "}.build(t, regSize{100, 30})
 	assert.Equal(t, "", m.shell.Context)

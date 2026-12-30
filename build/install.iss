@@ -1,30 +1,24 @@
-; GoAnime Windows Installer Script
+; AniLoom Windows Installer Script
 ; This script is designed to be run from CI with files staged in the build directory
 
-#define MyAppName "GoAnime"
-#define MyAppVersion "2.0.7"
-#define MyAppPublisher "GoAnime Team"
-#define MyAppURL "https://github.com/alvarorichard/GoAnime"
-#define MyAppExeName "goanime.exe"
-#define MyAppId "A1B2C3D4-E5F6-7890-ABCD-EF1234567890"
+#define MyAppName "AniLoom"
+#define MyAppVersion "0.1.0"
+#define MyAppPublisher "AniLoom Team"
+#define MyAppExeName "aniloom.exe"
+#define MyAppId "10AECEDA-D723-47B3-8C3F-75BD40138B62"
 
 [Setup]
 AppId={{{#MyAppId}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-AppPublisherURL={#MyAppURL}
-AppSupportURL={#MyAppURL}
-AppUpdatesURL={#MyAppURL}/releases
-; Per-user install: no administrator rights, no UAC prompt, and the updater
-; can replace the executable without elevation.
+; Install for the current user without requiring elevation.
 DefaultDirName={localappdata}\Programs\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 ; Output directory is relative to the script location
 OutputDir=..\dist
-OutputBaseFilename=GoAnime-Installer-{#MyAppVersion}
-SetupIconFile=..\docs\assets\logo.ico
+OutputBaseFilename=AniLoom-Installer-{#MyAppVersion}
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2
 SolidCompression=yes
@@ -40,15 +34,13 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
-Name: "addtopath"; Description: "Add GoAnime and MPV to PATH"; GroupDescription: "User Integration:"; Flags: checkedonce
+Name: "addtopath"; Description: "Add AniLoom to PATH"; GroupDescription: "User Integration:"; Flags: checkedonce
 
 [Files]
 ; Main application binary (staged in build/staging directory)
-Source: "staging\goanime.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "staging\aniloom.exe"; DestDir: "{app}"; Flags: ignoreversion
 
-; MPV binary and required DLLs for video playback
-Source: "staging\bin\mpv.exe"; DestDir: "{app}\bin"; Flags: ignoreversion
-Source: "staging\bin\*.dll"; DestDir: "{app}\bin"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 
 [Icons]
@@ -60,7 +52,7 @@ Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-; Option to run GoAnime after installation. The installer is already running
+; Option to run AniLoom after installation. The installer is already running
 ; without elevation, so this simply starts the app as the same user.
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
@@ -108,7 +100,6 @@ begin
   if (CurStep = ssPostInstall) and WizardIsTaskSelected('addtopath') then
   begin
     AddUserPath(ExpandConstant('{app}'));
-    AddUserPath(ExpandConstant('{app}\bin'));
   end;
 end;
 
@@ -146,45 +137,10 @@ begin
     RegWriteExpandStringValue(HKCU, 'Environment', 'Path', NewPath);
 end;
 
-// Version 1.x installed for all users under Program Files. Its HKLM PATH entry
-// precedes the user PATH, so leaving it in place would make Windows keep
-// launching the old binary after this per-user install. Ask for a clean
-// uninstall instead of creating a second, conflicting installation.
-function IsOldPerMachineInstall(): Boolean;
-var
-  UninstallString: string;
-  Key: string;
-begin
-  // AppId is written as {GUID}; the uninstall key is {GUID}_is1. The double
-  // braces keep the literal braces around the expanded GUID.
-  Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{{#MyAppId}}_is1';
-  Result :=
-    RegQueryStringValue(HKLM, Key, 'UninstallString', UninstallString) or
-    RegQueryStringValue(HKLM32, Key, 'UninstallString', UninstallString);
-  // A 64-bit install (the 1.x installer used x64compatible) keeps its
-  // uninstall key in the 64-bit view. HKLM above is the 32-bit view in this
-  // script, so check HKLM64 explicitly. It is only valid on 64-bit Windows.
-  if (not Result) and IsWin64 then
-    Result := RegQueryStringValue(HKLM64, Key, 'UninstallString', UninstallString);
-end;
-
-function InitializeSetup(): Boolean;
-begin
-  Result := not IsOldPerMachineInstall();
-  if not Result then
-    // SuppressibleMsgBox, not MsgBox: /SUPPRESSMSGBOXES must not wait for a
-    // human in silent installs and in CI. It returns the default button.
-    SuppressibleMsgBox('An older all-users installation of GoAnime was found.' + #13#10 + #13#10 +
-      'Please uninstall it first (Settings > Apps > Installed apps), then run this installer again. ' +
-      'This keeps a single GoAnime in PATH and avoids launching the old version.',
-      mbError, MB_OK, IDOK);
-end;
-
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usPostUninstall then
   begin
     RemoveUserPath(ExpandConstant('{app}'));
-    RemoveUserPath(ExpandConstant('{app}\bin'));
   end;
 end;

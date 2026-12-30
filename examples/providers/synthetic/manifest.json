@@ -1,0 +1,13 @@
+{
+  "id": "synthetic",
+  "name": "Synthetic Catalog",
+  "version": "0.1.0",
+  "sdk_version": 1,
+  "description": "A fictional title for testing package installation.",
+  "author": "AniLoom contributors",
+  "languages": ["en"],
+  "capabilities": ["metadata-only"],
+  "permissions": [],
+  "network_origins": [],
+  "entry_point": "provider.js"
+}

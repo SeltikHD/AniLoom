@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"aniloom.local/aniloom/internal/models"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -203,7 +203,7 @@ func TestSearchingView(t *testing.T) {
 
 	view := m.View()
 	assert.True(t, view.AltScreen)
-	assert.Equal(t, "GoAnime - Searching", view.WindowTitle)
+	assert.Equal(t, "AniLoom - Searching", view.WindowTitle)
 	stripped := ansi.Strip(view.Content)
 	assert.Contains(t, stripped, "SEARCHING")
 	assert.Contains(t, stripped, `"namakura"`)

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
+	"aniloom.local/aniloom/internal/favorites"
 )
 
 // listStore is the part of the favorites store the lists use. *favorites.Store

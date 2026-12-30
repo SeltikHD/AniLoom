@@ -48,7 +48,7 @@ func withoutCGO(t *testing.T) {
 
 func TestDBPathFollowsHome(t *testing.T) {
 	home := isolatedHome(t)
-	assert.Equal(t, filepath.Join(home, ".local", "goanime", "tracking", "progress.db"), DBPath())
+	assert.Equal(t, filepath.Join(home, ".local", "aniloom", "tracking", "progress.db"), DBPath())
 }
 
 func TestDBPathEmptyWithoutHome(t *testing.T) {
@@ -87,7 +87,7 @@ func TestSharedTrackerCreatesTheDatabaseUnderHome(t *testing.T) {
 	needSQLite(t)
 	home := isolatedHome(t)
 	require.NotNil(t, sharedTracker())
-	assert.FileExists(t, filepath.Join(home, ".local", "goanime", "tracking", "progress.db"))
+	assert.FileExists(t, filepath.Join(home, ".local", "aniloom", "tracking", "progress.db"))
 }
 
 // ---- RecordSearch / RecentSearches -------------------------------------------
@@ -295,11 +295,11 @@ func dbPathFailures(impl func(goos, home, local string) string) []string {
 		}
 	}
 	j := filepath.Join
-	check("linux", impl("linux", "/h", ""), j("/h", ".local", "goanime", "tracking", "progress.db"))
-	check("darwin", impl("darwin", "/h", ""), j("/h", ".local", "goanime", "tracking", "progress.db"))
-	check("linux ignores LOCALAPPDATA", impl("linux", "/h", "/l"), j("/h", ".local", "goanime", "tracking", "progress.db"))
-	check("windows LOCALAPPDATA", impl("windows", "/h", "/l"), j("/l", "GoAnime", "tracking", "progress.db"))
-	check("windows fallback", impl("windows", "/h", ""), j("/h", "AppData", "Local", "GoAnime", "tracking", "progress.db"))
+	check("linux", impl("linux", "/h", ""), j("/h", ".local", "aniloom", "tracking", "progress.db"))
+	check("darwin", impl("darwin", "/h", ""), j("/h", ".local", "aniloom", "tracking", "progress.db"))
+	check("linux ignores LOCALAPPDATA", impl("linux", "/h", "/l"), j("/h", ".local", "aniloom", "tracking", "progress.db"))
+	check("windows LOCALAPPDATA", impl("windows", "/h", "/l"), j("/l", "AniLoom", "tracking", "progress.db"))
+	check("windows fallback", impl("windows", "/h", ""), j("/h", "AppData", "Local", "AniLoom", "tracking", "progress.db"))
 	return f
 }
 

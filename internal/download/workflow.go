@@ -7,15 +7,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers/metadata"
-	"github.com/alvarorichard/Goanime/v2/internal/appflow"
-	"github.com/alvarorichard/Goanime/v2/internal/downloader"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/plutotv"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers"
+	"aniloom.local/aniloom/internal/api/providers/metadata"
+	"aniloom.local/aniloom/internal/appflow"
+	"aniloom.local/aniloom/internal/downloader"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // workflowSearchFn is the anime search function used by HandleDownloadRequest.
@@ -255,10 +255,10 @@ func searchMovieTitle(request *util.DownloadRequest) (*models.Anime, error) {
 // HandleMovieDownloadRequest downloads movies and series from the movie/TV
 // sources, StartFlix and TopCine. The -dm forms:
 //
-//	goanime -dm "Movie"                     the movie
-//	goanime -dm --type tv "Show" 2 5        season 2, episode 5
-//	goanime -dm -r "Show" 2 1-5             season 2, episodes 1-5
-//	goanime -dm -a "Show"                   every season, every episode
+//	aniloom -dm "Movie"                     the movie
+//	aniloom -dm --type tv "Show" 2 5        season 2, episode 5
+//	aniloom -dm -r "Show" 2 1-5             season 2, episodes 1-5
+//	aniloom -dm -a "Show"                   every season, every episode
 //
 // Seasons are taken from the command, not picked; the audio (Dublado or
 // Legendado) is asked once per title when a season offers both.

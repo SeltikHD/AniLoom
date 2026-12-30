@@ -214,7 +214,7 @@ func runesIn(used map[rune][]string) []rune {
 }
 
 // TestEveryRealLaunchAsksAboutTheFonts pins the install guarantee's entry
-// point: cmd/goanime/main.go calls tui.EnsureJapaneseDetected once the flags
+// point: cmd/aniloom/main.go calls tui.EnsureJapaneseDetected once the flags
 // are parsed — after help/version already returned, before the search home
 // or a named search can paint glosses, and out of any handler's hands. The
 // decision layer may not depend on a particular handler remembering
@@ -224,8 +224,8 @@ func TestEveryRealLaunchAsksAboutTheFonts(t *testing.T) {
 	t.Parallel()
 
 	fset := token.NewFileSet()
-	file, err := parser.ParseFile(fset, "../../cmd/goanime/main.go", nil, parser.SkipObjectResolution)
-	require.NoError(t, err, "cmd/goanime/main.go must parse")
+	file, err := parser.ParseFile(fset, "../../cmd/aniloom/main.go", nil, parser.SkipObjectResolution)
+	require.NoError(t, err, "cmd/aniloom/main.go must parse")
 
 	var parsePos, ensurePos token.Pos
 	ast.Inspect(file, func(n ast.Node) bool {

@@ -18,11 +18,11 @@ import (
 	"golang.org/x/sys/windows/registry"
 )
 
-// GoAnime Glyphs is Noto Sans Mono CJK JP cut down to the characters GoAnime
+// GoAnime Glyphs is Noto Sans Mono CJK JP cut down to the characters AniLoom
 // draws (fonts/build.py): 11 KB instead of the 16 MB a Japanese font takes.
 // Windows machines without the Japanese supplemental fonts — a Windows
 // Sandbox, an en-US install that never opened any Japanese document — fall
-// back over nothing and draw every gloss as a box, so GoAnime installs its
+// back over nothing and draw every gloss as a box, so AniLoom installs its
 // font for the user and Windows Terminal finds it once it is reopened, the
 // way fontconfig finds it on Linux.
 
@@ -328,7 +328,7 @@ func processStartTime(pid uint32) (time.Time, bool) {
 }
 
 // userFontDir is the per-user folder Windows reads fonts from — one of the
-// user's own, so GoAnime never touches a system directory.
+// user's own, so AniLoom never touches a system directory.
 func userFontDir() (string, error) {
 	local := os.Getenv("LOCALAPPDATA")
 	if local == "" || !filepath.IsAbs(local) {
@@ -369,7 +369,7 @@ func installGlyphFontInto(dir string, register bool) string {
 	path := filepath.Join(dir, glyphFontFile)
 	fontPath, err := windows.UTF16PtrFromString(path)
 	if err != nil || win32.AddFontResourceW(fontPath) == 0 {
-		return uiText("No Japanese font, and GoAnime Glyphs in ", "A fonte GoAnime Glyphs em ") + dir + uiText(" did not load this session; reopen the terminal and GoAnime again", " não carregou nesta sessão. Reabra o terminal e o GoAnime.")
+		return uiText("No Japanese font, and GoAnime Glyphs in ", "A fonte GoAnime Glyphs em ") + dir + uiText(" did not load this session; reopen the terminal and AniLoom again", " não carregou nesta sessão. Reabra o terminal e o AniLoom.")
 	}
 	if register {
 		fonts, err := registry.OpenKey(registry.CURRENT_USER,
@@ -389,7 +389,7 @@ func installGlyphFontInto(dir string, register bool) string {
 		// The resource loaded, yet the face stays silent: that is an
 		// install that did not take, and the note says so instead of
 		// promising glyphs that will not draw.
-		note = fmt.Sprintf(uiText("No Japanese font, and GoAnime Glyphs in %s did not answer this session; reopen the terminal and GoAnime again", "A fonte GoAnime Glyphs em %s não respondeu nesta sessão. Reabra o terminal e o GoAnime."), dir)
+		note = fmt.Sprintf(uiText("No Japanese font, and GoAnime Glyphs in %s did not answer this session; reopen the terminal and AniLoom again", "A fonte GoAnime Glyphs em %s não respondeu nesta sessão. Reabra o terminal e o AniLoom."), dir)
 	}
 	return note
 }

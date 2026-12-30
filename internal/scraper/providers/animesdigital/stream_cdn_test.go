@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // Issue #237: on 2026-11-18 AnimesDigital changed its players. Player 1 is no
@@ -15,7 +15,7 @@ import (
 // /cdn/v1.<token>, that sets its own player up with the playlist, and the host
 // refuses (403) a request that does not name the episode as its Referer.
 // Player 2 of older episodes became /<ROT13 of base64 of the post>/0/<n>/bg.mp4.
-// Every episode on the site stopped playing in GoAnime.
+// Every episode on the site stopped playing in AniLoom.
 
 const fbCDNIframe = "https://api.anivideo.net/cdn/v1.AbC-token_1?i=https%3A%2F%2Fanimesdigital.org%2Fx.jpg"
 

@@ -33,6 +33,6 @@
 //	episode: https://hianime.at/watch/<slug>-<animeID>?ep=<episodeID>
 //
 // Audio: "sub" is subtitled and "dub" is dubbed; some titles also carry "hsub".
-// Subtitled is preferred and the rest are fallbacks; GOANIME_HIANIME_AUDIO
+// Subtitled is preferred and the rest are fallbacks; ANILOOM_HIANIME_AUDIO
 // overrides the preference.
 package hianime

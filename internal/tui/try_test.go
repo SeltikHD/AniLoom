@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
+	"aniloom.local/aniloom/internal/models"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -189,7 +189,7 @@ func TestTryView(t *testing.T) {
 	_, _ = model.Update(tea.WindowSizeMsg{Width: 120, Height: 31})
 	view := ansi.Strip(model.View().Content)
 
-	assert.Contains(t, view, "GOANIME")
+	assert.Contains(t, view, "ANILOOM")
 	assert.Contains(t, view, "SEARCH")
 	assert.Contains(t, view, "namakra gatana")
 	assert.Contains(t, view, "kept from the last search")

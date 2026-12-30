@@ -7,9 +7,9 @@ import (
 	"os"
 	"text/tabwriter"
 
-	"github.com/alvarorichard/Goanime/v2/internal/themes"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/themes"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // HandleThemeRequest runs --list-themes, --set-theme and --new-theme.
@@ -77,7 +77,7 @@ func listThemes(catalog *themes.Catalog, active string, out io.Writer) error {
 		_, _ = fmt.Fprintf(out, "ignored: %v\n", err)
 	}
 	if dir, err := catalog.Store().Dir(); err == nil {
-		_, _ = fmt.Fprintf(out, "\nYour own themes go in %s\nCreate one with: goanime --new-theme NAME [--theme-base THEME]\n", dir)
+		_, _ = fmt.Fprintf(out, "\nYour own themes go in %s\nCreate one with: aniloom --new-theme NAME [--theme-base THEME]\n", dir)
 	}
 	return nil
 }
@@ -92,9 +92,9 @@ func setTheme(catalog *themes.Catalog, name string, out io.Writer) error {
 	if err := catalog.Store().SavePreference(name); err != nil {
 		return err
 	}
-	_, _ = fmt.Fprintf(out, "Theme %s saved. It applies the next time GoAnime starts.\n", name)
+	_, _ = fmt.Fprintf(out, "Theme %s saved. It applies the next time AniLoom starts.\n", name)
 	if env := tui.ResolveThemeName(os.Environ()); env != "" && env != name {
-		_, _ = fmt.Fprintf(out, "GOANIME_THEME=%s is set and wins over the saved theme.\n", env)
+		_, _ = fmt.Fprintf(out, "ANILOOM_THEME=%s is set and wins over the saved theme.\n", env)
 	}
 	return nil
 }
@@ -120,7 +120,7 @@ func newTheme(catalog *themes.Catalog, name, base, active string, out io.Writer)
 	if err != nil {
 		return err
 	}
-	_, _ = fmt.Fprintf(out, "Created %s from %s.\nEdit the colors, then use it with: goanime --theme %s\nInside GoAnime, press F3 to pick it and r to reload the files.\n", path, def.Name, name)
+	_, _ = fmt.Fprintf(out, "Created %s from %s.\nEdit the colors, then use it with: aniloom --theme %s\nInside AniLoom, press F3 to pick it and r to reload the files.\n", path, def.Name, name)
 	return nil
 }
 

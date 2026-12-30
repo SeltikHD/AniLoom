@@ -1,9 +1,9 @@
 package api
 
 import (
+	"aniloom.local/aniloom/internal/scraper/cfsolver"
+	"aniloom.local/aniloom/internal/scraper/netx"
 	"context"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/cfsolver"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
 	"io"
 	"net/http"
 	"os"
@@ -11,30 +11,30 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/pobreflix"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/topcine"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/scraper/providers/pobreflix"
+	"aniloom.local/aniloom/internal/scraper/providers/topcine"
+	"aniloom.local/aniloom/internal/util"
 	"github.com/stretchr/testify/require"
 )
 
 // Todo Poderoso (2003) is the user's report: the panel record points at five
 // file-host domains that no longer answer (checked 2026-10-17), and playback
-// ended as "servers GoAnime can't play yet". These live tests drive the two
+// ended as "servers AniLoom can't play yet". These live tests drive the two
 // ways the user reaches the movie, and are the standing regression for the
 // case. Both need the vidsrc fallback gate, so they flip it on explicitly.
-// Opt in with GOANIME_LIVE=1; never runs in CI.
+// Opt in with ANILOOM_LIVE=1; never runs in CI.
 
 func liveFallbackSetup(t *testing.T) context.Context {
 	t.Helper()
-	if os.Getenv("GOANIME_LIVE") != "1" || testing.Short() || os.Getenv("CI") != "" {
-		t.Skip("set GOANIME_LIVE=1 to run against the live network")
+	if os.Getenv("ANILOOM_LIVE") != "1" || testing.Short() || os.Getenv("CI") != "" {
+		t.Skip("set ANILOOM_LIVE=1 to run against the live network")
 	}
 	t.Setenv("TMDB_API_KEY", "")
 	t.Setenv("OMDB_API_KEY", "")
-	t.Setenv("GOANIME_VIDSRC_FALLBACK_TEST", "1")
+	t.Setenv("ANILOOM_VIDSRC_FALLBACK_TEST", "1")
 	util.InitLogger()
-	if os.Getenv("GOANIME_LIVE_DEBUG") != "" {
+	if os.Getenv("ANILOOM_LIVE_DEBUG") != "" {
 		util.IsDebug = true
 	}
 	prevPick, prevSwap := sfxPickFn, sfxAudioSwapFn

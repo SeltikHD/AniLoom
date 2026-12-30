@@ -7,13 +7,13 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-// Issue #229: Wind Breaker on AnimeFire has no video files. GoAnime found that
+// Issue #229: Wind Breaker on AnimeFire has no video files. AniLoom found that
 // out and logged it, and then opened the episode list again over the message:
 // the user saw the list come back "after a few milliseconds" with no word of
 // why, and no hint that ESC leaves it. The reason now sits on the list itself.
@@ -43,7 +43,7 @@ func TestSourceVideoRemovedMessageFallsBackToWhatItKnows(t *testing.T) {
 		assert.Contains(t, hint, "pick the same title from another source:", "an unknown source can still be rescued by the others")
 	})
 	t.Run("no other source to offer", func(t *testing.T) {
-		t.Setenv("GOANIME_DISABLED_SOURCES", "animefire,startflix")
+		t.Setenv("ANILOOM_DISABLED_SOURCES", "animefire,startflix")
 		_, hint := sourceVideoRemovedMessage(&models.Anime{Source: "Goyabu"}, "1")
 		assert.Equal(t, "Press ESC to leave the episode list and search again.", hint)
 	})

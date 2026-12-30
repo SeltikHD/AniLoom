@@ -1,7 +1,7 @@
 // Package debugreport records, in the debug log, what a maintainer needs to
 // diagnose a bug: the machine, the terminal, the tools and how each provider
-// answers. It lives outside cmd/goanime so that main.go stays self-contained
-// and "go run cmd/goanime/main.go" keeps working.
+// answers. It lives outside cmd/aniloom so that main.go stays self-contained
+// and "go run cmd/aniloom/main.go" keeps working.
 package debugreport
 
 import (
@@ -14,15 +14,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/diag"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/cfsolver"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
-	"github.com/alvarorichard/Goanime/v2/internal/version"
+	"aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/diag"
+	"aniloom.local/aniloom/internal/scraper/cfsolver"
+	"aniloom.local/aniloom/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/util"
+	"aniloom.local/aniloom/internal/version"
 )
 
-// debugTools are the programs GoAnime plays, downloads and converts with.
+// debugTools are the programs AniLoom plays, downloads and converts with.
 var debugTools = []diag.Tool{
 	{Name: "mpv", VersionArgs: []string{"--version"}},
 	{Name: "yt-dlp", VersionArgs: []string{"--version"}},
@@ -94,10 +94,10 @@ func pathsSectionFrom(logDir string, freeSpace func(string) (uint64, bool), conf
 		add("Free space", fmt.Sprintf("%.1f GiB where the logs are written", float64(free)/(1<<30)))
 	}
 	if cfg, err := configDir(); err == nil {
-		add("Config", filepath.Join(cfg, "goanime"))
+		add("Config", filepath.Join(cfg, "aniloom"))
 	}
 	if cache, err := cacheDir(); err == nil {
-		add("Cache", filepath.Join(cache, "goanime"))
+		add("Cache", filepath.Join(cache, "aniloom"))
 	}
 	return s
 }
@@ -108,9 +108,9 @@ func sourcesSection(descs []source.Descriptor) diag.Section {
 		state := "enabled"
 		switch {
 		case !source.IsEnabled(d):
-			state = "disabled (GOANIME_DISABLED_SOURCES)"
+			state = "disabled (ANILOOM_DISABLED_SOURCES)"
 		case !source.IsSearchEnabled(d):
-			state = "off by default (GOANIME_ENABLED_SOURCES turns it on)"
+			state = "off by default (ANILOOM_ENABLED_SOURCES turns it on)"
 		}
 		s.Rows = append(s.Rows, diag.Row{Key: string(d.Kind), Value: state})
 	}
@@ -118,9 +118,9 @@ func sourcesSection(descs []source.Descriptor) diag.Section {
 }
 
 // cfsolveSection says whether the unmaintained Cloudflare tool is in use: only
-// GOANIME_CFSOLVE_BIN turns it on.
+// ANILOOM_CFSOLVE_BIN turns it on.
 func cfsolveSection() diag.Section {
-	value := "not used (GOANIME_CFSOLVE_BIN is not set)"
+	value := "not used (ANILOOM_CFSOLVE_BIN is not set)"
 	if cfsolver.Configured() {
 		value = "not found"
 		if sol, ok := cfsolver.Discover(); ok {

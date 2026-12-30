@@ -9,12 +9,12 @@ import (
 	"sync"
 	"unicode"
 
+	"aniloom.local/aniloom/internal/favorites"
+	"aniloom.local/aniloom/internal/models"
 	"charm.land/bubbles/v2/key"
 	"charm.land/bubbles/v2/list"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/favorites"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/charmbracelet/x/ansi"
 )
 
@@ -829,7 +829,7 @@ func (m *animeResultsModel) View() tea.View {
 
 	view := tea.NewView(m.shell.Render(body, m.hints()))
 	view.AltScreen = true
-	view.WindowTitle = uiText("GoAnime - Results", "GoAnime - Resultados")
+	view.WindowTitle = uiText("AniLoom - Results", "AniLoom - Resultados")
 	return view
 }
 

@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
+	"aniloom.local/aniloom/internal/tui"
 	"charm.land/bubbles/v2/progress"
 	tea "charm.land/bubbletea/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
 )
 
 // ---- monotonicPercent ----

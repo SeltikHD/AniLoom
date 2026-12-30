@@ -1,8 +1,8 @@
 package themes
 
-// DefaultName is the theme GoAnime starts with: the palette of goanime.online,
+// DefaultName is the theme AniLoom starts with,
 // dark or light to follow the terminal.
-const DefaultName = "goanime"
+const DefaultName = "aniloom"
 
 // DecorNERV draws the layout of the Evangelion control room: framed panels,
 // warning stripes and the battery countdown.
@@ -51,29 +51,29 @@ func (d Def) Palette(isDark bool) (p Palette, dark bool) {
 	return defaultDef().Palette(isDark)
 }
 
-// defaultDef is the goanime theme, kept apart so Palette can fall back to it.
+// defaultDef is the aniloom theme, kept apart so Palette can fall back to it.
 func defaultDef() Def {
 	return Def{
 		Name:        DefaultName,
-		Description: "ink, paper and crimson, as on goanime.online; follows a dark or light terminal",
+		Description: "ink, paper and teal for dark and light terminals",
 		Dark: &Palette{
 			Background: "#0B0B0E", Text: "#E6EBF0", Soft: "#C9CED6", Muted: "#8E93A0", Faint: "#4A4A56",
-			Border: "#34343F", Raised: "#17171D", Primary: "#FF5C70", Accent: "#A3001F", OnAccent: "#FFFFFF",
-			Panel: "#F5F7FA", PanelText: "#0B0B0E", PanelMuted: "#3A3F47", PanelLabel: "#A3001F",
-			SelectedMuted: "#FFD9DF", SelectedFaint: "#D9707F", PanelTone: "#9AA3AD", PanelTrack: "#C9CED6",
+			Border: "#34343F", Raised: "#17171D", Primary: "#67DBCC", Accent: "#075E5E", OnAccent: "#FFFFFF",
+			Panel: "#F5F7FA", PanelText: "#0B0B0E", PanelMuted: "#3A3F47", PanelLabel: "#075E5E",
+			SelectedMuted: "#C4F6EF", SelectedFaint: "#79BDB4", PanelTone: "#9AA3AD", PanelTrack: "#C9CED6",
 			PanelCode: "#0B0B0E", PanelCodeText: "#E6EBF0",
 		},
 		Light: &Palette{
 			Background: "#E6EBF0", Text: "#0B0B0E", Soft: "#3A3F47", Muted: "#5B606B", Faint: "#A9AEB8",
-			Border: "#C9CED6", Raised: "#E6EBF0", Primary: "#A3001F", Accent: "#A3001F", OnAccent: "#FFFFFF",
-			Panel: "#111116", PanelText: "#E6EBF0", PanelMuted: "#A9AEB8", PanelLabel: "#FF5C70",
-			SelectedMuted: "#FFD9DF", SelectedFaint: "#D9707F", PanelTone: "#3A3F47", PanelTrack: "#34343F",
+			Border: "#C9CED6", Raised: "#E6EBF0", Primary: "#075E5E", Accent: "#075E5E", OnAccent: "#FFFFFF",
+			Panel: "#111116", PanelText: "#E6EBF0", PanelMuted: "#A9AEB8", PanelLabel: "#67DBCC",
+			SelectedMuted: "#C4F6EF", SelectedFaint: "#79BDB4", PanelTone: "#3A3F47", PanelTrack: "#34343F",
 			PanelCode: "#24242C", PanelCodeText: "#E6EBF0",
 		},
 	}
 }
 
-// Builtin lists the themes that ship with GoAnime, default first.
+// Builtin lists the themes that ship with AniLoom, default first.
 func Builtin() []Def {
 	defs := []Def{
 		defaultDef(),

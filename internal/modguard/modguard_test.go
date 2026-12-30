@@ -16,7 +16,7 @@ import (
 
 // The github.com/enetx account (surf, g, http, quic-go, utls) left GitHub
 // between 2026-11-16 and 2026-11-19, and the name is free for anyone to
-// register: a version published under it would not be the author's. GoAnime
+// register: a version published under it would not be the author's. AniLoom
 // builds against its own copies of those five modules instead,
 // github.com/alvarorichard/enetx-g, -utls, -http, -quic-go and -surf, at the
 // versions it already used, so nothing may name the old path again. A

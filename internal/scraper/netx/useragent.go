@@ -33,7 +33,7 @@ const ChromeAcceptLanguage = "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7"
 // locale its content has nothing to do with.
 const EnglishAcceptLanguage = "en-US,en;q=0.5"
 
-// APIUserAgent identifies GoAnime to first-party JSON/GraphQL APIs (AniList) as
+// APIUserAgent identifies AniLoom to first-party JSON/GraphQL APIs (AniList) as
 // an ordinary API client.
 //
 // It deliberately does NOT look like a browser — that is the whole point. AniList
@@ -45,4 +45,4 @@ const EnglishAcceptLanguage = "en-US,en;q=0.5"
 // Requests using it must also travel on a PLAIN net/http client: the shared surf
 // clients impersonate Chrome and overwrite the User-Agent, so no header the
 // caller sets can survive them.
-const APIUserAgent = "GoAnime/1.0 (+https://github.com/alvarorichard/GoAnime)"
+const APIUserAgent = "AniLoom/0.1"

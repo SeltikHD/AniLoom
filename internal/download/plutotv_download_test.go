@@ -19,13 +19,13 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	"github.com/alvarorichard/Goanime/v2/internal/downloader/hls"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/player"
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/plutotv"
-	"github.com/alvarorichard/Goanime/v2/internal/util"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers"
+	"aniloom.local/aniloom/internal/downloader/hls"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/player"
+	"aniloom.local/aniloom/internal/scraper/providers/plutotv"
+	"aniloom.local/aniloom/internal/util"
 )
 
 // These tests follow a Pluto TV anime all the way to a file on disk, the way
@@ -205,7 +205,7 @@ func downloadPlutoEpisode(t *testing.T, quality string) (file []byte, svc *pluto
 
 	stream, err := providers.FetchStream(t.Context(), &eps[0], anime, quality)
 	require.NoError(t, err)
-	// What the player and the downloader are handed is GoAnime's own loopback
+	// What the player and the downloader are handed is AniLoom's own loopback
 	// address for the playlist: the CDN's URL for it is refused by one of the
 	// CDNs behind the name. The download paths know the address as their own.
 	require.True(t, util.IsLocalProxyURL(stream.URL), "%s", stream.URL)
@@ -227,7 +227,7 @@ func downloadPlutoEpisode(t *testing.T, quality string) (file []byte, svc *pluto
 // playlistAt reads what a stream URL serves.
 func playlistAt(t *testing.T, target string) string {
 	t.Helper()
-	resp, err := http.Get(target) //nolint:noctx // GoAnime's own loopback playlist
+	resp, err := http.Get(target) //nolint:noctx // AniLoom's own loopback playlist
 	require.NoError(t, err)
 	defer func() { _ = resp.Body.Close() }()
 	require.Equal(t, http.StatusOK, resp.StatusCode)

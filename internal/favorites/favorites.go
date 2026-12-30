@@ -11,7 +11,7 @@
 // the named ones by the *List, *In and *From methods in lists.go, which also
 // accept FavoritesID for the automatic list.
 //
-// A Store serialises its own calls, but two GoAnime processes on one file do
+// A Store serialises its own calls, but two AniLoom processes on one file do
 // not lock each other: the last writer wins, so two favorites toggled in the
 // same few milliseconds from two windows can lose one. Within a process use
 // Default, the one shared Store.
@@ -29,7 +29,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tracking"
+	"aniloom.local/aniloom/internal/tracking"
 )
 
 // maxEntries bounds each list; the oldest work is dropped past it.
@@ -87,7 +87,7 @@ var (
 	defaultStore *Store
 )
 
-// Default is the store in the user's GoAnime data directory, beside the watch
+// Default is the store in the user's AniLoom data directory, beside the watch
 // history. Without a home directory it has no path and every call fails.
 func Default() *Store {
 	defaultOnce.Do(func() {
@@ -102,8 +102,8 @@ func Default() *Store {
 
 var (
 	errNoPath = errors.New("favorites: no data directory")
-	// ErrNewerFile means favorites.json was written by a newer GoAnime.
-	ErrNewerFile = errors.New("favorites: favorites.json was written by a newer GoAnime; update to change it")
+	// ErrNewerFile means favorites.json was written by a newer AniLoom.
+	ErrNewerFile = errors.New("favorites: favorites.json was written by a newer AniLoom; update to change it")
 )
 
 // reason is err without the file path os errors carry, which is noise (and a
@@ -127,7 +127,7 @@ func normalize(key string) string { return strings.ToLower(strings.TrimSpace(key
 // is not valid JSON is moved aside (favorites.json.corrupt.<time>) and treated
 // as empty, so one bad write never locks the feature; when it cannot be moved
 // aside the error says so, so it is never overwritten unseen. A file from a
-// newer GoAnime is refused with ErrNewerFile. What is read is normalised (see
+// newer AniLoom is refused with ErrNewerFile. What is read is normalised (see
 // normalizeDocument): duplicate keys collapse to the newest, and the lists get
 // unique IDs and clean names.
 func (s *Store) load() (file, error) {

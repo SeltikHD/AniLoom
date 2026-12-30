@@ -10,8 +10,8 @@ import (
 )
 
 // Issue #229: on a Windows PATH, WindowsApps\mpv.exe (a Microsoft Store app
-// alias) comes before the mpv the GoAnime installer ships. It exited with
-// status 1 straight away, and GoAnime never looked at the mpv it had installed
+// alias) comes before the mpv the AniLoom installer ships. It exited with
+// status 1 straight away, and AniLoom never looked at the mpv it had installed
 // itself. These tests cover the pieces of starting mpv that do not need a
 // process; mpv_launch_fake_test.go starts a stand-in mpv.
 
@@ -59,9 +59,9 @@ func TestEssentialMPVArgsEdges(t *testing.T) {
 	assert.Len(t, dropped, 2)
 }
 
-// Every tuning option has to be one GoAnime can actually pass mpv, or the list
+// Every tuning option has to be one AniLoom can actually pass mpv, or the list
 // names something that can never be dropped.
-func TestEveryTuningOptionIsOneGoAnimeCanPass(t *testing.T) {
+func TestEveryTuningOptionIsOneAniLoomCanPass(t *testing.T) {
 	for _, prefix := range tuningMPVArgs {
 		assert.Equal(t, []string{prefix + "x"}, filterMPVArgs([]string{prefix + "x"}),
 			"%s is dropped on a retry but the argument filter would never let it through", prefix)
@@ -95,7 +95,7 @@ func TestIsStoreAlias(t *testing.T) {
 		`C:\Users\n\AppData\Local\Microsoft\WindowsApps\mpv.exe`:  true,
 		`c:\users\n\appdata\local\microsoft\windowsapps\mpv.exe`:  true,
 		`C:/Users/n/AppData/Local/Microsoft/WindowsApps/mpv.exe`:  true,
-		`C:\Program Files\GoAnime\bin\mpv.exe`:                    false,
+		`C:\Program Files\AniLoom\bin\mpv.exe`:                    false,
 		`C:\Users\n\scoop\shims\mpv.exe`:                          false,
 		`/usr/bin/mpv`:                                            false,
 		`C:\Users\n\WindowsApps\mpv.exe`:                          false,
@@ -165,11 +165,11 @@ func TestDescribeMPVFailures(t *testing.T) {
 		got := describeMPVFailures([]mpvAttempt{{path: alias, err: mk("exited")}}).Error()
 		assert.Contains(t, got, alias+" is a Microsoft Store app alias")
 		assert.Contains(t, got, "App execution aliases")
-		assert.Contains(t, got, "the GoAnime installer includes one")
+		assert.Contains(t, got, "the AniLoom installer includes one")
 	})
 	t.Run("an alias that is not the first is not blamed", func(t *testing.T) {
 		got := describeMPVFailures([]mpvAttempt{
-			{path: `C:\Program Files\GoAnime\bin\mpv.exe`, err: mk("exited")},
+			{path: `C:\Program Files\AniLoom\bin\mpv.exe`, err: mk("exited")},
 			{path: `C:\Users\n\AppData\Local\Microsoft\WindowsApps\mpv.exe`, err: mk("exited")},
 		}).Error()
 		assert.NotContains(t, got, "Microsoft Store app alias")

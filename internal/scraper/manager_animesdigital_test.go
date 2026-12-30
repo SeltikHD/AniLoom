@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/providers/animesdigital"
+	"aniloom.local/aniloom/internal/scraper/providers/animesdigital"
 )
 
 // The adapter has to say which Referer player 1's video host checks: the

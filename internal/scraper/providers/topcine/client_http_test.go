@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alvarorichard/Goanime/v2/internal/scraper/netx"
+	"aniloom.local/aniloom/internal/scraper/netx"
 )
 
 // retryingClient is a test client that retries like the real one, without
@@ -31,7 +31,7 @@ func TestSharedIsOneClient(t *testing.T) {
 }
 
 func TestNewClientDefaults(t *testing.T) {
-	t.Setenv("GOANIME_TOPCINE_URL", "  ")
+	t.Setenv("ANILOOM_TOPCINE_URL", "  ")
 	c := NewClient()
 	if c.BaseURL() != DefaultBase {
 		t.Errorf("BaseURL = %q, want %q for a blank override", c.BaseURL(), DefaultBase)

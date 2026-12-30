@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/upscaler"
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/upscaler"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -398,7 +398,7 @@ func TestAskForDownloadShowsTheRightMenu(t *testing.T) {
 	assert.Equal(t, "Episode 5 > Options", m.gotOpts.Breadcrumb)
 	assert.Equal(t, "Mukashi Banashi · Episode 5", m.gotOpts.Context)
 	assert.Equal(t, "watch", m.gotOpts.Action)
-	assert.Equal(t, "GoAnime - Options", m.gotOpts.WindowTitle)
+	assert.Equal(t, "AniLoom - Options", m.gotOpts.WindowTitle)
 	require.Len(t, m.gotItems, 5)
 	assert.Equal(t, "Quality", m.gotItems[3].Details, "the upscale row shows the active mode")
 	assert.Equal(t, "Download all 12 episodes...", m.gotItems[4].Label)
@@ -821,7 +821,7 @@ func TestHandleUpscaleFromMenu(t *testing.T) {
 		require.NoError(t, handleUpscaleFromMenu())
 		assert.Equal(t, []upscaler.ShaderMode{upscaler.ShaderModeQuality}, m.setModes)
 		assert.Equal(t, "Upscaling [Off]", m.gotLabelOpt.Breadcrumb)
-		assert.Equal(t, "GoAnime - Upscale", m.gotLabelOpt.WindowTitle)
+		assert.Equal(t, "AniLoom - Upscale", m.gotLabelOpt.WindowTitle)
 	})
 	t.Run("without shaders the menu says so", func(t *testing.T) {
 		m := &menuSeams{tty: true, shaders: false, labelsIdx: 0}

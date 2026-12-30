@@ -148,7 +148,7 @@ func newFakeMPVs(t *testing.T) *fakeMPVs {
 		// Each launch's log is removed by a goroutine once its mpv is gone;
 		// wait for that so none is left behind.
 		for deadline := time.Now().Add(3 * time.Second); time.Now().Before(deadline); time.Sleep(10 * time.Millisecond) {
-			if left, _ := filepath.Glob(filepath.Join(tmp, "goanime_mpv_*.log")); len(left) == 0 {
+			if left, _ := filepath.Glob(filepath.Join(tmp, "aniloom_mpv_*.log")); len(left) == 0 {
 				break
 			}
 		}
@@ -235,7 +235,7 @@ func TestStartVideoAcrossStartsTheFirstMPVThatComesUp(t *testing.T) {
 	require.Len(t, f.launches(), 1)
 	launch := f.launches()[0]
 	assert.Equal(t, streamLink, launch.args[len(launch.args)-1], "mpv is given the link")
-	assert.True(t, hasArg(launch.args, "--vo="), "a working mpv gets GoAnime's video options")
+	assert.True(t, hasArg(launch.args, "--vo="), "a working mpv gets AniLoom's video options")
 	assert.True(t, hasArg(launch.args, "--input-ipc-server="))
 }
 
@@ -294,7 +294,7 @@ func TestStartVideoAcrossRetriesWithoutTheTuningOptionsAnMPVRejects(t *testing.T
 	assert.NotEmpty(t, socket)
 	launches := f.launches()
 	require.Len(t, launches, 2)
-	assert.True(t, hasArg(launches[0].args, "--vo="), "first as GoAnime wants it")
+	assert.True(t, hasArg(launches[0].args, "--vo="), "first as AniLoom wants it")
 	assert.False(t, hasArg(launches[1].args, "--vo="), "then without the tuning")
 	assert.False(t, hasArg(launches[1].args, "--hwdec="))
 	assert.False(t, hasArg(launches[1].args, "--cache="))

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/models"
 	"github.com/PuerkitoBio/goquery"
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
 	"github.com/stretchr/testify/assert"
 )
 

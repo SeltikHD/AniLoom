@@ -11,9 +11,9 @@ import (
 	"strings"
 	"sync"
 
+	"aniloom.local/aniloom/internal/tui"
+	"aniloom.local/aniloom/internal/version"
 	"charm.land/huh/v2"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
-	"github.com/alvarorichard/Goanime/v2/internal/version"
 )
 
 // SubtitleInfo represents a single subtitle track
@@ -51,12 +51,12 @@ var (
 	GlobalAudioLanguageExplicit bool
 )
 
-// StrictSourceResolution reports whether the GOANIME_STRICT_SOURCE environment
+// StrictSourceResolution reports whether the ANILOOM_STRICT_SOURCE environment
 // variable ("1" or "true") disables best-effort source fallback for
 // media whose source cannot be recognized — unrecognized input then surfaces
 // as an error instead of being guessed (R4/R5).
 func StrictSourceResolution() bool {
-	v := os.Getenv("GOANIME_STRICT_SOURCE")
+	v := os.Getenv("ANILOOM_STRICT_SOURCE")
 	return v == "1" || strings.EqualFold(v, "true")
 }
 
@@ -315,7 +315,7 @@ func FlagParser() (string, error) {
 	}
 
 	// Use a custom FlagSet to avoid conflicts with library flags (e.g., Anime4KGo)
-	fs := flag.NewFlagSet("goanime", flag.ContinueOnError)
+	fs := flag.NewFlagSet("aniloom", flag.ContinueOnError)
 
 	// Define flags
 	debug := fs.Bool("debug", false, "enable debug mode")
@@ -335,7 +335,7 @@ func FlagParser() (string, error) {
 	audioLanguageFlag := fs.String("audio", "pt-BR,pt,english", "preferred audio language for movies and TV shows")
 	noSubsFlag := fs.Bool("no-subs", false, "disable subtitles")
 	downloadMenuFlag := fs.Bool("download-menu", false, "always show the episode options menu before playing (tela 6)")
-	outputDirFlag := fs.String("o", "", "output directory for downloads (default: ~/.local/goanime/downloads/anime/)")
+	outputDirFlag := fs.String("o", "", "output directory for downloads (default: ~/.local/aniloom/downloads/anime/)")
 	fs.StringVar(outputDirFlag, "download-dir", "", "download directory for this run (same as -o)")
 	var library LibraryRequest
 	fs.BoolVar(&library.Browse, "downloads", false, "browse local downloads")
@@ -347,12 +347,12 @@ func FlagParser() (string, error) {
 	clearHistoryFlag := fs.Bool("clear-history", false, "empty both the CONTINUE list and the RECENT searches, and exit")
 	yesFlag := fs.Bool("yes", false, "with --clear-*, do not ask before clearing")
 	yesShortFlag := fs.Bool("y", false, "same as --yes")
-	themeFlag := fs.String("theme", "", "color theme for this run (see --list-themes); GOANIME_THEME=name does the same")
+	themeFlag := fs.String("theme", "", "color theme for this run (see --list-themes); ANILOOM_THEME=name does the same")
 	listThemesFlag := fs.Bool("list-themes", false, "list the color themes and the folder for your own, and exit")
 	setThemeFlag := fs.String("set-theme", "", "save a color theme as the default and exit")
 	newThemeFlag := fs.String("new-theme", "", "create a theme file to edit, started from --theme-base (default: the theme in use), and exit")
 	themeBaseFlag := fs.String("theme-base", "", "with --new-theme, the theme the new file starts from")
-	plainFlag := fs.Bool("plain", false, "plain interface: no colors, no Japanese glosses, ASCII only (also with NO_COLOR, TERM=dumb or GOANIME_PLAIN=1)")
+	plainFlag := fs.Bool("plain", false, "plain interface: no colors, no Japanese glosses, ASCII only (also with NO_COLOR, TERM=dumb or ANILOOM_PLAIN=1)")
 
 	// Upscale flags
 	upscaleFlag := fs.Bool("upscale", false, "upscale mode - enhance video/image quality using Anime4K algorithm")
@@ -527,7 +527,7 @@ func handleDownloadModeWithSmart(args []string, isRange, isAll bool, source, qua
 		return "", fmt.Errorf("download mode requires anime name and episode number/range")
 	}
 
-	// Download-all mode: goanime -d -a "anime name"
+	// Download-all mode: aniloom -d -a "anime name"
 	if isAll {
 		animeName := strings.Join(args, " ")
 		GlobalDownloadRequest = &DownloadRequest{
@@ -541,7 +541,7 @@ func handleDownloadModeWithSmart(args []string, isRange, isAll bool, source, qua
 	}
 
 	if isRange {
-		// Range download: goanime -d -r "anime name" start-end
+		// Range download: aniloom -d -r "anime name" start-end
 		if len(args) < 2 {
 			return "", fmt.Errorf("range download requires anime name and episode range (e.g., '1-5')")
 		}
@@ -588,7 +588,7 @@ func handleDownloadModeWithSmart(args []string, isRange, isAll bool, source, qua
 
 	} else {
 		// No episode number provided — show interactive download mode menu
-		// This covers: goanime -d "anime name"
+		// This covers: aniloom -d "anime name"
 		animeName := strings.Join(args, " ")
 
 		// Try parsing last arg as episode number first
@@ -725,7 +725,7 @@ func handleUpscaleMode(fs *flag.FlagSet, outputPath string, scaleFactor, passes 
 	args := fs.Args()
 
 	if len(args) == 0 {
-		return "", fmt.Errorf("upscale mode requires an input file path\nUsage: goanime --upscale <input_file> [options]")
+		return "", fmt.Errorf("upscale mode requires an input file path\nUsage: aniloom --upscale <input_file> [options]")
 	}
 
 	inputPath := args[0]
@@ -774,13 +774,13 @@ func handleUpscaleMode(fs *flag.FlagSet, outputPath string, scaleFactor, passes 
 // handleMovieDownloadMode processes movie/TV download arguments (StartFlix, TopCine)
 func handleMovieDownloadMode(args []string, isRange, isAll bool, quality, subsLanguage, mediaType string) (string, error) {
 	if len(args) == 0 {
-		return "", fmt.Errorf("movie download mode requires movie/TV name\nUsage: goanime -dm \"Movie Name\" (for movies)\n       goanime -dm -r \"TV Show\" season episode-range (for TV episodes)\n       goanime -dm -a \"TV Show\" (download all seasons and episodes)")
+		return "", fmt.Errorf("movie download mode requires movie/TV name\nUsage: aniloom -dm \"Movie Name\" (for movies)\n       aniloom -dm -r \"TV Show\" season episode-range (for TV episodes)\n       aniloom -dm -a \"TV Show\" (download all seasons and episodes)")
 	}
 
 	// Determine if it's a movie or TV download
 	isTV := mediaType == "tv" || isRange || isAll
 
-	// Download-all mode for TV/series/dorama: goanime -dm -a "Show Name"
+	// Download-all mode for TV/series/dorama: aniloom -dm -a "Show Name"
 	if isAll {
 		showName := strings.Join(args, " ")
 		GlobalDownloadRequest = &DownloadRequest{
@@ -796,9 +796,9 @@ func handleMovieDownloadMode(args []string, isRange, isAll bool, quality, subsLa
 
 	switch {
 	case isTV && isRange:
-		// TV episode range download: goanime -dm -r "TV Show" season start-end
+		// TV episode range download: aniloom -dm -r "TV Show" season start-end
 		if len(args) < 3 {
-			return "", fmt.Errorf("TV episode range download requires show name, season number, and episode range\nUsage: goanime -dm -r \"TV Show\" 1 1-5")
+			return "", fmt.Errorf("TV episode range download requires show name, season number, and episode range\nUsage: aniloom -dm -r \"TV Show\" 1 1-5")
 		}
 
 		showName := strings.Join(args[:len(args)-2], " ")
@@ -850,9 +850,9 @@ func handleMovieDownloadMode(args []string, isRange, isAll bool, quality, subsLa
 		return TreatingAnimeName(showName), ErrMovieDownloadRequested
 
 	case isTV:
-		// Single TV episode download: goanime -dm --type tv "TV Show" season episode
+		// Single TV episode download: aniloom -dm --type tv "TV Show" season episode
 		if len(args) < 3 {
-			return "", fmt.Errorf("TV episode download requires show name, season number, and episode number\nUsage: goanime -dm --type tv \"TV Show\" 1 5")
+			return "", fmt.Errorf("TV episode download requires show name, season number, and episode number\nUsage: aniloom -dm --type tv \"TV Show\" 1 5")
 		}
 
 		showName := strings.Join(args[:len(args)-2], " ")
@@ -887,7 +887,7 @@ func handleMovieDownloadMode(args []string, isRange, isAll bool, quality, subsLa
 		return TreatingAnimeName(showName), ErrMovieDownloadRequested
 
 	default:
-		// Movie download: goanime -dm "Movie Name"
+		// Movie download: aniloom -dm "Movie Name"
 		movieName := strings.Join(args, " ")
 
 		GlobalDownloadRequest = &DownloadRequest{
@@ -1088,7 +1088,7 @@ func BuildMediaFileName(name string, meta *MediaMeta) string {
 
 // DefaultDownloadDir returns the base download directory for anime content.
 // If the user specified a custom directory via -o flag, that is returned.
-// Otherwise returns the default ~/.local/goanime/downloads/anime/ path.
+// Otherwise returns the default ~/.local/aniloom/downloads/anime/ path.
 func DefaultDownloadDir() string {
 	if GlobalOutputDir != "" {
 		return GlobalOutputDir
@@ -1097,12 +1097,12 @@ func DefaultDownloadDir() string {
 		return DownloadLibrary.Chosen()
 	}
 	userHome, _ := os.UserHomeDir()
-	return filepath.Join(userHome, ".local", "goanime", "downloads", "anime")
+	return filepath.Join(userHome, ".local", "aniloom", "downloads", "anime")
 }
 
 // DefaultMovieDownloadDir returns the base download directory for movie/TV content.
 // If the user specified a custom directory via -o flag, that is returned.
-// Otherwise returns the default ~/.local/goanime/downloads/movies/ path.
+// Otherwise returns the default ~/.local/aniloom/downloads/movies/ path.
 func DefaultMovieDownloadDir() string {
 	if GlobalOutputDir != "" {
 		return GlobalOutputDir
@@ -1111,7 +1111,7 @@ func DefaultMovieDownloadDir() string {
 		return DownloadLibrary.Chosen()
 	}
 	userHome, _ := os.UserHomeDir()
-	return filepath.Join(userHome, ".local", "goanime", "downloads", "movies")
+	return filepath.Join(userHome, ".local", "aniloom", "downloads", "movies")
 }
 
 // FormatPlexMoviePath builds a Plex/Jellyfin-compatible file path for a movie.

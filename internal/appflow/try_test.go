@@ -5,11 +5,11 @@ import (
 	"os"
 	"testing"
 
-	"github.com/alvarorichard/Goanime/v2/internal/api"
-	"github.com/alvarorichard/Goanime/v2/internal/api/providers"
-	apisource "github.com/alvarorichard/Goanime/v2/internal/api/source"
-	"github.com/alvarorichard/Goanime/v2/internal/models"
-	"github.com/alvarorichard/Goanime/v2/internal/tui"
+	"aniloom.local/aniloom/internal/api"
+	"aniloom.local/aniloom/internal/api/providers"
+	apisource "aniloom.local/aniloom/internal/api/source"
+	"aniloom.local/aniloom/internal/models"
+	"aniloom.local/aniloom/internal/tui"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/term"
@@ -265,7 +265,7 @@ func TestSearchAnimeWithRetry_TryCancelAborts(t *testing.T) {
 func TestTrySourcesLine(t *testing.T) {
 	assert.Contains(t, trySourcesLine(), "sources on")
 
-	t.Setenv("GOANIME_DISABLED_SOURCES", "hianime")
+	t.Setenv("ANILOOM_DISABLED_SOURCES", "hianime")
 	assert.Contains(t, trySourcesLine(), "HiAnime")
 }
 
