@@ -15,13 +15,14 @@ const SDKVersion = 1
 
 type Manifest struct {
 	Metadata
-	Version        string   `json:"version"`
-	SDKVersion     int      `json:"sdk_version"`
-	Description    string   `json:"description"`
-	Author         string   `json:"author"`
-	Permissions    []string `json:"permissions"`
-	NetworkOrigins []string `json:"network_origins"`
-	EntryPoint     string   `json:"entry_point"`
+	Version         string   `json:"version"`
+	SDKVersion      int      `json:"sdk_version"`
+	Description     string   `json:"description"`
+	Author          string   `json:"author"`
+	Permissions     []string `json:"permissions"`
+	NetworkOrigins  []string `json:"network_origins"`
+	PlaybackOrigins []string `json:"playback_origins,omitempty"`
+	EntryPoint      string   `json:"entry_point"`
 }
 
 var (
@@ -96,7 +97,7 @@ func ParseManifest(data []byte) (Manifest, error) {
 	if (len(m.Permissions) == 0) != (len(m.NetworkOrigins) == 0) {
 		return m, errors.New("network permission and allowed origins must be declared together")
 	}
-	for _, origin := range m.NetworkOrigins {
+	for _, origin := range append(append([]string{}, m.NetworkOrigins...), m.PlaybackOrigins...) {
 		u, err := url.Parse(origin)
 		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil ||
 			strings.Contains(u.Host, "*") || origin != "https://"+u.Host {

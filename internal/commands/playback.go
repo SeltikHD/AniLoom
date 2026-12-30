@@ -1,6 +1,7 @@
 package commands
 
 import (
+	"aniloom.local/aniloom/internal/tracking"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -9,12 +10,13 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"time"
 
 	"aniloom.local/aniloom/internal/player"
 	"aniloom.local/aniloom/internal/provider"
 )
 
-func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool) error {
+func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, entry tracking.Watching, resume int) error {
 	var command *exec.Cmd
 	var err error
 	switch playback.Type {
@@ -52,8 +54,30 @@ func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool) 
 	command.Stdin = os.Stdin
 	command.Stdout = a.diagnostic
 	command.Stderr = a.diagnostic
+	track := tracking.IsCgoEnabled && entry.Provider != ""
+	entry.State = "launched"
+	record := func() {
+		save, cancel := context.WithTimeout(context.WithoutCancel(ctx), time.Second)
+		defer cancel()
+		if err := tracking.SaveWatching(save, entry); err != nil {
+			fmt.Fprintf(a.diagnostic, "Saving watch history: %v\n", err)
+		}
+	}
+	if track && playback.Type != provider.ExternalURL {
+		return player.RunTrackedMedia(command, resume, record, func(position, duration int) {
+			entry.Position, entry.Duration = position, duration
+			entry.State = "in-progress"
+			if position*100 >= duration*90 {
+				entry.State = "watched"
+			}
+			record()
+		})
+	}
 	if err := command.Run(); err != nil {
 		return fmt.Errorf("launch %s: %w", playback.Type, err)
+	}
+	if track {
+		record()
 	}
 	return nil
 }

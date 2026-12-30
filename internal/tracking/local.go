@@ -253,6 +253,7 @@ func initializeDatabase(db *sql.DB) error {
 	}
 
 	indexes := []string{
+		watchingSchema,
 		`CREATE INDEX IF NOT EXISTS idx_media_lookup 
 		ON media_progress(allanime_id, last_updated DESC)`,
 		`CREATE INDEX IF NOT EXISTS idx_media_type 

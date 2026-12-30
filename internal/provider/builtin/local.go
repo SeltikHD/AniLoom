@@ -1,12 +1,15 @@
 package builtin
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 
 	"aniloom.local/aniloom/internal/downloads"
@@ -18,7 +21,7 @@ type Local struct {
 }
 
 func (Local) Metadata() provider.Metadata {
-	return provider.Metadata{ID: "local", Name: "Local Library", Capabilities: []provider.Capability{provider.LocalMedia}}
+	return provider.Metadata{ID: "local", Name: "Local Library", Capabilities: []provider.Capability{provider.LocalMedia, provider.Seasons}}
 }
 
 func (l Local) Health(ctx context.Context) error {
@@ -163,8 +166,25 @@ func (l Local) Episodes(ctx context.Context, query provider.EpisodeQuery) ([]pro
 		return nil, err
 	}
 	episodes := make([]provider.Episode, 0, len(show.files))
-	for i, path := range show.files {
-		episodes = append(episodes, provider.Episode{ID: path, Number: i + 1, Title: filepath.Base(path)})
+	files := show.files
+	slices.SortStableFunc(files, func(a, b string) int {
+		as, ae := fileNumbers(show.anime.ID, a)
+		bs, be := fileNumbers(show.anime.ID, b)
+		if order := cmp.Compare(as, bs); order != 0 {
+			return order
+		}
+		return cmp.Compare(ae, be)
+	})
+	for _, path := range files {
+		season, episode := fileNumbers(show.anime.ID, path)
+		if query.SeasonID != "" && query.SeasonID != strconv.Itoa(season) {
+			continue
+		}
+		// No season retains the flat CLI numbering across the title.
+		if query.SeasonID == "" || episode == 0 {
+			episode = len(episodes) + 1
+		}
+		episodes = append(episodes, provider.Episode{ID: path, Number: episode, Title: filepath.Base(path)})
 	}
 	return episodes, nil
 }
@@ -174,8 +194,64 @@ func (l Local) Resolve(ctx context.Context, query provider.EpisodeQuery, id stri
 	if err != nil {
 		return provider.Playback{}, err
 	}
-	if !slices.Contains(show.files, id) {
+	season, _ := fileNumbers(query.AnimeID, id)
+	if !slices.Contains(show.files, id) || (query.SeasonID != "" && query.SeasonID != strconv.Itoa(season)) {
 		return provider.Playback{}, fmt.Errorf("local episode %q is unavailable", id)
 	}
 	return provider.Playback{Type: provider.LocalFile, Target: id}, nil
+}
+
+var (
+	seasonEpisode = regexp.MustCompile(`(?i)(?:^|[^a-z0-9])s([0-9]{1,3})[ ._-]*e([0-9]{1,4})(?:$|[^a-z0-9])`)
+	seasonFolder  = regexp.MustCompile(`(?i)^season[ ._-]*([0-9]{1,3})$`)
+	episodeNumber = regexp.MustCompile(`(?i)(?:^|[ ._-])(?:ep(?:isode)?[ ._-]*)?([0-9]{1,3})$`)
+)
+
+func fileNumbers(root, path string) (season, episode int) {
+	name := filepath.Base(path)
+	name = strings.TrimSuffix(name, filepath.Ext(name))
+	if m := seasonEpisode.FindStringSubmatch(name); m != nil {
+		season, _ = strconv.Atoi(m[1])
+		episode, _ = strconv.Atoi(m[2])
+		return
+	}
+	if rel, err := filepath.Rel(root, path); err == nil {
+		for _, dir := range strings.Split(filepath.Dir(rel), string(filepath.Separator)) {
+			if m := seasonFolder.FindStringSubmatch(dir); m != nil {
+				season, _ = strconv.Atoi(m[1])
+				break
+			}
+		}
+	}
+	if m := episodeNumber.FindStringSubmatch(name); m != nil {
+		episode, _ = strconv.Atoi(m[1])
+	}
+	return
+}
+
+func (l Local) Seasons(ctx context.Context, id string) ([]provider.Season, error) {
+	show, err := l.show(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	var numbers []int
+	for _, path := range show.files {
+		season, _ := fileNumbers(id, path)
+		if !slices.Contains(numbers, season) {
+			numbers = append(numbers, season)
+		}
+	}
+	if len(numbers) == 1 && numbers[0] == 0 {
+		return nil, nil
+	}
+	slices.Sort(numbers)
+	seasons := make([]provider.Season, 0, len(numbers))
+	for _, season := range numbers {
+		title := fmt.Sprintf("Season %d", season)
+		if season == 0 {
+			title = "Specials / unclassified"
+		}
+		seasons = append(seasons, provider.Season{ID: strconv.Itoa(season), Title: title})
+	}
+	return seasons, nil
 }

@@ -788,9 +788,16 @@ var mpvDebugf = util.Debugf
 
 // mpvSendCommand sends a JSON command to MPV via the IPC socket and receives the response.
 func mpvSendCommand(socketPath string, command []any) (any, error) {
+	return requestMPV(socketPath, command, 0)
+}
+
+func requestMPV(socketPath string, command []any, timeout time.Duration) (any, error) {
 	conn, err := dialMPVSocket(socketPath)
 	if err != nil {
 		return nil, err
+	}
+	if timeout > 0 {
+		_ = conn.SetDeadline(time.Now().Add(timeout))
 	}
 	defer func(conn net.Conn) {
 		err := conn.Close()

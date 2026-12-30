@@ -33,6 +33,7 @@ type Anime struct {
 	Title         string   `json:"title"`
 	Format        string   `json:"format,omitempty"`
 	URL           string   `json:"url,omitempty"`
+	LinkKind      string   `json:"link_kind,omitempty"`
 	AniListID     int      `json:"anilist_id,omitempty"`
 	EpisodeCount  int      `json:"episode_count,omitempty"`
 	OfficialLinks []string `json:"official_links,omitempty"`
@@ -45,9 +46,9 @@ type Season struct {
 }
 
 type EpisodeQuery struct {
-	AnimeID  string
-	SeasonID string
-	Language string
+	AnimeID  string `json:"anime_id"`
+	SeasonID string `json:"season_id"`
+	Language string `json:"language"`
 }
 
 type Episode struct {
@@ -183,4 +184,42 @@ collect:
 		return report, errors.New("all selected providers failed")
 	}
 	return report, nil
+}
+
+// GroupResults groups only explicit AniList identities. Conflicting known
+// formats form separate groups, and missing IDs each keep their own row.
+func GroupResults(results []Result) [][]Result {
+	type identity struct {
+		id     int
+		format string
+	}
+	known := map[int]string{}
+	conflicts := map[int]bool{}
+	for _, result := range results {
+		format := strings.ToUpper(strings.TrimSpace(result.Format))
+		if result.AniListID <= 0 || format == "" {
+			continue
+		}
+		if prev := known[result.AniListID]; prev != "" && prev != format {
+			conflicts[result.AniListID] = true
+		}
+		known[result.AniListID] = format
+	}
+	var groups [][]Result
+	index := map[identity]int{}
+	for _, result := range results {
+		key := identity{result.AniListID, strings.ToUpper(strings.TrimSpace(result.Format))}
+		if key.id > 0 && (key.format != "" || !conflicts[key.id]) {
+			if key.format == "" {
+				key.format = known[key.id]
+			}
+			if i, ok := index[key]; ok {
+				groups[i] = append(groups[i], result)
+				continue
+			}
+			index[key] = len(groups)
+		}
+		groups = append(groups, []Result{result})
+	}
+	return groups
 }

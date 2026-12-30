@@ -6,8 +6,9 @@
   "description": "A fictional title for testing package installation.",
   "author": "AniLoom contributors",
   "languages": ["en"],
-  "capabilities": ["metadata-only"],
+  "capabilities": ["external-browser"],
   "permissions": [],
   "network_origins": [],
+  "playback_origins": ["https://example.com"],
   "entry_point": "provider.js"
 }

@@ -106,3 +106,17 @@ func TestSearchKeepsPartialResults(t *testing.T) {
 		t.Fatalf("result = %#v, err = %v", result, err)
 	}
 }
+
+func TestGroupResultsOnlyMergesCompatibleStableIDs(t *testing.T) {
+	results := []Result{
+		{Provider: "one", Anime: Anime{AniListID: 1, Format: "TV", Title: "A"}},
+		{Provider: "two", Anime: Anime{AniListID: 1, Format: "TV", Title: "B"}},
+		{Provider: "two", Anime: Anime{AniListID: 1, Format: "MOVIE", Title: "A"}},
+		{Provider: "one", Anime: Anime{AniListID: 2, Format: "TV", Title: "A"}},
+		{Provider: "one", Anime: Anime{Title: "A"}},
+	}
+	groups := GroupResults(results)
+	if len(groups) != 4 || len(groups[0]) != 2 {
+		t.Fatalf("unexpected groups: %#v", groups)
+	}
+}

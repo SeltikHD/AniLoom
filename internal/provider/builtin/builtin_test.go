@@ -101,3 +101,25 @@ func TestAniListMetadataAndRateLimit(t *testing.T) {
 		t.Fatalf("expected local backoff, got %v after %d requests", err, requests.Load())
 	}
 }
+
+func TestLocalSeasonAndEpisodeOrdering(t *testing.T) {
+	dir := t.TempDir()
+	title := filepath.Join(dir, "Synthetic")
+	if err := os.Mkdir(title, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	for _, file := range []string{"Title_S02E10.mkv", "Title_S02E2.mkv", "Title_S01E1.mkv"} {
+		if err := os.WriteFile(filepath.Join(title, file), []byte("fixture"), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	local := Local{Roots: []string{dir}}
+	seasons, err := local.Seasons(t.Context(), title)
+	if err != nil || len(seasons) != 2 || seasons[1].ID != "2" {
+		t.Fatalf("seasons: %v %v", seasons, err)
+	}
+	episodes, err := local.Episodes(t.Context(), provider.EpisodeQuery{AnimeID: title, SeasonID: "2"})
+	if err != nil || len(episodes) != 2 || episodes[0].Number != 2 || episodes[1].Number != 10 {
+		t.Fatalf("episodes: %v %v", episodes, err)
+	}
+}

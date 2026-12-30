@@ -5,7 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
+	"time"
 
 	"aniloom.local/aniloom/internal/provider"
 	"aniloom.local/aniloom/internal/tracking"
@@ -24,9 +26,19 @@ func (a App) Interactive(ctx context.Context, query string) error {
 		for _, entry := range recent {
 			items = append(items, tui.HomeRecentSearch{Query: entry.Query, Count: entry.ResultCount})
 		}
+		var continuing []tui.HomeContinueEntry
+		watching, _ := tracking.WatchingHistory(ctx, 15)
+		for _, row := range watching {
+			if row.State == "watched" {
+				continue
+			}
+			continuing = append(continuing, tui.HomeContinueEntry{Key: strconv.FormatInt(row.ID, 10),
+				AnimeTitle: tui.SingleLine(row.Title), EpisodeNum: row.Episode, Position: row.Position,
+				Duration: row.Duration, Source: row.Provider, UpdatedAt: time.UnixMilli(row.Updated)})
+		}
 		home, err := tui.SearchHome(tui.SearchHomeOptions{
 			Query: query, DiscoveryOnly: true, SourcesLine: "Your anime. Your sources. Your terminal.",
-			Notice: notice, Recent: items,
+			Notice: notice, Recent: items, Continue: continuing,
 		})
 		if errors.Is(err, tui.ErrSearchHomeCancelled) {
 			return nil
@@ -35,6 +47,45 @@ func (a App) Interactive(ctx context.Context, query string) error {
 			return err
 		}
 		query = home.Query
+		if home.HasEntry {
+			for _, row := range watching {
+				if strconv.FormatInt(row.ID, 10) != home.Entry.Key {
+					continue
+				}
+				a.registry = a.activeRegistry()
+				position := row.Position
+				if home.Action == tui.HomeFromStart {
+					position = 0
+				}
+				var err error
+				if home.Action == tui.HomeEpisodes {
+					if _, ok := a.registry.Find(row.Provider); ok {
+						err = a.openResult(ctx, provider.Result{Provider: row.Provider, Anime: provider.Anime{ID: row.AnimeID, Title: row.Title}})
+					} else {
+						err = fmt.Errorf("provider %q is unavailable", row.Provider)
+					}
+				} else {
+					err = a.resume(ctx, row, position)
+				}
+				if errors.Is(err, tui.ErrPickCancelled) {
+					return nil
+				}
+				notice = providerNotice(err)
+				break
+			}
+			continue
+		}
+		if home.Action == tui.HomeProviders {
+			err := a.manageProviders(ctx)
+			if errors.Is(err, tui.ErrPickCancelled) {
+				return nil
+			}
+			if err != nil && !errors.Is(err, tui.ErrPickBack) {
+				notice = err.Error()
+			}
+			continue
+		}
+		a.registry = a.activeRegistry()
 		id := ""
 		if strings.HasPrefix(query, "https://") {
 			id = "crunchyroll"
@@ -87,10 +138,15 @@ func (a App) showResults(ctx context.Context, query string, report provider.Sear
 		return errors.New(tui.InterfaceText("No titles found.", "Nenhum título encontrado."))
 	}
 	_ = tracking.RecordSearch(query, len(report.Results))
-	items := make([]tui.PickItem, 0, len(report.Results))
-	for _, result := range report.Results {
-		p, _ := a.registry.Find(result.Provider)
-		items = append(items, tui.PickItem{Label: tui.SingleLine(result.Title), Details: p.Metadata().Name})
+	groups := provider.GroupResults(report.Results)
+	items := make([]tui.PickItem, 0, len(groups))
+	for _, group := range groups {
+		p, _ := a.registry.Find(group[0].Provider)
+		details := p.Metadata().Name
+		if len(group) > 1 {
+			details = fmt.Sprintf(tr("%d sources", "%d fontes"), len(group))
+		}
+		items = append(items, tui.PickItem{Label: tui.SingleLine(group[0].Title), Details: tui.SingleLine(details)})
 	}
 	options := tui.PickOptions{Breadcrumb: "Search > Results", ItemSingular: "title", ItemPlural: "titles"}
 	if len(report.Warnings) > 0 {
@@ -102,7 +158,7 @@ func (a App) showResults(ctx context.Context, query string, report provider.Sear
 			return err
 		}
 		options.InitialIndex = index
-		if err := a.openResult(ctx, report.Results[index]); !errors.Is(err, tui.ErrPickBack) {
+		if err := a.openGroup(ctx, groups[index]); !errors.Is(err, tui.ErrPickBack) {
 			return err
 		}
 	}
@@ -110,25 +166,37 @@ func (a App) showResults(ctx context.Context, query string, report provider.Sear
 }
 
 func (a App) openResult(ctx context.Context, result provider.Result) error {
-	p, _ := a.registry.Find(result.Provider)
+	p, ok := a.registry.Find(result.Provider)
+	if !ok {
+		return fmt.Errorf("provider %q is unavailable", result.Provider)
+	}
+	// Fetch details where available. Search summaries remain useful during outages.
+	request, cancel := context.WithTimeout(ctx, provider.RequestTimeout)
+	if details, err := p.Details(request, result.ID); err == nil {
+		result.Anime = details
+	}
+	cancel()
 	caps := p.Metadata().Capabilities
 	opts := tui.PickOptions{Breadcrumb: "Search > Details", Context: tui.SingleLine(result.Title)}
 	if slices.Contains(caps, provider.MetadataOnly) {
 		rows := []tui.PickItem{{Label: tui.InterfaceText("Return to search results", "Voltar aos resultados"), Details: result.Format}}
 		var links []string
 		crunchyroll, ok := a.registry.Find("crunchyroll")
-		if ok {
+		if ok && result.Provider == "anilist" {
 			for _, link := range result.OfficialLinks {
 				// The service adapter checks the origin and the URL shape.
 				if _, err := crunchyroll.Details(ctx, link); err == nil {
 					links = append(links, link)
-					rows = append(rows, tui.PickItem{Label: tui.InterfaceText("Open in Crunchyroll", "Abrir no Crunchyroll"), Details: tui.InterfaceText("Browser", "Navegador")})
+					rows = append(rows, tui.PickItem{Label: tui.InterfaceText("Open in Crunchyroll", "Abrir no Crunchyroll"), Details: linkLabel(link)})
 				}
 			}
 		}
 		opts.Panel = &tui.PickPanel{
-			Label: "AniList", Title: tui.SingleLine(result.Title),
+			Label: p.Metadata().Name, Title: tui.SingleLine(result.Title),
 			Lines: []string{result.Format, fmt.Sprintf(tui.InterfaceText("Episodes: %d", "Episódios: %d"), result.EpisodeCount), result.URL},
+		}
+		if len(links) == 0 && p.Metadata().ID == "anilist" {
+			opts.Panel.Lines = append(opts.Panel.Lines, tr("Crunchyroll link unavailable", "Link do Crunchyroll indisponível"))
 		}
 		choice, err := tui.Pick(rows, opts)
 		if err != nil {
@@ -138,17 +206,47 @@ func (a App) openResult(ctx context.Context, result provider.Result) error {
 			return tui.ErrPickBack
 		}
 		result.Provider, result.ID = "crunchyroll", links[choice-1]
-		return a.watch(ctx, result, 0, false)
+		return a.watch(ctx, result, provider.EpisodeQuery{}, 0, false)
 	}
-	if slices.Contains(caps, provider.BrowserPlayback) {
-		if _, err := tui.Pick([]tui.PickItem{{Label: tui.InterfaceText("Open in browser", "Abrir no navegador"), Details: p.Metadata().Name}}, opts); err != nil {
+	if result.Provider == "crunchyroll" {
+		if _, err := tui.Pick([]tui.PickItem{{Label: tui.InterfaceText("Open in browser", "Abrir no navegador"), Details: linkLabel(result.ID)}}, opts); err != nil {
 			return err
 		}
-		return a.watch(ctx, result, 0, false)
+		return a.watch(ctx, result, provider.EpisodeQuery{}, 0, false)
 	}
 
 	query := provider.EpisodeQuery{AnimeID: result.ID}
-	request, cancel := context.WithTimeout(ctx, provider.RequestTimeout)
+	languages := p.Metadata().Languages
+	if seasonal, ok := p.(provider.SeasonProvider); ok && slices.Contains(caps, provider.Seasons) {
+		request, cancel := context.WithTimeout(ctx, provider.RequestTimeout)
+		seasons, err := seasonal.Seasons(request, result.ID)
+		cancel()
+		if err != nil {
+			return err
+		}
+		if len(seasons) > 0 {
+			var labels []string
+			for _, season := range seasons {
+				labels = append(labels, tui.SingleLine(season.Title))
+			}
+			index, err := tui.PickLabels(labels, tui.PickOptions{Breadcrumb: "Search > Seasons", Context: opts.Context})
+			if err != nil {
+				return err
+			}
+			query.SeasonID = seasons[index].ID
+			if len(seasons[index].Languages) > 0 {
+				languages = seasons[index].Languages
+			}
+		}
+	}
+	if len(languages) > 0 && slices.Contains(caps, provider.LanguageSelection) {
+		index, err := tui.PickLabels(languages, tui.PickOptions{Breadcrumb: "Search > Language", Context: opts.Context})
+		if err != nil {
+			return err
+		}
+		query.Language = languages[index]
+	}
+	request, cancel = context.WithTimeout(ctx, provider.RequestTimeout)
 	episodes, err := p.Episodes(request, query)
 	cancel()
 	if err != nil {
@@ -160,11 +258,49 @@ func (a App) openResult(ctx context.Context, result provider.Result) error {
 	}
 	opts.Breadcrumb = "Search > Episodes"
 	opts.Action = "play"
+	if slices.Contains(caps, provider.BrowserPlayback) {
+		opts.Action = tr("open in browser", "abrir no navegador")
+	}
 	index, err := tui.Pick(rows, opts)
 	if err != nil {
 		return err
 	}
 	request, cancel = context.WithTimeout(ctx, provider.RequestTimeout)
 	defer cancel()
-	return a.resolveAndPlay(ctx, request, p, query, episodes[index].ID, false)
+	return a.resolveAndPlay(ctx, request, p, query, episodes[index].ID, result.Title, episodes[index].Number, -1, false)
+}
+
+func (a App) openGroup(ctx context.Context, group []provider.Result) error {
+	if len(group) == 1 {
+		return a.openResult(ctx, group[0])
+	}
+	rows := make([]tui.PickItem, 0, len(group))
+	for _, result := range group {
+		p, _ := a.registry.Find(result.Provider)
+		m := p.Metadata()
+		var capabilities []string
+		for _, cap := range m.Capabilities {
+			capabilities = append(capabilities, string(cap))
+		}
+		details := strings.Join(capabilities, ", ")
+		if len(m.Languages) > 0 {
+			details += " · " + strings.Join(m.Languages, ", ")
+		}
+		if result.EpisodeCount > 0 {
+			details += fmt.Sprintf(tr(" · %d episodes", " · %d episódios"), result.EpisodeCount)
+		}
+		rows = append(rows, tui.PickItem{Label: tui.SingleLine(m.Name), Details: tui.SingleLine(details)})
+	}
+	index, err := tui.Pick(rows, tui.PickOptions{Breadcrumb: "Search > Providers", Context: tui.SingleLine(group[0].Title)})
+	if err != nil {
+		return err
+	}
+	return a.openResult(ctx, group[index])
+}
+
+func linkLabel(link string) string {
+	if strings.Contains(link, "/watch/") {
+		return tr("Official episode link", "Link oficial do episódio")
+	}
+	return tr("Official series page", "Página oficial da série")
 }

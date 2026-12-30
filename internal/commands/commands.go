@@ -10,11 +10,13 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 
 	"aniloom.local/aniloom/internal/player"
 	"aniloom.local/aniloom/internal/provider"
 	"aniloom.local/aniloom/internal/provider/builtin"
+	providerjs "aniloom.local/aniloom/internal/provider/js"
 	"aniloom.local/aniloom/internal/tracking"
 	"aniloom.local/aniloom/internal/tui"
 )
@@ -25,8 +27,10 @@ Your anime. Your sources. Your terminal.
 Usage
   aniloom                                    Open the terminal interface
   aniloom search [--provider ID] [--json] TITLE
-  aniloom watch TITLE [--provider ID] [--episode N] [--dry-run]
-  aniloom history [--json]
+  aniloom watch TITLE [--provider ID] [--season ID] [--language TAG] [--episode N] [--dry-run]
+  aniloom history [--json] [--legacy]
+  aniloom history mark ID watched|unwatched
+  aniloom library refresh
   aniloom continue                           Resume compatible history
   aniloom providers list|info|add|remove|enable|disable|update|doctor
   aniloom doctor [--json]                   Check providers and MPV
@@ -36,13 +40,14 @@ Usage
 
 type App struct {
 	registry   provider.Registry
+	builtins   provider.Registry
 	out        io.Writer
 	diagnostic io.Writer
 }
 
 func New(out, diagnostic io.Writer) App {
 	return App{
-		registry: provider.NewRegistry(
+		builtins: provider.NewRegistry(
 			builtin.Local{Roots: filepath.SplitList(os.Getenv("ANILOOM_LIBRARY_DIRS"))},
 			builtin.NewAniList(),
 			builtin.Crunchyroll{},
@@ -58,13 +63,26 @@ func (a App) Run(ctx context.Context, args []string) (bool, error) {
 	var err error
 	switch args[0] {
 	case "search", "watch":
+		a.registry = a.activeRegistry()
 		err = a.query(ctx, args[0], args[1:])
 	case "providers":
 		err = a.providers(ctx, args[1:])
 	case "doctor":
 		err = a.doctor(ctx, args[1:], true)
 	case "history":
-		err = a.history(args[1:])
+		err = a.history(ctx, args[1:])
+	case "continue":
+		if len(args) != 1 {
+			err = errors.New("continue takes no arguments")
+		} else {
+			err = a.continueLatest(ctx)
+		}
+	case "library":
+		if len(args) != 2 || args[1] != "refresh" {
+			err = errors.New("usage: aniloom library refresh")
+		} else {
+			err = a.refreshLibrary(ctx)
+		}
 	default:
 		return false, nil
 	}
@@ -86,11 +104,14 @@ func (a App) query(ctx context.Context, verb string, args []string) error {
 	id := flags.String("provider", "", "provider ID")
 	asJSON := false
 	episode := 0
+	var season, language string
 	dryRun := false
 	if verb == "search" {
 		flags.BoolVar(&asJSON, "json", false, "write machine-readable JSON")
 	} else {
 		flags.IntVar(&episode, "episode", 0, "episode number")
+		flags.StringVar(&season, "season", "", "provider season ID")
+		flags.StringVar(&language, "language", "", "provider language tag")
 		flags.BoolVar(&dryRun, "dry-run", false, "print the resolved target without launching playback")
 	}
 	// Accept a quoted title first as well as the flag package's usual flags-first form.
@@ -139,7 +160,7 @@ func (a App) query(ctx context.Context, verb string, args []string) error {
 	if err != nil {
 		return err
 	}
-	return a.watch(ctx, choice, episode, dryRun)
+	return a.watch(ctx, choice, provider.EpisodeQuery{SeasonID: season, Language: language}, episode, dryRun)
 }
 
 func (a App) searchWarnings(report provider.SearchReport) {
@@ -174,16 +195,17 @@ func (a App) selectPlayable(results []provider.Result, title string) (provider.R
 	return provider.Result{}, errors.New("multiple playable matches; choose a more specific title or use the terminal interface")
 }
 
-func (a App) watch(ctx context.Context, result provider.Result, number int, dryRun bool) error {
+func (a App) watch(ctx context.Context, result provider.Result, query provider.EpisodeQuery, number int, dryRun bool) error {
 	p, ok := a.registry.Find(result.Provider)
 	if !ok {
 		return fmt.Errorf("provider %q is unavailable", result.Provider)
 	}
 	ctxResolve, cancel := context.WithTimeout(ctx, provider.RequestTimeout)
 	defer cancel()
-	query := provider.EpisodeQuery{AnimeID: result.ID}
+	query.AnimeID = result.ID
 	var episodeID string
-	if !slices.Contains(p.Metadata().Capabilities, provider.BrowserPlayback) {
+	title := result.Title
+	if result.Provider != "crunchyroll" {
 		if number == 0 {
 			number = 1
 		}
@@ -200,13 +222,13 @@ func (a App) watch(ctx context.Context, result provider.Result, number int, dryR
 		if episodeID == "" {
 			return fmt.Errorf("episode %d is unavailable", number)
 		}
-	} else if number != 0 {
+	} else if number != 0 || query.SeasonID != "" || query.Language != "" {
 		return errors.New("provide the official episode URL directly for browser playback")
 	}
-	return a.resolveAndPlay(ctx, ctxResolve, p, query, episodeID, dryRun)
+	return a.resolveAndPlay(ctx, ctxResolve, p, query, episodeID, title, number, -1, dryRun)
 }
 
-func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider, query provider.EpisodeQuery, episodeID string, dryRun bool) error {
+func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider, query provider.EpisodeQuery, episodeID, title string, number, resume int, dryRun bool) error {
 	playback, err := p.Resolve(resolution, query, episodeID)
 	if err != nil {
 		return err
@@ -219,22 +241,63 @@ func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider
 	if capability, ok := expected[playback.Type]; !ok || !slices.Contains(p.Metadata().Capabilities, capability) {
 		return fmt.Errorf("provider %q returned an undeclared playback type", p.Metadata().ID)
 	}
-	return a.play(ctx, playback, dryRun)
+	if external, ok := p.(providerjs.Package); ok && !dryRun {
+		if playback.Type == provider.AuthorizedStream {
+			return errors.New("external native streaming requires a guarded media transport")
+		}
+		if err := external.CheckBrowserTarget(resolution, playback.Target); err != nil {
+			return err
+		}
+	}
+	entry := tracking.Watching{Provider: p.Metadata().ID, AnimeID: query.AnimeID, SeasonID: query.SeasonID, Language: query.Language, EpisodeID: episodeID, Title: title, Episode: number}
+	if resume < 0 && !dryRun && tracking.IsCgoEnabled && playback.Type != provider.ExternalURL {
+		rows, _ := tracking.WatchingHistory(ctx, -1)
+		for _, row := range rows {
+			if sameEpisode(row, entry) && row.State == "in-progress" {
+				resume = row.Position
+				break
+			}
+		}
+	}
+	return a.play(ctx, playback, dryRun, entry, resume)
 }
 
-func (a App) history(args []string) error {
-	flags := a.flags("history", "Usage: aniloom history [--json]")
+func (a App) history(ctx context.Context, args []string) error {
+	if len(args) == 3 && args[0] == "mark" {
+		id, err := strconv.ParseInt(args[1], 10, 64)
+		if err != nil || id < 1 {
+			return errors.New("usage: aniloom history mark ID watched|unwatched")
+		}
+		defer tracking.CloseGlobalTracker()
+		return tracking.MarkWatching(ctx, id, args[2])
+	}
+	flags := a.flags("history", "Usage: aniloom history [--json] [--legacy] | history mark ID watched|unwatched")
+	var legacy bool
+	flags.BoolVar(&legacy, "legacy", false, "read upstream-format history")
 	asJSON := flags.Bool("json", false, "write machine-readable JSON")
 	if err := flags.Parse(args); err != nil {
 		return err
 	}
 	if flags.NArg() != 0 {
-		return errors.New("history accepts only --json")
+		return errors.New("history accepts only --json and --legacy")
 	}
 	if !tracking.IsCgoEnabled {
 		return errors.New("SQLite history requires a CGO-enabled build")
 	}
 	defer tracking.CloseGlobalTracker()
+	if !legacy {
+		rows, err := tracking.WatchingHistory(ctx, -1)
+		if err != nil {
+			return err
+		}
+		if *asJSON {
+			return json.NewEncoder(a.out).Encode(rows)
+		}
+		for _, row := range rows {
+			fmt.Fprintf(a.out, "%d\t%s\tepisode %d\t%s\t%d/%ds\n", row.ID, tui.SingleLine(row.Title), row.Episode, row.State, row.Position, row.Duration)
+		}
+		return nil
+	}
 	rows, err := tracking.ContinueEntries()
 	if err != nil {
 		return err
@@ -246,11 +309,7 @@ func (a App) history(args []string) error {
 		return json.NewEncoder(a.out).Encode(rows)
 	}
 	for _, row := range rows {
-		title := row.AnimeTitle
-		if title == "" {
-			title = row.Title
-		}
-		fmt.Fprintf(a.out, "%s\tepisode %d\t%d/%ds\n", tui.SingleLine(title), row.EpisodeNumber, row.PlaybackTime, row.Duration)
+		fmt.Fprintf(a.out, "%s\tepisode %d\t%d/%ds\n", tui.SingleLine(row.AnimeTitle), row.EpisodeNumber, row.PlaybackTime, row.Duration)
 	}
 	return nil
 }

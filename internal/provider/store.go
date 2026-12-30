@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
@@ -9,6 +10,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 )
 
@@ -26,7 +28,10 @@ type Store struct {
 
 type Installed struct {
 	Manifest
-	Approved bool `json:"approved"`
+	Approved         bool   `json:"approved"`
+	ApprovalRequired bool   `json:"approval_required"`
+	Priority         int    `json:"priority"`
+	Fingerprint      string `json:"fingerprint"`
 }
 
 type bundle struct {
@@ -199,7 +204,13 @@ func (s Store) Info(id string) (Installed, error) {
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return Installed{}, err
 	}
-	return Installed{Manifest: b.manifest, Approved: string(stamp) == b.fingerprint()}, nil
+	approved := string(stamp) == b.fingerprint()
+	data, priorityErr := readRegular(root, ".priority", 8)
+	if priorityErr != nil && !errors.Is(priorityErr, fs.ErrNotExist) {
+		return Installed{}, priorityErr
+	}
+	priority, _ := strconv.Atoi(string(data))
+	return Installed{Manifest: b.manifest, Approved: approved, ApprovalRequired: len(stamp) > 0 && !approved, Priority: priority, Fingerprint: b.fingerprint()}, nil
 }
 
 func (s Store) Approve(id string) error {
@@ -212,16 +223,50 @@ func (s Store) Approve(id string) error {
 	if err != nil {
 		return err
 	}
-	// Put the digest in the filename's content to bind approval to both code and permissions.
-	if err := root.Remove(approvalFile); err != nil && !errors.Is(err, fs.ErrNotExist) {
-		return err
-	}
-	file, err := root.OpenFile(approvalFile, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	return writeSetting(root, approvalFile, b.fingerprint())
+}
+
+// ApproveReviewed binds a TUI confirmation to the displayed version of the package.
+func (s Store) ApproveReviewed(id, fingerprint string) error {
+	root, err := s.open(id)
 	if err != nil {
 		return err
 	}
-	_, err = file.WriteString(b.fingerprint())
-	return errors.Join(err, file.Close())
+	defer root.Close()
+	b, err := loadInstalled(root, id)
+	if err != nil {
+		return err
+	}
+	if b.fingerprint() != fingerprint {
+		return errors.New("package changed; review the manifest again")
+	}
+	return writeSetting(root, approvalFile, fingerprint)
+}
+
+func (s Store) SetPriority(id string, priority int) error {
+	if priority < -99 || priority > 99 {
+		return errors.New("priority must be between -99 and 99")
+	}
+	root, err := s.open(id)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	return writeSetting(root, ".priority", strconv.Itoa(priority))
+}
+
+func writeSetting(root *os.Root, name, value string) error {
+	stage := ".setting-" + rand.Text()
+	f, err := root.OpenFile(stage, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	if err != nil {
+		return err
+	}
+	defer root.Remove(stage)
+	_, err = f.WriteString(value)
+	if err := errors.Join(err, f.Close()); err != nil {
+		return err
+	}
+	return root.Rename(stage, name)
 }
 
 func (s Store) Disable(id string) error {
@@ -250,4 +295,23 @@ func (s Store) Remove(id string) error {
 		return err
 	}
 	return root.RemoveAll(id)
+}
+
+// ApprovedCode returns only the bytes covered by the current approval. Calling
+// it for each operation makes edits and revocation effective in an open UI.
+func (s Store) ApprovedCode(id string) (Manifest, string, error) {
+	root, err := s.open(id)
+	if err != nil {
+		return Manifest{}, "", err
+	}
+	defer root.Close()
+	b, err := loadInstalled(root, id)
+	if err != nil {
+		return Manifest{}, "", err
+	}
+	stamp, err := readRegular(root, approvalFile, 128)
+	if err != nil || string(stamp) != b.fingerprint() {
+		return Manifest{}, "", errors.New("provider is disabled or its code requires approval")
+	}
+	return b.manifest, string(b.script), nil
 }

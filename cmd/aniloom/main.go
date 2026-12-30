@@ -16,6 +16,7 @@ import (
 	"aniloom.local/aniloom/internal/handlers"
 	"aniloom.local/aniloom/internal/logview"
 	"aniloom.local/aniloom/internal/player"
+	providerjs "aniloom.local/aniloom/internal/provider/js"
 	"aniloom.local/aniloom/internal/scraper/cfsolver"
 	"aniloom.local/aniloom/internal/tui"
 	"aniloom.local/aniloom/internal/util"
@@ -35,6 +36,13 @@ var (
 )
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == providerjs.WorkerArg {
+		if err := providerjs.ServeWorker(os.Stdin, os.Stdout); err != nil {
+			exitProcess(1)
+		}
+		return
+	}
+
 	// Exit code for scripts: 0 is success or a deliberate quit (help,
 	// version, user cancel), 1 is any genuine error. Registered FIRST so
 	// it runs LAST, after the cleanup below.
@@ -63,17 +71,19 @@ func main() {
 			util.ShowBeautifulHelp()
 			return
 		case "continue":
-			if len(os.Args) != 2 || !legacyEnabled {
+			if legacyEnabled && len(os.Args) != 2 {
 				fail(errors.New("continue requires saved legacy playback and ANILOOM_LEGACY_SOURCES=1"))
 				return
 			}
-			resumeLegacy = true
+			resumeLegacy = legacyEnabled
 		}
-		if handled, err := app.Run(ctx, os.Args[1:]); handled {
-			if err != nil {
-				fail(err)
+		if !resumeLegacy {
+			if handled, err := app.Run(ctx, os.Args[1:]); handled {
+				if err != nil {
+					fail(err)
+				}
+				return
 			}
-			return
 		}
 	}
 

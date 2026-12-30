@@ -28,13 +28,20 @@ func crunchyrollTitle(raw string) (provider.Anime, error) {
 	u.RawQuery, u.Fragment, u.RawFragment, u.ForceQuery = "", "", "", false
 	parts := strings.Split(strings.Trim(u.Path, "/"), "/")
 	title := "Crunchyroll"
+	kind := "series"
 	for i, part := range parts {
-		if (part == "series" || part == "watch") && i+2 < len(parts) {
-			title = strings.ReplaceAll(parts[i+2], "-", " ")
-			break
+		if part != "series" && part != "watch" {
+			continue
 		}
+		if part == "watch" {
+			kind = "episode"
+		}
+		if i+2 < len(parts) {
+			title = strings.ReplaceAll(parts[i+2], "-", " ")
+		}
+		break
 	}
-	return provider.Anime{ID: u.String(), Title: title, URL: u.String()}, nil
+	return provider.Anime{ID: u.String(), Title: title, URL: u.String(), LinkKind: kind}, nil
 }
 
 func (Crunchyroll) Search(ctx context.Context, query string) ([]provider.Anime, error) {

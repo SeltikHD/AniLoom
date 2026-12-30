@@ -1,12 +1,16 @@
 package commands
 
 import (
+	providerjs "aniloom.local/aniloom/internal/provider/js"
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
+	"strconv"
 	"strings"
 
 	"aniloom.local/aniloom/internal/provider"
@@ -21,6 +25,7 @@ const providerUsage = `Usage: aniloom providers COMMAND
   remove ID                 Remove an installed package
   enable ID --approve       Approve the installed code and permissions
   disable ID                Revoke approval
+  priority ID NUMBER        Set external provider priority (-99 to 99)
   update ID                 Reserved for a future update mechanism
   doctor [--json]           Check local setup and installed package integrity
 `
@@ -41,7 +46,7 @@ func (a App) providerStore() (provider.Store, error) {
 		return provider.Store{}, err
 	}
 	reserved := make(map[string]bool)
-	for _, p := range a.registry.Providers() {
+	for _, p := range a.builtins.Providers() {
 		reserved[p.Metadata().ID] = true
 	}
 	return provider.Store{Dir: filepath.Join(config, "aniloom", "providers"), Reserved: reserved}, nil
@@ -59,12 +64,13 @@ func (a App) providers(ctx context.Context, args []string) error {
 	if action == "list" {
 		return a.listProviders(ctx, args)
 	}
-	if (action == "enable" && len(args) != 2) || (action != "enable" && len(args) != 1) {
+	twoArgs := action == "enable" || action == "priority"
+	if (twoArgs && len(args) != 2) || (!twoArgs && len(args) != 1) {
 		return errors.New("check usage with aniloom providers --help")
 	}
 	id := args[0]
 	if action == "info" {
-		if p, ok := a.registry.Find(id); ok {
+		if p, ok := a.builtins.Find(id); ok {
 			return a.providerJSON(a.builtinRow(ctx, p))
 		}
 	}
@@ -97,8 +103,14 @@ func (a App) providers(ctx context.Context, args []string) error {
 		if err := store.Approve(id); err != nil {
 			return err
 		}
-		_, err := fmt.Fprintln(a.out, "Approval recorded. JavaScript execution is unavailable in this release.")
+		_, err := fmt.Fprintln(a.out, "Provider enabled for the approved code and permissions.")
 		return err
+	case "priority":
+		priority, err := strconv.Atoi(args[1])
+		if err != nil {
+			return errors.New("priority must be an integer")
+		}
+		return store.SetPriority(id, priority)
 	case "disable":
 		return store.Disable(id)
 	case "update":
@@ -136,7 +148,10 @@ func (a App) builtinRow(ctx context.Context, p provider.Provider) providerRow {
 
 func installedStatus(item provider.Installed) string {
 	if item.Approved {
-		return "approved; runtime unavailable"
+		return "enabled"
+	}
+	if item.ApprovalRequired {
+		return "approval required"
 	}
 	return "disabled"
 }
@@ -165,7 +180,7 @@ func (a App) listProviders(ctx context.Context, args []string) error {
 
 func (a App) providerRows(ctx context.Context) ([]providerRow, error) {
 	var rows []providerRow
-	for _, p := range a.registry.Providers() {
+	for _, p := range a.builtins.Providers() {
 		rows = append(rows, a.builtinRow(ctx, p))
 	}
 	store, err := a.providerStore()
@@ -194,7 +209,49 @@ func (a App) providerChecks(ctx context.Context) ([]check, error) {
 		if strings.HasPrefix(row.Status, "invalid: ") {
 			err = errors.Join(err, fmt.Errorf("invalid installed provider %q", row.ID))
 		}
-		checks = append(checks, check{row.ID, row.Status})
+		status := row.Status
+		if status == "enabled" {
+			store, _ := a.providerStore()
+			status = packageHealth(ctx, store, row.Metadata)
+		}
+		checks = append(checks, check{row.ID, status})
 	}
 	return checks, err
+}
+
+func packageHealth(ctx context.Context, store provider.Store, meta provider.Metadata) string {
+	err := (providerjs.Package{Store: store, Info: meta}).Health(ctx)
+	switch {
+	case errors.Is(err, provider.ErrUnsupported):
+		return "enabled; no health check"
+	case err != nil:
+		return "unavailable: " + err.Error()
+	default:
+		return "enabled; healthy"
+	}
+}
+
+func (a App) activeRegistry() provider.Registry {
+	type ranked struct {
+		p        provider.Provider
+		priority int
+	}
+	var rows []ranked
+	for _, p := range a.builtins.Providers() {
+		rows = append(rows, ranked{p: p})
+	}
+	if store, err := a.providerStore(); err == nil {
+		ids, _ := store.IDs()
+		for _, id := range ids {
+			if item, err := store.Info(id); err == nil && item.Approved {
+				rows = append(rows, ranked{providerjs.Package{Store: store, Info: item.Metadata}, item.Priority})
+			}
+		}
+	}
+	slices.SortStableFunc(rows, func(a, b ranked) int { return cmp.Compare(b.priority, a.priority) })
+	providers := make([]provider.Provider, 0, len(rows))
+	for _, row := range rows {
+		providers = append(providers, row.p)
+	}
+	return provider.NewRegistry(providers...)
 }

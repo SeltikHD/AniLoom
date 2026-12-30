@@ -95,6 +95,7 @@ const (
 	HomeFromStart
 	// HomeEpisodes opens Entry's episode list.
 	HomeEpisodes
+	HomeProviders
 )
 
 // HomeContinueEntry is one row of the CONTINUE list.
@@ -290,10 +291,11 @@ const (
 )
 
 type searchHomeModel struct {
-	library *downloadBrowser
-	theme   Theme
-	shell   Shell
-	input   textinput.Model
+	discoveryOnly bool
+	library       *downloadBrowser
+	theme         Theme
+	shell         Shell
+	input         textinput.Model
 
 	claimWelcome func() bool
 	welcomeFrame int
@@ -388,18 +390,19 @@ func newSearchHomeModel(opts SearchHomeOptions) *searchHomeModel { //nolint:gocr
 	}
 
 	m := &searchHomeModel{
-		theme:       theme,
-		shell:       shell,
-		input:       input,
-		scopes:      scopes,
-		scopeIdx:    scopeIdx,
-		continueAll: opts.Continue,
-		recentAll:   opts.Recent,
-		favoriteAll: slices.Clone(opts.Favorites),
-		cursor:      0,
-		focusInput:  true,
-		deleteEntry: opts.DeleteEntry,
-		now:         time.Now,
+		theme:         theme,
+		discoveryOnly: opts.DiscoveryOnly,
+		shell:         shell,
+		input:         input,
+		scopes:        scopes,
+		scopeIdx:      scopeIdx,
+		continueAll:   opts.Continue,
+		recentAll:     opts.Recent,
+		favoriteAll:   slices.Clone(opts.Favorites),
+		cursor:        0,
+		focusInput:    true,
+		deleteEntry:   opts.DeleteEntry,
+		now:           time.Now,
 
 		deleteRecent:   opts.DeleteRecent,
 		deleteFavorite: opts.DeleteFavorite,
@@ -724,6 +727,10 @@ func (m *searchHomeModel) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				return m, nil
 			}
 		case "ctrl+s", themeKey, themeKeyAlias:
+			if msg.String() == "ctrl+s" && m.discoveryOnly {
+				m.result = SearchHomeResult{Action: HomeProviders, Query: m.input.Value()}
+				return m, tea.Quit
+			}
 			m.openDialog(msg.String())
 			return m, nil
 		case "tab":
@@ -1350,6 +1357,9 @@ func (m *searchHomeModel) hints() []Hint {
 	}
 	if !m.focusInput {
 		hints = append(hints[:3], append([]Hint{{Key: "x", Desc: uiText("remove", "remover"), Essential: true}, {Key: "X", Desc: uiText("clear list", "limpar lista")}}, hints[3:]...)...)
+	}
+	if m.discoveryOnly {
+		hints[2] = Hint{Key: "ctrl+s", Desc: uiText("providers", "provedores"), Essential: true}
 	}
 	if m.loadSources != nil {
 		hints = append(hints[:3], append([]Hint{{Key: "ctrl+s", Desc: uiText("sources", "fontes"), Essential: true}}, hints[3:]...)...)
