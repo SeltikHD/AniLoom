@@ -1,12 +1,12 @@
 # Records demo.gif, the animation shown at the top of the README.
 #
 # Requirements: vhs (https://github.com/charmbracelet/vhs), Go, mpv, ffmpeg
-# and curl. GoAnime itself is built from this checkout. Run from the
+# and curl. AniLoom itself is built from this checkout. Run from the
 # repository root:
 #
 #   vhs docs/demo/demo.tape
 #
-# The recording does not touch any real source. setup.sh points GoAnime at
+# The recording does not touch any real source. setup.sh points AniLoom at
 # server.go, a local stand-in for the AnimeFire API whose catalog holds only
 # animated shorts in the public domain. Every title plays a test pattern
 # with no audio track, in an mpv started with audio and video output
@@ -30,7 +30,7 @@ Wait+Line@120s /^\$\s*$/
 Show
 
 Sleep 500ms
-Type "goanime"
+Type "aniloom"
 Sleep 300ms
 Enter
 

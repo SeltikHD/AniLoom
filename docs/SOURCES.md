@@ -1,6 +1,8 @@
 # Sources
 
-GoAnime searches every enabled source in parallel. Sources are third-party
+> This is a legacy adapter reference. Using these adapters requires `ANILOOM_LEGACY_SOURCES=1`. For installable provider packages, see the provider SDK v1 documentation.
+
+AniLoom searches every enabled source in parallel. Sources are third-party
 websites and change without notice, so one can stop working until it is
 updated. A [daily workflow](../.github/workflows/source-health.yml) checks them.
 
@@ -34,15 +36,15 @@ says each title's language, so on the PT-BR tab its English titles are left out 
 ENGLISH tab its Portuguese ones are; ALL and MOVIES/TV show every title.
 
 Use
-`GOANIME_ENABLED_SOURCES` / `GOANIME_DISABLED_SOURCES` to turn sources on or
-off, and the `GOANIME_*_URL` variables to point one at a new domain when its
+`ANILOOM_ENABLED_SOURCES` / `ANILOOM_DISABLED_SOURCES` to turn sources on or
+off, and the `ANILOOM_*_URL` variables to point one at a new domain when its
 site moves.
 
 ## Notes
 
 - **AnimeDrive**: the host is sometimes unreachable from some networks. Set
-  `GOANIME_ANIMEDRIVE_URL` to a mirror, or search another source.
-- **AnimesFHD** (`goanime --source animesfhd "frieren"`): provides Brazilian
+  `ANILOOM_ANIMEDRIVE_URL` to a mirror, or search another source.
+- **AnimesFHD** (`aniloom --source animesfhd "frieren"`): provides Brazilian
   Portuguese subtitled and dubbed anime, including anime movies. Choose a
   season/audio version before the episode list. Only native MP4/HLS sources
   are supported. It uses its public JSON API without a key. Search returns
@@ -51,26 +53,26 @@ site moves.
   Referer and Portuguese captions passed to playback. The public SDK lists
   the exact series URL supplied by the caller; the season/audio menu belongs
   to the CLI.
-- **Miruro** (`goanime --source miruro "frieren"`): the English source upstream
+- **Miruro** (`aniloom --source miruro "frieren"`): the English source upstream
   ani-cli moved to on 2026-11-25. HiAnime stays beside it, so either can go
-  down without leaving GoAnime without an English source. Results carry the
+  down without leaving AniLoom without an English source. Results carry the
   title's AniList id, so the AniList lookup after a pick is exact. Each episode
-  lists several mirrors; GoAnime plays the first whose playlist answers, sending
+  lists several mirrors; AniLoom plays the first whose playlist answers, sending
   the Referer and Origin that mirror's CDN checks. Subtitled episodes use
   separate subtitle files when the mirror has English ones (English and
-  Portuguese are offered), burned-in subtitles otherwise. `GOANIME_MIRURO_AUDIO=dub`
+  Portuguese are offered), burned-in subtitles otherwise. `ANILOOM_MIRURO_AUDIO=dub`
   prefers the dub; an episode without one plays subtitled. Titles AniList marks
   as not yet released are left out of the results.
 - **Pobreflix**: plays public MP4s directly. The player behind a
-  Cloudflare Turnstile does not play; GoAnime falls back to the StartFlix panel.
-- **Pluto TV** (`goanime --source plutotv "death note"`): the free service,
+  Cloudflare Turnstile does not play; AniLoom falls back to the StartFlix panel.
+- **Pluto TV** (`aniloom --source plutotv "death note"`): the free service,
   read through the same keyless JSON the website uses; there is no account and
   no key. The catalog depends on the country you connect from, and a VPN
   changes it: some countries list nothing on demand, so a search that finds
   nothing there is not a title that does not exist. The debug log (`--debug`)
   names the session's country when a Pluto TV search comes back empty. Movies play at
   once; for a series you choose the season first. Its playlist cuts each title
-  into pieces with ad breaks between them; GoAnime plays the title's own
+  into pieces with ad breaks between them; AniLoom plays the title's own
   uninterrupted playlist, taken from the same place, so there are no breaks,
   and `-d`/`-dm` download that playlist. The playlist is handed to mpv from a
   local address (`http://127.0.0.1:<port>/plutotv/...`), because one of the
@@ -80,24 +82,24 @@ site moves.
   is played with its breaks rather than not at all. Titles protected by a DRM
   key system are refused with a message. Live channels are not offered.
   `--quality` picks the rung (`best`, `worst`, `720p`, `480p`...).
-  Downloads: `goanime -dm --source plutotv "Movie"` for a movie,
-  `goanime -dm --source plutotv --type tv "Show" 1 3` for season 1, episode 3
+  Downloads: `aniloom -dm --source plutotv "Movie"` for a movie,
+  `aniloom -dm --source plutotv --type tv "Show" 1 3` for season 1, episode 3
   (`-r` for a range, `-a` for every season). With `--source plutotv` only
   Pluto TV is searched; without it `-dm` searches every movie/TV source.
-  `goanime -d --source plutotv "Show" 3` works too; it asks which season.
+  `aniloom -d --source plutotv "Show" 3` works too; it asks which season.
 - **Pomfy**: looks titles up on TMDB (your `TMDB_API_KEY` if set, otherwise a
   public key). A bare TMDB id, such as `550`, also works as a search.
-  `GOANIME_POMFY_URL` sets another mirror.
+  `ANILOOM_POMFY_URL` sets another mirror.
 - **TopCine**: catalog only; playback goes through StartFlix.
 
 ## Cloudflare (cfsolve)
 
-Goyabu and Pobreflix's own player are behind Cloudflare. GoAnime used to pass it
+Goyabu and Pobreflix's own player are behind Cloudflare. AniLoom used to pass it
 with [cfsolve](https://github.com/chris124567/cfsolve), which stopped working on
-both and was abandoned by its author on 2026-12-22. GoAnime no longer ships or
+both and was abandoned by its author on 2026-12-22. AniLoom no longer ships or
 downloads it.
 
 - Goyabu stays out of the search. On a network Cloudflare does not challenge,
-  `GOANIME_ENABLED_SOURCES=goyabu` still turns it on.
-- `GOANIME_CFSOLVE_BIN` points at a cfsolve binary of your own.
+  `ANILOOM_ENABLED_SOURCES=goyabu` still turns it on.
+- `ANILOOM_CFSOLVE_BIN` points at a cfsolve binary of your own.
 - Developers: see [CFSOLVE.md](CFSOLVE.md).

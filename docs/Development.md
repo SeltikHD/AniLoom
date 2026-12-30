@@ -1,6 +1,8 @@
 # Development guide
 
-This guide covers how GoAnime is developed: the branch model, the checks every
+> This is an upstream architecture reference. Use the repository AGENTS.md and current CI for AniLoom development and verification.
+
+This guide covers how AniLoom is developed: the branch model, the checks every
 change has to pass, how the code is organized, and the Go 1.27 conventions the
 code relies on. For a shorter overview of how to contribute, start with
 [CONTRIBUTING.md](../CONTRIBUTING.md).
@@ -35,16 +37,16 @@ Nothing is committed to `main` directly.
 
 You need Go 1.27.5 or later and [mpv](https://mpv.io/). Progress tracking uses
 SQLite through CGO, so a C compiler is needed for a build that tracks
-progress. Without one, GoAnime builds and runs without tracking. See
+progress. Without one, AniLoom builds and runs without tracking. See
 [BUILD_OPTIONS.md](BUILD_OPTIONS.md).
 
 ```bash
 git clone https://github.com/alvarorichard/GoAnime.git
-cd GoAnime
+cd AniLoom
 git checkout dev
 go mod download
-go build ./cmd/goanime
-./goanime
+go build ./cmd/aniloom
+./aniloom
 ```
 
 ## Making a change
@@ -80,7 +82,7 @@ The types in use are `feat`, `fix`, `docs`, `style`, `refactor`, `test` and
 ```
 feat(player): add video quality selection
 fix(animefire): handle the new episode list markup
-docs: document GOANIME_HIANIME_AUDIO
+docs: document ANILOOM_HIANIME_AUDIO
 ```
 
 ### Pull requests
@@ -182,7 +184,7 @@ go test -count=1 -parallel=3 -timeout 20m ./internal/sourcesguard -run '^TestDow
 The mutation suite runs the named tests on the original code first, then
 builds each change with a temporary Go overlay. The coverage check measures
 all statements in the new files and the guarded blocks in shared files.
-To include every changed block in the shared files, set `GOANIME_COVER_BASE`
+To include every changed block in the shared files, set `ANILOOM_COVER_BASE`
 to the Git revision before your changes. The coverage test runs its own
 package tests and rejects missing files or uncovered statements.
 
@@ -200,8 +202,8 @@ package tests and rejects missing files or uncovered statements.
 ## Project layout
 
 ```
-cmd/goanime/           entry point
-pkg/goanime/           public library for search and scraping
+cmd/aniloom/           entry point
+pkg/aniloom/           public library for search and scraping
 internal/api/          search across sources, episode lists, metadata enrichment
 internal/api/source/   the source registry
 internal/appflow/      application flow from search to playback
@@ -215,7 +217,7 @@ internal/tracking/     watch progress and history (SQLite with CGO)
 internal/discord/      Discord Rich Presence
 internal/tui/          terminal UI helpers around go-fuzzyfinder
 internal/upscaler/     Anime4K upscaling
-internal/updater/      self-update (goanime --update)
+internal/updater/      self-update (aniloom --update)
 internal/models/       shared data types
 internal/util/         shared HTTP client, logging, flags and helpers
 internal/version/      version information
@@ -273,10 +275,10 @@ Capabilities are discovered by type assertion, not by a flag:
 
 Pick the weakest option that works:
 
-1. At runtime, with no rebuild: `GOANIME_DISABLED_SOURCES=goyabu`. This is the
+1. At runtime, with no rebuild: `ANILOOM_DISABLED_SOURCES=goyabu`. This is the
    right first response to a source that broke overnight.
 2. Ship it disabled: set `DefaultDisabled: true` in the descriptor. Users opt
-   in with `GOANIME_ENABLED_SOURCES`, and the code and tests stay.
+   in with `ANILOOM_ENABLED_SOURCES`, and the code and tests stay.
 3. Delete it: follow the ordered checklist in
    [ADDING_A_SOURCE.md](ADDING_A_SOURCE.md#removing). It removes references
    before the things they reference, so the build stays green at every step.
@@ -291,7 +293,7 @@ and confirm coverage stays at or above 66%.
 For a local build:
 
 ```bash
-go build ./cmd/goanime
+go build ./cmd/aniloom
 ```
 
 The scripts in `build/` cross-compile and package binaries for each platform.

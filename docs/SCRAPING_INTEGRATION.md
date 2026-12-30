@@ -1,6 +1,8 @@
 # Scraping notes
 
-How GoAnime talks to the sites behind its sources, and what is known about
+> This is a legacy adapter reference. Using these adapters requires `ANILOOM_LEGACY_SOURCES=1`. For installable provider packages, see the provider SDK v1 documentation.
+
+How AniLoom talks to the sites behind its sources, and what is known about
 each of them. For usage, see the [README](../README.md). To add or remove a
 source, follow [ADDING_A_SOURCE.md](ADDING_A_SOURCE.md).
 
@@ -70,7 +72,7 @@ Notes that matter when this breaks:
   appears to work until it hits a title where it matters. The scraper returns it
   as `metadata["referer"]`, and `providers.streamFromMetadata` is what puts
   it where mpv and the downloader read it.
-- `GOANIME_HIANIME_AUDIO=dub` switches the preferred audio track; subtitled is
+- `ANILOOM_HIANIME_AUDIO=dub` switches the preferred audio track; subtitled is
   the default.
 
 `--source anidb` and `anidb.app` URLs still route here, so an existing alias or
@@ -123,12 +125,12 @@ Notes that matter when this breaks:
   reads them by content. Only English and Portuguese files are passed on,
   because a provider can list twenty languages and its `default` flag once
   named Arabic.
-- `GOANIME_MIRURO_AUDIO=dub` switches the preferred track; subtitled is the
+- `ANILOOM_MIRURO_AUDIO=dub` switches the preferred track; subtitled is the
   default.
 
 Regression coverage:
 
 ```bash
 go test ./internal/scraper/providers/miruro/ -count=1
-GOANIME_LIVE=1 go test -run TestLiveMiruroChain -v ./internal/scraper/providers/miruro/
+ANILOOM_LIVE=1 go test -run TestLiveMiruroChain -v ./internal/scraper/providers/miruro/
 ```

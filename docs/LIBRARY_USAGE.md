@@ -1,13 +1,15 @@
-# Using GoAnime as a library
+# Using AniLoom as a library
 
-The `pkg/goanime` package exposes GoAnime's search and scraping code to other
+> This is a legacy adapter reference. Using these adapters requires `ANILOOM_LEGACY_SOURCES=1`. For installable provider packages, see the provider SDK v1 documentation.
+
+The `pkg/aniloom` package exposes AniLoom's search and scraping code to other
 Go programs. It uses the same source registry as the command-line tool, so it
 searches the same sources and honours the same environment variables, such as
-`GOANIME_ENABLED_SOURCES` and `GOANIME_DISABLED_SOURCES`.
+`ANILOOM_ENABLED_SOURCES` and `ANILOOM_DISABLED_SOURCES`.
 
 This guide walks through a search, an episode list and a stream URL. The
-methods and types are listed in [pkg/goanime/README.md](../pkg/goanime/README.md),
-and [pkg/goanime/examples](../pkg/goanime/examples) has complete programs.
+methods and types are listed in [pkg/aniloom/README.md](../pkg/aniloom/README.md),
+and [pkg/aniloom/examples](../pkg/aniloom/examples) has complete programs.
 
 ## Current limits
 
@@ -19,9 +21,9 @@ and [pkg/goanime/examples](../pkg/goanime/examples) has complete programs.
   catalogue: use `GetSeasons` and `GetSeasonEpisodes` for its series, and pass
   `StreamOptions.Audio` for the audio. TopCine, Pobreflix and Pomfy can only be
   searched for now; asking them for episodes or a stream returns
-  `goanime.ErrEpisodesUnsupported`. A result whose `Source` name is unknown
+  `aniloom.ErrEpisodesUnsupported`. A result whose `Source` name is unknown
   makes `GetEpisodeStreamURL` return an `unknown source` error.
-- Goyabu is off by default; enable it with `GOANIME_ENABLED_SOURCES=Goyabu`.
+- Goyabu is off by default; enable it with `ANILOOM_ENABLED_SOURCES=Goyabu`.
   Pointing a call at a disabled source returns no results.
 - `StreamOptions.Quality` and `Mode` are accepted but not applied yet: the
   stream comes back in the source's default quality. `Audio` is applied for
@@ -29,16 +31,14 @@ and [pkg/goanime/examples](../pkg/goanime/examples) has complete programs.
 
 ## Installation
 
-The module requires Go 1.27 or later.
+The module requires Go 1.27.5 or later. Add a local replacement to the consumer's `go.mod` while the module identity is temporary:
 
-```bash
-go get github.com/alvarorichard/Goanime/v2
+```go
+require aniloom.local/aniloom v0.0.0
+replace aniloom.local/aniloom => ../AniLoom
 ```
 
-The `/v2` suffix is part of the module path, not a subdirectory. Every import
-in consumer code must use it, for example
-`github.com/alvarorichard/Goanime/v2/pkg/goanime`. The v1 module remains
-available at the old path for projects that have not migrated yet.
+Adjust the replacement to point to your checkout.
 
 ## Searching
 
@@ -49,11 +49,11 @@ import (
     "fmt"
     "log"
 
-    "github.com/alvarorichard/Goanime/v2/pkg/goanime"
+    "aniloom.local/aniloom/pkg/aniloom"
 )
 
 func main() {
-    client := goanime.NewClient()
+    client := aniloom.NewClient()
 
     results, err := client.SearchAnime("One Piece", nil)
     if err != nil {
@@ -73,7 +73,7 @@ result came from.
 To search one source only, pass it (here AnimeFire; `types.Sources()` lists them all):
 
 ```go
-import "github.com/alvarorichard/Goanime/v2/pkg/goanime/types"
+import "aniloom.local/aniloom/pkg/aniloom/types"
 
 source := types.SourceAnimeFire
 results, err := client.SearchAnime("One Piece", &source)
@@ -123,11 +123,11 @@ An episode whose video the host no longer has returns an error ending in
 ## Running the examples
 
 ```bash
-go run ./pkg/goanime/examples/search
-go run ./pkg/goanime/examples/source_specific
-go run ./pkg/goanime/examples/series
-go run ./pkg/goanime/examples/episodes
-go run ./pkg/goanime/examples/stream
+go run ./pkg/aniloom/examples/search
+go run ./pkg/aniloom/examples/source_specific
+go run ./pkg/aniloom/examples/series
+go run ./pkg/aniloom/examples/episodes
+go run ./pkg/aniloom/examples/stream
 ```
 
 The examples contact the real sites, so they fail when a source is down.
@@ -135,7 +135,7 @@ The examples contact the real sites, so they fail when a source is down.
 ## Tests
 
 ```bash
-go test -short ./pkg/goanime/...
+go test -short ./pkg/aniloom/...
 ```
 
 ## Contributing to the library
@@ -143,4 +143,4 @@ go test -short ./pkg/goanime/...
 Keep the API small and backward compatible: other projects depend on it.
 New `types.Source` values are only ever appended, so existing values keep
 their meaning. New behavior needs tests, and this guide and
-[pkg/goanime/README.md](../pkg/goanime/README.md) need to be updated with it.
+[pkg/aniloom/README.md](../pkg/aniloom/README.md) need to be updated with it.

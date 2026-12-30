@@ -7,10 +7,10 @@
 DEMO_DIR="$(mktemp -d)"
 mkdir -p "$DEMO_DIR/bin" "$DEMO_DIR/home" "$DEMO_DIR/tmp"
 
-# GoAnime from this checkout, so the recording shows the code it documents,
+# AniLoom from this checkout, so the recording shows the code it documents,
 # and the stand-in API. Both are built before HOME changes so the Go build
 # cache is reused.
-go build -o "$DEMO_DIR/bin/goanime" ./cmd/goanime || return 1
+go build -o "$DEMO_DIR/bin/aniloom" ./cmd/aniloom || return 1
 go build -o "$DEMO_DIR/server" docs/demo/server.go || return 1
 
 # Every title plays this: a test pattern with no audio track, cut into an
@@ -40,8 +40,8 @@ export HOME="$DEMO_DIR/home" TMPDIR="$DEMO_DIR/tmp" PATH="$DEMO_DIR/bin:$PATH"
 go run docs/demo/seed.go || return 1
 
 # Only the stand-in source: AnimeFire, pointed at server.go.
-export GOANIME_ANIMEFIRE_API=http://127.0.0.1:8765
-goanime() { command goanime --source animefire "$@"; }
+export ANILOOM_ANIMEFIRE_API=http://127.0.0.1:8765
+aniloom() { command aniloom --source animefire "$@"; }
 
 demo_cleanup() {
 	kill "$DEMO_SERVER_PID" 2>/dev/null

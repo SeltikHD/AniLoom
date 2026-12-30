@@ -1,5 +1,7 @@
 # Adding and Removing a Source
 
+> This is a legacy adapter reference. Using these adapters requires `ANILOOM_LEGACY_SOURCES=1`. For installable provider packages, see the provider SDK v1 documentation.
+
 > **Reference implementation: `Goyabu`.** It is the simplest complete source in
 > the tree — no seasons, no browser gate, no quality argument. Read it, copy it,
 > rename it. This document lists *where* to copy from and *what* to change; it
@@ -44,7 +46,7 @@ Read the Goyabu column as "copy this, rename it".
 | 8 | `internal/api/enhanced.go` | `--source` case and `ptbr` group in `searchAnimeEnhanced` · backfill by name · backfill by URL · `Source breakdown` debug print · `sourceBreakdown` field · `countSourceBreakdown` case | Recommended |
 | 9 | `internal/api/anime.go` | `reSpaceDashNoise` source alternation | Recommended |
 | 10 | `internal/util/util.go` | `--source` help text in `parseFlags` | Optional |
-| 11 | `pkg/goanime/types/source.go` | public SDK enum — **breaking change** | Optional |
+| 11 | `pkg/aniloom/types/source.go` | public SDK enum — **breaking change** | Optional |
 | 12 | tests | see [Tests](#tests) | Yes |
 
 Skip #6 and your tag is never stripped from titles → wrong AniList matches. Skip
@@ -104,7 +106,7 @@ func (p *goyabuProvider) Describe() source.Descriptor {
 | `Tags` | lowercase substrings of `anime.Name` | results carry no tag |
 | `URLMatchers` | lowercase substrings of `anime.URL` | source uses opaque IDs |
 | `MediaTypes` | `models.MediaType` values routed here | anime-only source |
-| `DefaultDisabled` | ships off unless `GOANIME_ENABLED_SOURCES` names it | shipping live |
+| `DefaultDisabled` | ships off unless `ANILOOM_ENABLED_SOURCES` names it | shipping live |
 | `ProbeURL` | homepage; HEAD-probed on search timeout to tell "site down" from "opaque hang" | GraphQL/opaque APIs, browser-gated sources |
 
 Priorities in use: AnimeFire `10` · Goyabu `20` · AnimesDigital `30` · AnimesROLL `35` · StartFlix `40` · TopCine `45` · Miruro `46` · Pomfy `47` · Pobreflix `48` · Pluto TV `49` · HiAnime `50` · AnimeDrive `60` · AnimesFHD `70`.
@@ -145,15 +147,15 @@ Pick the weakest level that solves the problem.
 overnight:
 
 ```bash
-GOANIME_DISABLED_SOURCES="Goyabu"              # comma-separated
-GOANIME_DISABLED_SOURCES="goyabu,animefire.io" # case-insensitive, dot-forgiving
+ANILOOM_DISABLED_SOURCES="Goyabu"              # comma-separated
+ANILOOM_DISABLED_SOURCES="goyabu,animefire.io" # case-insensitive, dot-forgiving
 ```
 
 Drops it from `ActiveSources()`, `Resolve`, the fan-out and the best-effort
 fallback. Each skip is logged at debug level — never silent.
 
 **Level 2 — ship it disabled.** `DefaultDisabled: true` in the descriptor; users
-opt back in with `GOANIME_ENABLED_SOURCES`. Code and tests stay, so reviving it
+opt back in with `ANILOOM_ENABLED_SOURCES`. Code and tests stay, so reviving it
 is one boolean. Use for fragile-but-not-dead sources.
 
 **Level 3 — delete.** Only when the site is gone for good. **Follow this order** —
@@ -173,7 +175,7 @@ at every step:
                             import, ScraperType const   (iota, see warning)
 10. rm -r internal/scraper/providers/<name>/
 11. tests                   remove from every enumerating test
-12. pkg/goanime/types/      only if publicly exposed (breaking change)
+12. pkg/aniloom/types/      only if publicly exposed (breaking change)
 13. go mod tidy             if it pulled deps nobody else uses
 ```
 
@@ -214,9 +216,9 @@ gosec ./...
 go test -short -race -count=1 -covermode=atomic -coverprofile=coverage.out ./...
 go tool cover -func=coverage.out | tail -1        # must stay ≥ 66.0%
 
-go run ./cmd/goanime --source <name> "naruto"
-GOANIME_DEBUG=1 go run ./cmd/goanime "naruto"                 # your source in the fan-out
-GOANIME_DISABLED_SOURCES=<Name> go run ./cmd/goanime "naruto" # kill-switch sees it
+go run ./cmd/aniloom --source <name> "naruto"
+ANILOOM_DEBUG=1 go run ./cmd/aniloom "naruto"                 # your source in the fan-out
+ANILOOM_DISABLED_SOURCES=<Name> go run ./cmd/aniloom "naruto" # kill-switch sees it
 ```
 
 ---

@@ -1,6 +1,6 @@
 # Source diagnostics test plan
 
-This plan helps tell a source that is down apart from a bug in GoAnime.
+This plan helps tell a source that is down apart from a bug in AniLoom.
 
 ## Diagnostic kinds
 
@@ -68,7 +68,7 @@ the source for 10 minutes so that a server that is down is not hammered.
 
 ## Discord
 
-GoAnime already has local Discord Rich Presence, which is unrelated to
+AniLoom already has local Discord Rich Presence, which is unrelated to
 project health alerts. Posting diagnostics to a Discord channel safely needs a
 separate pull request with:
 
