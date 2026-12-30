@@ -14,7 +14,7 @@ A package directory contains `manifest.json`, a JavaScript entry point, and an o
 | `capabilities` | `metadata-only` or one or both of `authorized-stream` and `external-browser`, optionally with `seasons` or `language-selection` |
 | `permissions` | Empty, or `["network"]` with explicit HTTPS origins |
 | `network_origins` | Exact HTTPS origins without paths or wildcards, or an empty list |
-| `playback_origins` | Exact approved playback origins. Browser targets require HTTPS. Native MP4 targets may use HTTP or HTTPS. |
+| `playback_origins` | Exact approved playback origins. Browser targets require HTTPS. Native MP4 and HLS targets may use HTTP or HTTPS. |
 | `entry_point` | A package-root JavaScript filename such as `provider.js` |
 
 Installation accepts a local directory and copies only the manifest, entry point, and optional README. File links and oversized files are rejected. An installation starts disabled. Approval is bound to the manifest and entry bytes. Changing either invalidates approval. Run `aniloom providers --help` for management commands. Repository packages follow the same approval rules.
@@ -48,7 +48,10 @@ With the network permission, `host.get(url)` makes up to four brokered HTTPS GET
 
 External browser launches are user initiated. AniLoom checks the initial HTTPS URL and public address. The browser handles subsequent navigation and its session.
 
-External native playback supports progressive MP4 via a disposable loopback relay. The relay accepts single byte ranges, enforces approved origins on each redirect, rejects private addresses and HTTPS downgrades, and caps response headers and size. The player receives only the loopback URL. AniLoom disables MPV configuration, scripts, automatic external files, and media references for these launches. HLS, DASH, playlists, arbitrary headers, and other containers are unsupported. Use `watch --dry-run` to inspect a resolved target without launching playback.
+External native playback supports progressive MP4 and clear HLS via a disposable loopback relay. Playlist variants, audio and subtitle renditions, initialization maps, and media segments receive opaque relay paths. The relay checks every origin and redirect, pins checked public addresses, blocks credential headers, and bounds requests, response sizes, and session resources. MPV receives only the loopback URL. Its configuration, scripts, automatic external files, and non-HTTP media protocols are disabled for these launches.
+
+HLS supports MPEG-TS and fragmented MP4 segments, WebVTT subtitles, byte ranges, and refreshed media playlists. The parser accepts an explicit subset of tags. Encrypted playlists, low-latency parts, variable substitution, arbitrary headers, DASH, and unsupported segment formats are rejected. DASH needs a separate XML parser and representation, template, and range validation, so it remains deferred. Use `watch --dry-run` to inspect a target without playback.
+
 
 ## Remote repositories
 
@@ -70,8 +73,15 @@ Replace the example URL with an HTTPS index you explicitly trust. A checksum est
 
 On Linux, validated updates exchange package directories atomically. A failed download or validation leaves the installed version and its approval intact. A changed package starts disabled and requires renewed approval. Repositories refresh only on request. Removing a repository removes its index and update source. Installed packages and their approvals are managed separately.
 
-## Stremio compatibility
+## Experimental Stremio addons
 
-The Stremio protocol provides a manifest, searchable catalogs when advertised, metadata with video IDs, and a stream resource keyed by video ID. AniLoom could map catalog and metadata responses to discovery and preserve addon IDs as provider-scoped identifiers. IMDb and custom IDs need an explicit AniList mapping before results can be grouped reliably. [Official protocol](https://stremio.github.io/stremio-addon-sdk/protocol.html), [manifest format](https://stremio.github.io/stremio-addon-sdk/api/responses/manifest.html).
+Configure an addon over HTTPS and explicitly approve its playback origins. Addons are data-only HTTP providers in the normal registry and do not execute JavaScript. Removing the entry revokes its local approval. An addon can change its catalog without changing its network permissions.
 
-A narrow adapter for authorized HTTPS browser links and progressive MP4 is feasible. General compatibility is deferred because stream objects may carry torrents, headers, and service-specific URLs, while catalog manifests do not declare every downstream playback origin. An adapter would need explicit origin approval and filtering of unsupported stream types before handing targets to AniLoom. [Stream object specification](https://stremio.github.io/stremio-addon-sdk/api/responses/stream.html).
+```sh
+aniloom providers addons add demo https://addon.example.test/manifest.json https://example.com --approve
+aniloom providers addons list
+aniloom search --provider stremio-demo "Synthetic Orbit"
+aniloom providers addons remove demo
+```
+
+The adapter supports manifest, catalog, metadata, and stream resources for movie, series, and anime types. It keeps IMDb and custom IDs scoped to their provider, uses advertised catalog search when available, and tries the first supported stream on an approved origin. Supported targets are HTTPS browser links and guarded HTTP(S) MP4 or HLS. Torrent and P2P transports, addon proxy headers, authenticated addon URLs, and DRM are unsupported. The [synthetic addon fixture](../examples/providers/stremio/) uses fictional data. [Stremio stream specification](https://stremio.github.io/stremio-addon-sdk/api/responses/stream.html).
