@@ -31,6 +31,7 @@ type Metadata struct {
 type Anime struct {
 	ID            string   `json:"id"`
 	Title         string   `json:"title"`
+	Year          int      `json:"year,omitempty"`
 	Format        string   `json:"format,omitempty"`
 	URL           string   `json:"url,omitempty"`
 	LinkKind      string   `json:"link_kind,omitempty"`

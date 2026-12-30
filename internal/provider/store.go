@@ -10,6 +10,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 )
@@ -32,6 +33,7 @@ type Installed struct {
 	ApprovalRequired bool   `json:"approval_required"`
 	Priority         int    `json:"priority"`
 	Fingerprint      string `json:"fingerprint"`
+	Repository       string `json:"repository,omitempty"`
 }
 
 type bundle struct {
@@ -113,12 +115,37 @@ func (s Store) Add(path string) (Manifest, error) {
 	if err != nil {
 		return Manifest{}, err
 	}
+	return s.install(b, "", false)
+}
+
+func (s Store) InstallRemote(path, repository string, update bool) (Manifest, error) {
+	if !validID(repository) {
+		return Manifest{}, errors.New("invalid repository ID")
+	}
+	root, err := os.OpenRoot(path)
+	if err != nil {
+		return Manifest{}, err
+	}
+	defer root.Close()
+	b, err := readBundle(root)
+	if err != nil {
+		return Manifest{}, err
+	}
+	return s.install(b, repository, update)
+}
+
+func (s Store) install(b bundle, repository string, update bool) (Manifest, error) {
 	if s.Reserved[b.manifest.ID] {
 		return Manifest{}, fmt.Errorf("provider ID %q is reserved", b.manifest.ID)
 	}
 	if err := os.MkdirAll(s.Dir, 0o700); err != nil {
 		return Manifest{}, err
 	}
+	unlock, err := lockPackage(s.Dir, b.manifest.ID)
+	if err != nil {
+		return Manifest{}, err
+	}
+	defer unlock()
 	stage, err := os.MkdirTemp(s.Dir, ".install-")
 	if err != nil {
 		return Manifest{}, err
@@ -134,6 +161,32 @@ func (s Store) Add(path string) (Manifest, error) {
 		}
 	}
 	destination := filepath.Join(s.Dir, b.manifest.ID)
+	if repository != "" {
+		if err := os.WriteFile(filepath.Join(stage, ".repository"), []byte(repository), 0o600); err != nil {
+			return Manifest{}, err
+		}
+	}
+	if update {
+		current, err := s.Info(b.manifest.ID)
+		if err != nil {
+			return Manifest{}, err
+		}
+		if current.Repository == "" || current.Repository != repository {
+			return Manifest{}, errors.New("installed package belongs to a different source")
+		}
+		if current.Fingerprint == b.fingerprint() {
+			return b.manifest, nil
+		}
+		if current.Priority != 0 {
+			if err := os.WriteFile(filepath.Join(stage, ".priority"), []byte(strconv.Itoa(current.Priority)), 0o600); err != nil {
+				return Manifest{}, err
+			}
+		}
+		if err := exchangePackage(stage, destination); err != nil {
+			return Manifest{}, fmt.Errorf("replace provider package: %w", err)
+		}
+		return b.manifest, nil
+	}
 	if _, err := os.Lstat(destination); err == nil {
 		return Manifest{}, fmt.Errorf("provider %q is already installed", b.manifest.ID)
 	} else if !errors.Is(err, fs.ErrNotExist) {
@@ -210,7 +263,12 @@ func (s Store) Info(id string) (Installed, error) {
 		return Installed{}, priorityErr
 	}
 	priority, _ := strconv.Atoi(string(data))
-	return Installed{Manifest: b.manifest, Approved: approved, ApprovalRequired: len(stamp) > 0 && !approved, Priority: priority, Fingerprint: b.fingerprint()}, nil
+	repository, err := installedRepository(root)
+	if err != nil {
+		return Installed{}, err
+	}
+	return Installed{Manifest: b.manifest, Approved: approved, ApprovalRequired: len(stamp) > 0 && !approved,
+		Priority: priority, Fingerprint: b.fingerprint(), Repository: repository}, nil
 }
 
 func (s Store) Approve(id string) error {
@@ -219,6 +277,9 @@ func (s Store) Approve(id string) error {
 		return err
 	}
 	defer root.Close()
+	if err := checkRemotePlatform(root); err != nil {
+		return err
+	}
 	b, err := loadInstalled(root, id)
 	if err != nil {
 		return err
@@ -233,6 +294,9 @@ func (s Store) ApproveReviewed(id, fingerprint string) error {
 		return err
 	}
 	defer root.Close()
+	if err := checkRemotePlatform(root); err != nil {
+		return err
+	}
 	b, err := loadInstalled(root, id)
 	if err != nil {
 		return err
@@ -286,6 +350,11 @@ func (s Store) Remove(id string) error {
 	if !validID(id) || s.Reserved[id] {
 		return fmt.Errorf("invalid installed provider ID %q", id)
 	}
+	unlock, err := lockPackage(s.Dir, id)
+	if err != nil {
+		return err
+	}
+	defer unlock()
 	root, err := os.OpenRoot(s.Dir)
 	if err != nil {
 		return err
@@ -305,6 +374,9 @@ func (s Store) ApprovedCode(id string) (Manifest, string, error) {
 		return Manifest{}, "", err
 	}
 	defer root.Close()
+	if err := checkRemotePlatform(root); err != nil {
+		return Manifest{}, "", err
+	}
 	b, err := loadInstalled(root, id)
 	if err != nil {
 		return Manifest{}, "", err
@@ -314,4 +386,30 @@ func (s Store) ApprovedCode(id string) (Manifest, string, error) {
 		return Manifest{}, "", errors.New("provider is disabled or its code requires approval")
 	}
 	return b.manifest, string(b.script), nil
+}
+
+func installedRepository(root *os.Root) (string, error) {
+	data, err := readRegular(root, ".repository", 48)
+	if errors.Is(err, fs.ErrNotExist) {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	id := string(data)
+	if !validID(id) {
+		return "", errors.New("invalid installed repository marker")
+	}
+	return id, nil
+}
+
+func checkRemotePlatform(root *os.Root) error {
+	repository, err := installedRepository(root)
+	if err != nil {
+		return err
+	}
+	if repository != "" && runtime.GOOS != "linux" {
+		return errors.New("remote providers require Linux worker isolation")
+	}
+	return nil
 }

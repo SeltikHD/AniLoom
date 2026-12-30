@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -99,9 +100,9 @@ func ParseManifest(data []byte) (Manifest, error) {
 	}
 	for _, origin := range append(append([]string{}, m.NetworkOrigins...), m.PlaybackOrigins...) {
 		u, err := url.Parse(origin)
-		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil ||
-			strings.Contains(u.Host, "*") || origin != "https://"+u.Host {
-			return m, fmt.Errorf("invalid HTTPS origin %q", origin)
+		if err != nil || (u.Scheme != "https" && !(u.Scheme == "http" && caps[DirectStream] && !slices.Contains(m.NetworkOrigins, origin))) || u.Hostname() == "" || u.User != nil ||
+			strings.Contains(u.Host, "*") || origin != u.Scheme+"://"+u.Host {
+			return m, fmt.Errorf("invalid network or playback origin %q", origin)
 		}
 	}
 	return m, nil

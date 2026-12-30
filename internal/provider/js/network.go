@@ -1,6 +1,7 @@
 package js
 
 import (
+	"aniloom.local/aniloom/internal/provider"
 	"context"
 	"errors"
 	"fmt"
@@ -17,9 +18,13 @@ import (
 const limit = 256 << 10
 
 func allowedURL(raw string, origins []string) (*url.URL, error) {
+	return checkedURL(raw, origins, false)
+}
+
+func checkedURL(raw string, origins []string, allowHTTP bool) (*url.URL, error) {
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "https" || u.User != nil || u.Opaque != "" ||
-		u.Hostname() == "" || !slices.Contains(origins, "https://"+u.Host) {
+	if err != nil || len(raw) > 4096 || (u.Scheme != "https" && !(allowHTTP && u.Scheme == "http")) || u.User != nil || u.Opaque != "" ||
+		u.Hostname() == "" || !slices.Contains(origins, u.Scheme+"://"+u.Host) {
 		return nil, errors.New("HTTPS origin is not approved")
 	}
 	if ip, err := netip.ParseAddr(u.Hostname()); err == nil && !publicIP(ip) {
@@ -119,4 +124,26 @@ func fetch(ctx context.Context, client *http.Client, raw string, origins []strin
 		return "", errors.New("HTTP response exceeds 256 KiB")
 	}
 	return string(data), err
+}
+
+func fetchBroker(ctx context.Context, manifest provider.Manifest) func(string) (string, error) {
+	transport := &http.Transport{DialContext: dialPublic, MaxResponseHeaderBytes: 32 << 10, DisableKeepAlives: true}
+	client := &http.Client{Transport: transport, CheckRedirect: redirectPolicy(manifest.NetworkOrigins)}
+	return func(raw string) (string, error) {
+		if !slices.Contains(manifest.Permissions, "network") || len(raw) > 4096 {
+			return "", errors.New("network permission denied")
+		}
+		body, err := fetch(ctx, client, raw, manifest.NetworkOrigins)
+		if err != nil {
+			return "", errors.New("approved HTTP request rejected or unavailable")
+		}
+		return body, nil
+	}
+}
+
+// RepositoryClient uses the same guarded dial and redirect policy as the SDK.
+func RepositoryClient(origin string) *http.Client {
+	return &http.Client{Timeout: 12 * time.Second, Transport: &http.Transport{
+		DialContext: dialPublic, MaxResponseHeaderBytes: 32 << 10, DisableKeepAlives: true,
+	}, CheckRedirect: redirectPolicy([]string{origin})}
 }

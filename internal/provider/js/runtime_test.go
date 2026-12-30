@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/netip"
 	"os"
+	"runtime"
 	"testing"
 	"time"
 
@@ -13,6 +14,9 @@ import (
 )
 
 func TestMain(m *testing.M) {
+	if len(os.Args) == 4 && os.Args[1] == "--sandbox-test" {
+		os.Exit(sandboxTestChild(os.Args[2], os.Args[3]))
+	}
 	if len(os.Args) == 2 && os.Args[1] == WorkerArg {
 		if ServeWorker(os.Stdin, os.Stdout) != nil {
 			os.Exit(1)
@@ -22,7 +26,15 @@ func TestMain(m *testing.M) {
 	os.Exit(m.Run())
 }
 
+func needSandbox(t *testing.T) {
+	t.Helper()
+	if status, ok := Isolation(); runtime.GOOS == "linux" && !ok {
+		t.Skip(status)
+	}
+}
+
 func TestWorkerLifecycle(t *testing.T) {
+	needSandbox(t)
 	store := provider.Store{Dir: t.TempDir()}
 	m, err := store.Add("../../../examples/providers/synthetic")
 	if err != nil {
@@ -66,6 +78,7 @@ func TestWorkerLifecycle(t *testing.T) {
 }
 
 func TestWorkerDeadlineAndLimits(t *testing.T) {
+	needSandbox(t)
 	ctx, cancel := context.WithTimeout(t.Context(), 300*time.Millisecond)
 	defer cancel()
 	_, err := work(ctx, request{Method: "search", Script: "function search(){while(true){}}"})

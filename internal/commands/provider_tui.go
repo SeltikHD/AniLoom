@@ -15,7 +15,10 @@ import (
 var tr = tui.InterfaceText
 
 func providerInput(title string) (string, error) {
-	var value string
+	return providerInputDefault(title, "")
+}
+
+func providerInputDefault(title, value string) (string, error) {
 	field := huh.NewInput().Title(title).Value(&value)
 	err := tui.RunClean(tui.SingleFieldForm(field).Run)
 	return strings.TrimSpace(value), err
@@ -128,6 +131,9 @@ func (a App) manageProvider(ctx context.Context, store provider.Store, row provi
 		}
 		if action == remove {
 			return store.Remove(row.ID)
+		}
+		if err := requireRemoteIsolation(item); err != nil {
+			return err
 		}
 		return store.ApproveReviewed(row.ID, item.Fingerprint)
 	case disable:

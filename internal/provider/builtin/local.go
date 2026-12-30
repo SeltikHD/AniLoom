@@ -17,7 +17,8 @@ import (
 )
 
 type Local struct {
-	Roots []string
+	Roots           []string
+	AssociationsDir string
 }
 
 func (Local) Metadata() provider.Metadata {
@@ -106,7 +107,7 @@ func (l Local) Search(ctx context.Context, query string) ([]provider.Anime, erro
 	var results []provider.Anime
 	for _, show := range catalog {
 		if strings.Contains(strings.ToLower(show.anime.Title), strings.ToLower(strings.TrimSpace(query))) {
-			results = append(results, show.anime)
+			results = append(results, l.withAssociation(show.anime))
 		}
 	}
 	slices.SortFunc(results, func(a, b provider.Anime) int {
@@ -157,7 +158,7 @@ func (l Local) show(ctx context.Context, id string) (localShow, error) {
 
 func (l Local) Details(ctx context.Context, id string) (provider.Anime, error) {
 	show, err := l.show(ctx, id)
-	return show.anime, err
+	return l.withAssociation(show.anime), err
 }
 
 func (l Local) Episodes(ctx context.Context, query provider.EpisodeQuery) ([]provider.Episode, error) {

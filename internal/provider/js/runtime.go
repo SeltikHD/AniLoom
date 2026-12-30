@@ -2,15 +2,13 @@
 package js
 
 import (
-	"bytes"
+	"bufio"
 	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"os"
-	"os/exec"
 	"runtime/debug"
 	"slices"
 	"strings"
@@ -54,13 +52,20 @@ func (e *Failure) Error() string {
 	}, e.Message)
 }
 
-type cappedBuffer struct{ bytes.Buffer }
+type workerMessage struct {
+	Get   *string
+	Reply *response
+}
 
-func (b *cappedBuffer) Write(p []byte) (int, error) {
-	if len(p) > limit+4096-b.Len() {
-		return 0, errors.New("worker output exceeded limit")
-	}
-	return b.Buffer.Write(p)
+type fetchReply struct {
+	Body  string
+	Error string
+}
+
+func wireScanner(reader io.Reader, max int) *bufio.Scanner {
+	s := bufio.NewScanner(reader)
+	s.Buffer(make([]byte, 4096), max)
+	return s
 }
 
 func work(ctx context.Context, req request) (response, error) {
@@ -74,48 +79,109 @@ func work(ctx context.Context, req request) (response, error) {
 	case <-ctx.Done():
 		return response{}, ctx.Err()
 	}
-	input, err := json.Marshal(req)
+	cmd, err := sandboxCommand(ctx, exe, WorkerArg)
 	if err != nil {
 		return response{}, err
 	}
-	cmd := exec.CommandContext(ctx, exe, WorkerArg)
 	cmd.Env = []string{}
-	cmd.Stdin = bytes.NewReader(input)
-	var output cappedBuffer
-	cmd.Stdout = &output
 	cmd.WaitDelay = time.Second
-	if err := cmd.Run(); err != nil {
-		if ctx.Err() != nil {
-			return response{}, ctx.Err()
+	input, err := cmd.StdinPipe()
+	if err != nil {
+		return response{}, err
+	}
+	defer input.Close()
+	output, err := cmd.StdoutPipe()
+	if err != nil {
+		return response{}, err
+	}
+	defer output.Close()
+	if err := cmd.Start(); err != nil {
+		return response{}, &Failure{"worker", "could not start provider process"}
+	}
+	waited := false
+	defer func() {
+		if !waited {
+			_ = cmd.Process.Kill()
+			_ = cmd.Wait()
 		}
-		return response{}, &Failure{"worker", "provider process exited without a valid result"}
+	}()
+	write := json.NewEncoder(input)
+	if err := write.Encode(req); err != nil {
+		return response{}, err
 	}
-	var reply response
-	if err := json.Unmarshal(output.Bytes(), &reply); err != nil {
-		return response{}, &Failure{"worker", "invalid worker response"}
+	read := wireScanner(output, 2<<20)
+	get := fetchBroker(ctx, req.Manifest)
+	calls := 0
+	for read.Scan() {
+		var message workerMessage
+		if err := json.Unmarshal(read.Bytes(), &message); err != nil {
+			break
+		}
+		if message.Reply != nil && message.Get == nil {
+			_ = input.Close()
+			err := cmd.Wait()
+			waited = true
+			if err == nil {
+				return *message.Reply, nil
+			}
+			break
+		}
+		if message.Get == nil || message.Reply != nil || calls >= 4 {
+			break
+		}
+		calls++
+		body, err := get(*message.Get)
+		answer := fetchReply{Body: body}
+		if err != nil {
+			answer.Error = err.Error()
+		}
+		if err := write.Encode(answer); err != nil {
+			break
+		}
 	}
-	return reply, nil
+	if ctx.Err() != nil {
+		return response{}, ctx.Err()
+	}
+	return response{}, &Failure{"worker", "sandbox unavailable, resource limit reached, or invalid worker response"}
 }
 
 // ServeWorker is entered before normal CLI startup. It handles one request.
 func ServeWorker(in io.Reader, out io.Writer) error {
+	if err := limitWorker(); err != nil {
+		return err
+	}
 	debug.SetMemoryLimit(64 << 20)
 	debug.SetMaxStack(8 << 20)
 	ctx, cancel := context.WithTimeout(context.Background(), deadline)
 	defer cancel()
-	const maxRequest = 4 << 20 // includes JSON escaping of the bounded source
-	data, err := io.ReadAll(io.LimitReader(in, maxRequest+1))
-	if err != nil || len(data) > maxRequest {
+	read := wireScanner(in, 4<<20)
+	write := json.NewEncoder(out)
+	var req request
+	if !read.Scan() || json.Unmarshal(read.Bytes(), &req) != nil {
 		return errors.New("invalid worker request")
 	}
-	var req request
-	if err := json.Unmarshal(data, &req); err != nil {
-		return err
+	get := func(url string) (string, error) {
+		if err := write.Encode(workerMessage{Get: &url}); err != nil {
+			return "", err
+		}
+		var reply fetchReply
+		if !read.Scan() || json.Unmarshal(read.Bytes(), &reply) != nil {
+			return "", errors.New("invalid network broker response")
+		}
+		if reply.Error != "" {
+			return "", errors.New(reply.Error)
+		}
+		return reply.Body, nil
 	}
-	return json.NewEncoder(out).Encode(evaluate(ctx, req))
+	reply := evaluateWithFetch(ctx, req, get)
+	return write.Encode(workerMessage{Reply: &reply})
 }
 
-func evaluate(ctx context.Context, req request) (reply response) {
+func evaluate(ctx context.Context, req request) response {
+	return evaluateWithFetch(ctx, req, fetchBroker(ctx, req.Manifest))
+}
+
+func evaluateWithFetch(ctx context.Context, req request, get func(string) (string, error)) (reply response) {
 	fail := func(code, message string) response {
 		if ctx.Err() != nil {
 			return response{Error: &Failure{"timeout", ctx.Err().Error()}}
@@ -136,18 +202,14 @@ func evaluate(ctx context.Context, req request) (reply response) {
 	encode, _ := goja.AssertFunction(vm.Get("JSON").ToObject(vm).Get("stringify"))
 	parse, _ := goja.AssertFunction(vm.Get("JSON").ToObject(vm).Get("parse"))
 	host := vm.NewObject()
-	origins := req.Manifest.NetworkOrigins
 	if slices.Contains(req.Manifest.Permissions, "network") {
-		transport := &http.Transport{DialContext: dialPublic, MaxResponseHeaderBytes: 32 << 10}
-		defer transport.CloseIdleConnections()
-		client := &http.Client{Transport: transport, CheckRedirect: redirectPolicy(origins)}
 		calls := 0
 		_ = host.Set("get", func(url string) string {
 			calls++
-			if calls > 4 {
+			if calls > 4 || len(url) > 4096 {
 				panic(vm.NewTypeError("HTTP request limit reached"))
 			}
-			body, err := fetch(ctx, client, url, origins)
+			body, err := get(url)
 			if err != nil {
 				panic(vm.NewTypeError("%s", err.Error()))
 			}
@@ -282,7 +344,7 @@ func (p Package) Resolve(ctx context.Context, query provider.EpisodeQuery, episo
 	default:
 		return playback, provider.ErrUnsupported
 	}
-	if _, err := allowedURL(playback.Target, m.PlaybackOrigins); err != nil {
+	if _, err := checkedURL(playback.Target, m.PlaybackOrigins, playback.Type == provider.AuthorizedStream); err != nil {
 		return playback, &Failure{"playback", err.Error()}
 	}
 	return playback, nil

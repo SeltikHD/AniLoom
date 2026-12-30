@@ -151,6 +151,8 @@ func TestFavoritesSitBetweenContinueAndRecent(t *testing.T) {
 		homeRowRecent, homeRowRecent,
 	}, kinds, "the cursor walks the lists in the order they are drawn")
 
+	// Give the order assertion room for all three sections and the details panel.
+	m.Update(tea.WindowSizeMsg{Width: 100, Height: 40})
 	view := screen(m)
 	assert.Contains(t, view, "FAVORITES")
 	assert.Less(t, indexOf(view, "CONTINUE"), lastIndexOf(view, "FAVORITES"))

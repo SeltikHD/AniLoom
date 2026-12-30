@@ -40,6 +40,7 @@ func (*AniList) Metadata() provider.Metadata {
 }
 
 type aniListMedia struct {
+	SeasonYear    int
 	ID            int
 	Title         struct{ English, Romaji, Native string }
 	Format        string
@@ -60,7 +61,7 @@ func (m aniListMedia) anime() provider.Anime {
 	}
 	id := strconv.Itoa(m.ID)
 	anime := provider.Anime{
-		ID: id, Title: title, Format: m.Format, AniListID: m.ID,
+		ID: id, Title: title, Format: m.Format, Year: m.SeasonYear, AniListID: m.ID,
 		EpisodeCount: m.Episodes, URL: "https://anilist.co/anime/" + id,
 	}
 	for _, link := range m.ExternalLinks {
@@ -74,7 +75,7 @@ func (m aniListMedia) anime() provider.Anime {
 	return anime
 }
 
-const aniListFields = `id title { english romaji native } format episodes externalLinks { type url }`
+const aniListFields = `id title { english romaji native } format seasonYear episodes externalLinks { type url }`
 
 func (a *AniList) Search(ctx context.Context, title string) ([]provider.Anime, error) {
 	if strings.Contains(title, "://") {

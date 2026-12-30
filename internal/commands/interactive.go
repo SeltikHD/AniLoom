@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"aniloom.local/aniloom/internal/provider"
+	"aniloom.local/aniloom/internal/provider/builtin"
 	"aniloom.local/aniloom/internal/tracking"
 	"aniloom.local/aniloom/internal/tui"
 )
@@ -87,7 +88,10 @@ func (a App) Interactive(ctx context.Context, query string) error {
 		}
 		a.registry = a.activeRegistry()
 		id := ""
-		if strings.HasPrefix(query, "https://") {
+		title := query
+		if local, ok := strings.CutPrefix(query, "local:"); ok {
+			id, title = "local", strings.TrimSpace(local)
+		} else if strings.HasPrefix(query, "https://") {
 			id = "crunchyroll"
 		}
 		search, cancel := context.WithCancel(ctx)
@@ -97,7 +101,7 @@ func (a App) Interactive(ctx context.Context, query string) error {
 		}
 		done := make(chan outcome, 1)
 		loadingErr := tui.RunLoading(tui.InterfaceText("Searching providers…", "Buscando nos provedores…"), func() {
-			report, err := a.registry.Search(search, query, id)
+			report, err := a.registry.Search(search, title, id)
 			done <- outcome{report, err}
 		})
 		cancel()
@@ -215,6 +219,11 @@ func (a App) openResult(ctx context.Context, result provider.Result) error {
 		return a.watch(ctx, result, provider.EpisodeQuery{}, 0, false)
 	}
 
+	if local, ok := p.(builtin.Local); ok {
+		if err := a.localActions(ctx, local, result.Anime); err != nil {
+			return err
+		}
+	}
 	query := provider.EpisodeQuery{AnimeID: result.ID}
 	languages := p.Metadata().Languages
 	if seasonal, ok := p.(provider.SeasonProvider); ok && slices.Contains(caps, provider.Seasons) {

@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"aniloom.local/aniloom/internal/provider"
+	"aniloom.local/aniloom/internal/provider/repository"
 	"aniloom.local/aniloom/internal/tui"
 )
 
@@ -26,7 +27,10 @@ const providerUsage = `Usage: aniloom providers COMMAND
   enable ID --approve       Approve the installed code and permissions
   disable ID                Revoke approval
   priority ID NUMBER        Set external provider priority (-99 to 99)
-  update ID                 Reserved for a future update mechanism
+  repos list|add|remove|refresh
+  search QUERY             Search configured repository indexes
+  install [REPOSITORY/]ID  Download and validate a disabled provider
+  update ID                Replace a repository provider and require approval
   doctor [--json]           Check local setup and installed package integrity
 `
 
@@ -64,6 +68,9 @@ func (a App) providers(ctx context.Context, args []string) error {
 	if action == "list" {
 		return a.listProviders(ctx, args)
 	}
+	if action == "repos" {
+		return a.repositoryCommand(ctx, args)
+	}
 	twoArgs := action == "enable" || action == "priority"
 	if (twoArgs && len(args) != 2) || (!twoArgs && len(args) != 1) {
 		return errors.New("check usage with aniloom providers --help")
@@ -100,10 +107,17 @@ func (a App) providers(ctx context.Context, args []string) error {
 		if args[1] != "--approve" {
 			return fmt.Errorf("review providers info %s, then run providers enable %s --approve", id, id)
 		}
+		item, err := store.Info(id)
+		if err != nil {
+			return err
+		}
+		if err := requireRemoteIsolation(item); err != nil {
+			return err
+		}
 		if err := store.Approve(id); err != nil {
 			return err
 		}
-		_, err := fmt.Fprintln(a.out, "Provider enabled for the approved code and permissions.")
+		_, err = fmt.Fprintln(a.out, "Provider enabled for the approved code and permissions.")
 		return err
 	case "priority":
 		priority, err := strconv.Atoi(args[1])
@@ -113,11 +127,25 @@ func (a App) providers(ctx context.Context, args []string) error {
 		return store.SetPriority(id, priority)
 	case "disable":
 		return store.Disable(id)
-	case "update":
-		if _, err := store.Info(id); err != nil {
+	case "install", "update":
+		m, err := (repository.Catalog{Store: store}).Install(ctx, id, action == "update")
+		if err == nil {
+			fmt.Fprintf(a.out, "%s %s. Check providers info %s before enabling.\n", m.ID, m.Version, m.ID)
+		}
+		return err
+	case "search":
+		list, err := (repository.Catalog{Store: store}).List()
+		if err != nil {
 			return err
 		}
-		return errors.New("provider updates are unavailable; remove and add a reviewed local package")
+		for _, s := range list {
+			for _, entry := range s.Providers {
+				if strings.Contains(strings.ToLower(entry.ID+" "+entry.Name+" "+entry.Description), strings.ToLower(id)) {
+					fmt.Fprintf(a.out, "%s/%s\t%s\t%s\n", s.ID, entry.ID, tui.SingleLine(entry.Name), tui.SingleLine(entry.Version))
+				}
+			}
+		}
+		return nil
 	default:
 		return fmt.Errorf("unknown providers command %q", action)
 	}
@@ -148,6 +176,9 @@ func (a App) builtinRow(ctx context.Context, p provider.Provider) providerRow {
 
 func installedStatus(item provider.Installed) string {
 	if item.Approved {
+		if err := requireRemoteIsolation(item); err != nil {
+			return err.Error()
+		}
 		return "enabled"
 	}
 	if item.ApprovalRequired {
@@ -204,7 +235,8 @@ func (a App) providerRows(ctx context.Context) ([]providerRow, error) {
 
 func (a App) providerChecks(ctx context.Context) ([]check, error) {
 	rows, err := a.providerRows(ctx)
-	checks := make([]check, 0, len(rows))
+	isolation, _ := providerjs.Isolation()
+	checks := []check{{ID: "worker-isolation", Status: isolation}}
 	for _, row := range rows {
 		if strings.HasPrefix(row.Status, "invalid: ") {
 			err = errors.Join(err, fmt.Errorf("invalid installed provider %q", row.ID))
@@ -243,7 +275,7 @@ func (a App) activeRegistry() provider.Registry {
 	if store, err := a.providerStore(); err == nil {
 		ids, _ := store.IDs()
 		for _, id := range ids {
-			if item, err := store.Info(id); err == nil && item.Approved {
+			if item, err := store.Info(id); err == nil && item.Approved && requireRemoteIsolation(item) == nil {
 				rows = append(rows, ranked{providerjs.Package{Store: store, Info: item.Metadata}, item.Priority})
 			}
 		}
@@ -254,4 +286,45 @@ func (a App) activeRegistry() provider.Registry {
 		providers = append(providers, row.p)
 	}
 	return provider.NewRegistry(providers...)
+}
+
+func (a App) repositoryCommand(ctx context.Context, args []string) error {
+	store, err := a.providerStore()
+	if err != nil {
+		return err
+	}
+	catalog := repository.Catalog{Store: store}
+	if len(args) == 1 {
+		switch args[0] {
+		case "list":
+			rows, err := catalog.List()
+			if err != nil {
+				return err
+			}
+			for _, row := range rows {
+				fmt.Fprintf(a.out, "%s\t%s\t%d providers\n", row.ID, tui.SingleLine(row.Name), len(row.Providers))
+			}
+			return nil
+		case "refresh":
+			return catalog.Refresh(ctx)
+		}
+	}
+	if len(args) == 2 {
+		switch args[0] {
+		case "add":
+			return catalog.Add(ctx, args[1])
+		case "remove":
+			return catalog.Remove(args[1])
+		}
+	}
+	return errors.New("usage: aniloom providers repos list|add URL|remove ID|refresh")
+}
+
+func requireRemoteIsolation(item provider.Installed) error {
+	if item.Repository != "" {
+		if _, ok := providerjs.Isolation(); !ok {
+			return errors.New("unavailable: repository providers require working Linux isolation")
+		}
+	}
+	return nil
 }

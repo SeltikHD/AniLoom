@@ -123,3 +123,29 @@ func TestLocalSeasonAndEpisodeOrdering(t *testing.T) {
 		t.Fatalf("episodes: %v %v", episodes, err)
 	}
 }
+
+func TestLibraryAssociationPersistsAndCanBeReplaced(t *testing.T) {
+	root := t.TempDir()
+	id := filepath.Join(root, "Title")
+	if err := os.Mkdir(id, 0700); err != nil {
+		t.Fatal(err)
+	}
+	video := filepath.Join(id, "01.mp4")
+	if err := os.WriteFile(video, []byte("video"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	local := Local{Roots: []string{root}, AssociationsDir: t.TempDir()}
+	for _, link := range []int{128, 932, 0} {
+		if err := local.SetAssociation(t.Context(), id, provider.Anime{AniListID: link, Format: "TV"}); err != nil {
+			t.Fatal(err)
+		}
+		loaded := Local{Roots: local.Roots, AssociationsDir: local.AssociationsDir}
+		rows, err := loaded.Search(t.Context(), "Title")
+		if err != nil || len(rows) != 1 || rows[0].AniListID != link {
+			t.Fatalf("association %d: %+v %v", link, rows, err)
+		}
+	}
+	if data, err := os.ReadFile(video); err != nil || string(data) != "video" {
+		t.Fatal("media was changed")
+	}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "example",
+  "name": "AniLoom Example Repository",
+  "version": 1,
+  "providers": [
+    {
+      "id": "synthetic",
+      "name": "Synthetic Catalog",
+      "description": "A fictional title for testing package installation.",
+      "version": "0.1.0",
+      "sdk_version": 1,
+      "author": "AniLoom contributors",
+      "permissions": [],
+      "package_url": "synthetic.zip",
+      "sha256": "f4777d8fec296ce30e0e53e058518148636acbab7e77d6e758c405dcae67b2cd"
+    }
+  ]
+}

@@ -46,9 +46,14 @@ type App struct {
 }
 
 func New(out, diagnostic io.Writer) App {
+	config, _ := os.UserConfigDir()
+	associations := ""
+	if config != "" {
+		associations = filepath.Join(config, "aniloom", "library-associations")
+	}
 	return App{
 		builtins: provider.NewRegistry(
-			builtin.Local{Roots: filepath.SplitList(os.Getenv("ANILOOM_LIBRARY_DIRS"))},
+			builtin.Local{Roots: filepath.SplitList(os.Getenv("ANILOOM_LIBRARY_DIRS")), AssociationsDir: associations},
 			builtin.NewAniList(),
 			builtin.Crunchyroll{},
 		),
@@ -243,9 +248,13 @@ func (a App) resolveAndPlay(ctx, resolution context.Context, p provider.Provider
 	}
 	if external, ok := p.(providerjs.Package); ok && !dryRun {
 		if playback.Type == provider.AuthorizedStream {
-			return errors.New("external native streaming requires a guarded media transport")
-		}
-		if err := external.CheckBrowserTarget(resolution, playback.Target); err != nil {
+			target, closeProxy, err := external.GuardStream(ctx, playback.Target)
+			if err != nil {
+				return err
+			}
+			defer closeProxy()
+			playback.Target = target
+		} else if err := external.CheckBrowserTarget(resolution, playback.Target); err != nil {
 			return err
 		}
 	}

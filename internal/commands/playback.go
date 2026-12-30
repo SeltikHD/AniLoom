@@ -26,7 +26,7 @@ func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, 
 		}
 	case provider.AuthorizedStream, provider.ExternalURL:
 		u, parseErr := url.Parse(playback.Target)
-		if parseErr != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil {
+		if parseErr != nil || (u.Scheme != "https" && !(playback.Type == provider.AuthorizedStream && u.Scheme == "http" && (dryRun || u.Hostname() == "127.0.0.1"))) || u.Hostname() == "" || u.User != nil {
 			return fmt.Errorf("expected an HTTPS playback URL")
 		}
 	default:
@@ -36,8 +36,10 @@ func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, 
 		return json.NewEncoder(a.out).Encode(playback)
 	}
 	switch playback.Type {
-	case provider.LocalFile, provider.AuthorizedStream:
+	case provider.LocalFile:
 		command, err = player.MediaCommand(ctx, playback.Target)
+	case provider.AuthorizedStream:
+		command, err = player.GuardedMediaCommand(ctx, playback.Target)
 	case provider.ExternalURL:
 		switch runtime.GOOS {
 		case "darwin":
@@ -51,6 +53,7 @@ func (a App) play(ctx context.Context, playback provider.Playback, dryRun bool, 
 	if err != nil {
 		return err
 	}
+
 	command.Stdin = os.Stdin
 	command.Stdout = a.diagnostic
 	command.Stderr = a.diagnostic
