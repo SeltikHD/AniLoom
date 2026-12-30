@@ -17,7 +17,7 @@ import (
 	"os"
 	"time"
 
-	"aniloom.local/aniloom/internal/tracking"
+	"github.com/SeltikHD/AniLoom/internal/tracking"
 )
 
 func main() {

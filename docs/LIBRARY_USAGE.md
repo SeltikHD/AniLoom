@@ -34,8 +34,8 @@ and [pkg/aniloom/examples](../pkg/aniloom/examples) has complete programs.
 The module requires Go 1.27.5 or later. Add a local replacement to the consumer's `go.mod` while the module identity is temporary:
 
 ```go
-require aniloom.local/aniloom v0.0.0
-replace aniloom.local/aniloom => ../AniLoom
+require github.com/SeltikHD/AniLoom v0.0.0
+replace github.com/SeltikHD/AniLoom => ../AniLoom
 ```
 
 Adjust the replacement to point to your checkout.
@@ -49,7 +49,7 @@ import (
     "fmt"
     "log"
 
-    "aniloom.local/aniloom/pkg/aniloom"
+    "github.com/SeltikHD/AniLoom/pkg/aniloom"
 )
 
 func main() {
@@ -73,7 +73,7 @@ result came from.
 To search one source only, pass it (here AnimeFire; `types.Sources()` lists them all):
 
 ```go
-import "aniloom.local/aniloom/pkg/aniloom/types"
+import "github.com/SeltikHD/AniLoom/pkg/aniloom/types"
 
 source := types.SourceAnimeFire
 results, err := client.SearchAnime("One Piece", &source)

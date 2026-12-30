@@ -41,7 +41,7 @@ progress. Without one, AniLoom builds and runs without tracking. See
 [BUILD_OPTIONS.md](BUILD_OPTIONS.md).
 
 ```bash
-git clone https://github.com/alvarorichard/GoAnime.git
+git clone https://github.com/SeltikHD/AniLoom.git
 cd AniLoom
 git checkout dev
 go mod download
@@ -437,8 +437,4 @@ statement lists inside one-line closures.
 
 ## Getting help
 
-- Check the other documents in `docs/`.
-- Search the [issues](https://github.com/alvarorichard/GoAnime/issues).
-- Ask on [Matrix](https://matrix.to/#/#goanime:matrix.org) or in
-  [Discussions](https://github.com/alvarorichard/GoAnime/discussions).
-- Ask for help during review whenever something is unclear.
+See the repository [issues](https://github.com/SeltikHD/AniLoom/issues) and the [contribution guide](../CONTRIBUTING.md).

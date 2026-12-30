@@ -19,6 +19,8 @@ A package directory contains `manifest.json`, a JavaScript entry point, and an o
 
 Installation accepts a local directory and copies only the manifest, entry point, and optional README. File links and oversized files are rejected. An installation starts disabled. Approval is bound to the manifest and entry bytes. Changing either invalidates approval. Run `aniloom providers --help` for management commands. Repository packages follow the same approval rules.
 
+For a local trial, run `aniloom providers add ./examples/providers/synthetic`, review `aniloom providers info synthetic`, then run `aniloom providers enable synthetic --approve`. The sample intentionally requests no network access. To add a GET endpoint to your own provider, declare `"permissions": ["network"]` and list its exact HTTPS origin in `network_origins` before using `host.get`. Playback origins are approved independently.
+
 ## JavaScript operations
 
 Export these functions as top-level declarations. Each call starts with a fresh runtime. Optional `initialize()` runs before the requested operation and can set up in-memory state for that call.
@@ -69,7 +71,7 @@ aniloom providers update synthetic
 aniloom providers repos remove example
 ```
 
-Replace the example URL with an HTTPS index you explicitly trust. A checksum establishes integrity against that index. It does not authenticate the publisher independently. Downloads and archive entries are bounded. The ZIP must contain exactly the root manifest and declared script plus an optional README, with regular files only. Installation validates and saves a disabled package without executing any code. Review the installed permissions and origins before enabling.
+The fixture directory can be hosted unchanged on a static HTTPS site such as GitHub Pages. Keep both files under the same origin. No AniLoom repository is configured by default. Replace the example URL with an index you explicitly trust. A checksum establishes integrity against that index. It does not authenticate the publisher independently. Downloads and archive entries are bounded. The ZIP must contain exactly the root manifest and declared script plus an optional README, with regular files only. Installation validates and saves a disabled package without executing any code. Review the installed permissions and origins before enabling.
 
 On Linux, validated updates exchange package directories atomically. A failed download or validation leaves the installed version and its approval intact. A changed package starts disabled and requires renewed approval. Repositories refresh only on request. Removing a repository removes its index and update source. Installed packages and their approvals are managed separately.
 
@@ -84,4 +86,6 @@ aniloom search --provider stremio-demo "Synthetic Orbit"
 aniloom providers addons remove demo
 ```
 
-The adapter supports manifest, catalog, metadata, and stream resources for movie, series, and anime types. It keeps IMDb and custom IDs scoped to their provider, uses advertised catalog search when available, and tries the first supported stream on an approved origin. Supported targets are HTTPS browser links and guarded HTTP(S) MP4 or HLS. Torrent and P2P transports, addon proxy headers, authenticated addon URLs, and DRM are unsupported. The [synthetic addon fixture](../examples/providers/stremio/) uses fictional data. [Stremio stream specification](https://stremio.github.io/stremio-addon-sdk/api/responses/stream.html).
+The adapter supports manifest, catalog, metadata, and stream resources for movie, series, and anime types. It keeps IMDb and custom IDs scoped to their provider and uses advertised catalog search. The TUI lets you choose among compatible streams and explains blocked choices. Stream names and descriptions come from the addon. A resolution label is recognized when the addon supplies one, and it influences the initial selection. Audio and subtitle preferences are applied by MPV for native playback; they do not imply the tracks exist in an addon stream.
+
+Use `aniloom watch "Synthetic Orbit" --provider stremio-demo --list-streams` to inspect numbered options in the CLI and `--stream N` to choose one. Without a number, AniLoom uses the preferred advertised resolution when available, then addon order. Supported targets are HTTPS browser links and guarded HTTP(S) MP4 or HLS. Torrent and P2P transports, addon proxy headers, authenticated addon URLs, and DRM are unsupported. The [synthetic addon fixture](../examples/providers/stremio/) uses fictional data. [Stremio stream specification](https://stremio.github.io/stremio-addon-sdk/api/responses/stream.html).
